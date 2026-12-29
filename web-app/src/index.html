@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="%CSP%">
+<title>Account access graphs</title>
+<style>%STYLE%</style>
+</head>
+<body>
+<header>
+  <h1>Account access graphs</h1>
+  <label>Example <select id="example"></select></label>
+  <button id="new" type="button">New</button>
+  <button id="open" type="button">Open…</button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <button id="save" type="button">Save</button>
+  <button id="save-svg" type="button">Save SVG</button>
+  <button id="licences" type="button">Licences</button>
+  <p class="privacy">Runs only in this tab. Nothing is sent or stored: use Save to keep your graph.</p>
+</header>
+<main>
+  <section class="edit" aria-label="Graph file">
+    <div id="blocks" class="blocks"></div>
+    <ul id="errors" role="alert"></ul>
+  </section>
+  <section class="view" aria-label="Drawing">
+    <div class="bar">
+      <label><input id="annotate" type="checkbox" checked> Analysis in the drawing</label>
+      <span class="zoom">
+        <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+        <button id="zoom-fit" type="button">Fit</button>
+        <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+      </span>
+      <span class="hint">Ctrl + wheel: zoom<span class="pan-hint">, drag: move</span></span>
+      <span id="status" role="status">Loading…</span>
+    </div>
+    <div id="drawing"></div>
+  </section>
+  <section class="report" aria-label="Analysis">
+    <h2>Attackers</h2>
+    <p id="no-attackers" class="none">No attackers yet. Click a block such as your SIM and make it SMS, or a password, to see what someone who gets hold of it gets into.</p>
+    <div class="scroll"><table id="attackers-table">
+      <thead><tr><th>Attacker</th><th>Gets into</th><th>Only through recovery (a backdoor)</th></tr></thead>
+      <tbody id="attackers"></tbody>
+    </table></div>
+    <h2>What each thing you hold does alone</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>You hold</th><th>Someone with only this gets into</th><th>If you lose only this, you lose</th></tr></thead>
+      <tbody id="credentials"></tbody>
+    </table></div>
+    <h2>If someone takes over an account</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>They have only</th><th>They also get into</th><th>And, only through recovery, into</th></tr></thead>
+      <tbody id="takeovers"></tbody>
+    </table></div>
+    <h2>Accounts</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Account</th><th>Ways in</th><th>Locked out after losing</th></tr></thead>
+      <tbody id="accounts"></tbody>
+    </table></div>
+  </section>
+</main>
+<dialog id="add-dialog" aria-labelledby="add-title">
+  <h2 id="add-title">Add an account or device</h2>
+  <p id="add-stale" class="caution" hidden>The graph has errors: the lists below come from its last good version.</p>
+  <div id="add-form"></div>
+  <p id="add-notes" class="none"></p>
+  <ul id="add-errors" role="alert"></ul>
+  <div class="buttons">
+    <button id="add-ok" type="button">Add to the graph</button>
+    <button id="add-cancel" type="button">Cancel</button>
+  </div>
+</dialog>
+<dialog id="licences-dialog" aria-labelledby="licences-title">
+  <h2 id="licences-title">Licences</h2>
+  <p>This page contains the software below. Click a name to read its licence.</p>
+%LICENCES%
+  <div class="buttons"><button id="licences-close" type="button">Close</button></div>
+</dialog>
+<script>%SCRIPT%</script>
+</body>
+</html>

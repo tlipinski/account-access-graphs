@@ -1,0 +1,15 @@
+The GNU MP Library (GMP), version 6.3.0
+Copyright 1991-2023 Free Software Foundation, Inc.
+
+GMP is free software; you can redistribute it and/or modify it under the
+terms of either the GNU Lesser General Public License, version 3 or later, or
+the GNU General Public License, version 2 or later, or both in parallel. It
+is distributed without any warranty. This page uses it under the GNU Lesser
+General Public License, version 3, which follows, with the GNU General Public
+License, version 3, that it refers to.
+
+GMP is part of the runtime of the Glasgow Haskell Compiler and is linked,
+unchanged, into the analysis in this page. The complete source of the
+analysis and the script that builds this page are in the repository that the
+page is published from, so that you can build it with a changed version of
+GMP.

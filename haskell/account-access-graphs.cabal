@@ -1,0 +1,42 @@
+cabal-version:      2.4
+name:               account-access-graphs
+version:            0.1.0.0
+synopsis:           Account access graphs: access and lockout bases, scoring schemes and predicates
+description:
+  Analysis of account access graphs as described in the doctoral thesis
+  "Secure, Private, and Personal: Advancing Digital Identity" (Sven Hammann).
+  The web page in ../web-app runs these modules, compiled to WebAssembly.
+license:            Apache-2.0
+license-file:       LICENSE
+copyright:          2020 ETH Zurich
+build-type:         Simple
+extra-doc-files:    README.md
+extra-source-files: examples/*.json
+
+library
+  exposed-modules:  AccountAccessGraphs
+                    AccountGraphAnalysis
+                    AccountGraphDot
+                    AccountGraphFile
+                    AccountGraphLockout
+                    Json
+  hs-source-dirs:   src
+  build-depends:    base >=4.9 && <5
+                  , containers >=0.5 && <0.8
+  default-language: Haskell2010
+
+test-suite spec
+  type:             exitcode-stdio-1.0
+  main-is:          Main.hs
+  other-modules:    Build
+                    Fixtures
+                    GraphDotTests
+                    GraphFileTests
+                    Harness
+                    LockoutTests
+  hs-source-dirs:   test
+  build-depends:    base
+                  , containers
+                  , account-access-graphs
+  ghc-options:      -O
+  default-language: Haskell2010

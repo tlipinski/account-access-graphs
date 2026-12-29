@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "description": "A password manager (vault) holds the bank password, and an authenticator app on the phone makes the one-time codes.\n\nThe kinds say what a thing is. A thing with a kind is not an account, even if something opens it (pwdBank, totpMail, totpVault), and kinds bring their own attackers: a phisher for the passwords, a SIM swap for the SMS numbers, a remote attacker who has both, a thief for every device.",
+  "things": [
+    {
+      "name": "vault",
+      "kind": "account",
+      "ways": [
+        {"with": ["master", "totpVault"]},
+        {"with": ["master", "codes"], "recovery": true, "note": "recovery codes printed on paper"}
+      ]
+    },
+    {"name": "master", "kind": "password", "held": true},
+    {
+      "name": "totpVault",
+      "kind": "credential",
+      "ways": [
+        {"with": ["phone"]}
+      ]
+    },
+    {"name": "codes", "kind": "credential", "held": true},
+    {
+      "name": "pwdBank",
+      "kind": "password",
+      "ways": [
+        {"with": ["vault"], "note": "the bank password is stored in the vault"}
+      ]
+    },
+    {"name": "phone", "kind": "device", "held": true},
+    {
+      "name": "mail",
+      "kind": "account",
+      "ways": [
+        {"with": ["pwdMail", "totpMail"]},
+        {"with": ["sim"], "recovery": true, "note": "reset by SMS"}
+      ]
+    },
+    {"name": "pwdMail", "kind": "password", "held": true},
+    {
+      "name": "totpMail",
+      "kind": "credential",
+      "ways": [
+        {"with": ["phone"]}
+      ]
+    },
+    {"name": "sim", "kind": "sms", "held": true},
+    {
+      "name": "bank",
+      "kind": "account",
+      "ways": [
+        {"with": ["pwdBank", "sim"], "note": "SMS code at login"},
+        {"with": ["mail"], "recovery": true}
+      ]
+    },
+    {
+      "name": "transfer",
+      "kind": "account",
+      "description": "Transfers need the bank and a code sent by SMS. But the SMS reset of the mail already leads into the bank, so the SIM alone is enough for a transfer: the bank login adds nothing.",
+      "ways": [
+        {"with": ["bank", "sim"]}
+      ]
+    }
+  ],
+  "attackers": []
+}

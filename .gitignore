@@ -1,0 +1,9 @@
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# Scratch files shared with the user
+.tmp/
+
+*/png

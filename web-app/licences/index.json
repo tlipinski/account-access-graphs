@@ -1,0 +1,10 @@
+[
+  {"name": "Account access graphs (this page)", "licence": "Apache-2.0", "files": ["../LICENSE", "node_modules/@hpcc-js/wasm-graphviz/LICENSE"]},
+  {"name": "Graphviz, Expat and the other parts of the Graphviz module", "licence": "EPL-2.0, MIT and others", "source": "https://gitlab.com/graphviz/graphviz", "files": ["node_modules/@hpcc-js/wasm-graphviz/THIRD-PARTY-NOTICES.txt"]},
+  {"name": "@hpcc-js/wasm-graphviz", "licence": "Apache-2.0", "source": "https://github.com/hpcc-systems/hpcc-js-wasm", "files": ["node_modules/@hpcc-js/wasm-graphviz/LICENSE"]},
+  {"name": "Runtime and libraries of the Glasgow Haskell Compiler", "licence": "BSD-3-Clause", "source": "https://gitlab.haskell.org/ghc/ghc", "files": ["licences/ghc.txt", "licences/containers.txt"]},
+  {"name": "GNU MP (GMP)", "licence": "LGPL-3.0-or-later", "source": "https://gmplib.org/download/gmp/gmp-6.3.0.tar.xz", "files": ["licences/gmp.txt", "licences/lgpl-3.0.txt", "licences/gpl-3.0.txt"]},
+  {"name": "wasi-libc, with musl, dlmalloc and cloudlibc", "licence": "MIT, CC0-1.0, BSD-2-Clause", "source": "https://github.com/WebAssembly/wasi-libc", "files": ["licences/wasi-libc.txt", "licences/wasi-libc-mit.txt", "licences/musl.txt", "licences/cloudlibc.txt"]},
+  {"name": "LLVM compiler-rt", "licence": "Apache-2.0 WITH LLVM-exception", "source": "https://github.com/llvm/llvm-project", "files": ["licences/llvm.txt"]},
+  {"name": "@bjorn3/browser_wasi_shim", "licence": "MIT", "source": "https://github.com/bjorn3/browser_wasi_shim", "files": ["node_modules/@bjorn3/browser_wasi_shim/LICENSE-MIT"]}
+]

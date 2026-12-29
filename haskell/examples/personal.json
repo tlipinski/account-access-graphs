@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "description": "A typical personal setup: two e-mail accounts that can recover each other, a SIM card used for SMS codes, and accounts that depend on them. The two mail accounts form a cycle: each is a way into the other.",
+  "things": [
+    {
+      "name": "gmail",
+      "kind": "account",
+      "ways": [
+        {"with": ["pwdGmail", "phone"]},
+        {"with": ["proton"], "recovery": true},
+        {"with": ["sim"], "recovery": true}
+      ]
+    },
+    {"name": "pwdGmail", "kind": "password", "held": true},
+    {"name": "phone", "held": true},
+    {
+      "name": "proton",
+      "kind": "account",
+      "ways": [
+        {"with": ["pwdProton", "totpApp"]},
+        {"with": ["gmail"], "recovery": true}
+      ]
+    },
+    {"name": "sim", "kind": "sms", "held": true},
+    {"name": "pwdProton", "kind": "password", "held": true},
+    {"name": "totpApp", "held": true},
+    {
+      "name": "bank",
+      "kind": "account",
+      "ways": [
+        {"with": ["pwdBank", "sim"]},
+        {"with": ["passport"], "recovery": true}
+      ]
+    },
+    {"name": "pwdBank", "kind": "password", "held": true},
+    {"name": "passport", "held": true},
+    {
+      "name": "shop",
+      "kind": "account",
+      "ways": [
+        {"with": ["pwdShop"]},
+        {"with": ["gmail"], "recovery": true}
+      ]
+    },
+    {"name": "pwdShop", "kind": "password", "held": true}
+  ],
+  "attackers": [
+    {
+      "name": "thief",
+      "description": "Steals the unlocked phone.",
+      "holds": ["phone", "sim", "totpApp"]
+    }
+  ]
+}

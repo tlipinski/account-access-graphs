@@ -1,0 +1,16 @@
+{
+  "name": "aag-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bundle": "node bundle.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@bjorn3/browser_wasi_shim": "0.4.2",
+    "@hpcc-js/wasm-graphviz": "1.32.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

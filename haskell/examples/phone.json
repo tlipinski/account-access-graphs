@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "description": "A phone and what it opens: devices, the lock screen, open sessions, \"Sign in with Google\" and a reused password.",
+  "things": [
+    {
+      "name": "phone_unlocked",
+      "kind": "credential",
+      "description": "The unlocked phone: the phone and the PIN, or the phone and a finger. What runs on the phone comes from here, not from the phone itself.",
+      "ways": [
+        {"with": ["phone", "pin"]},
+        {"with": ["phone", "finger"]}
+      ]
+    },
+    {"name": "phone", "kind": "device", "held": true, "description": "The phone itself, locked."},
+    {"name": "pin", "kind": "secret", "held": true},
+    {"name": "finger", "kind": "credential", "held": true},
+    {
+      "name": "totp",
+      "kind": "credential",
+      "ways": [
+        {"with": ["phone_unlocked"]}
+      ]
+    },
+    {
+      "name": "sim",
+      "kind": "sms",
+      "held": true,
+      "description": "Your phone number. The lock screen shows SMS previews, so whoever holds the locked phone reads the codes, and through the SMS recovery of Google gets into everything. Let the SIM come from phone_unlocked instead (no previews), and the thief gets into nothing.",
+      "ways": [
+        {"with": ["phone"]}
+      ]
+    },
+    {
+      "name": "google",
+      "kind": "account",
+      "ways": [
+        {"with": ["pwdGoogle", "totp"]},
+        {"with": ["pwdGoogle", "sim"]},
+        {"with": ["sim"], "recovery": true},
+        {"with": ["codes"], "recovery": true}
+      ]
+    },
+    {"name": "pwdGoogle", "kind": "password", "held": true},
+    {
+      "name": "codes",
+      "kind": "credential",
+      "held": true,
+      "description": "Google backup codes, on paper."
+    },
+    {
+      "name": "gmail",
+      "kind": "account",
+      "description": "Reading the mail, which is all a reset link needs. The Gmail app on the phone stays signed in: an open session.",
+      "ways": [
+        {"with": ["google"]},
+        {"with": ["phone_unlocked"]}
+      ]
+    },
+    {
+      "name": "bank",
+      "kind": "account",
+      "ways": [
+        {"with": ["pwdBank", "sim"]},
+        {"with": ["gmail"], "recovery": true}
+      ]
+    },
+    {"name": "pwdBank", "kind": "password", "held": true},
+    {
+      "name": "shop",
+      "kind": "account",
+      "description": "\"Sign in with Google\", or the Google password used again (the same thing, so a phished pwdGoogle opens the shop too).",
+      "ways": [
+        {"with": ["google"]},
+        {"with": ["pwdGoogle"]}
+      ]
+    }
+  ],
+  "attackers": [
+    {
+      "name": "shoulder",
+      "description": "Someone who watched you type the PIN, then took the phone.",
+      "holds": ["phone", "pin"]
+    }
+  ]
+}
