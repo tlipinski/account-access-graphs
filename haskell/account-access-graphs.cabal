@@ -3,8 +3,9 @@ name:               account-access-graphs
 version:            0.1.0.0
 synopsis:           Account access graphs: access and lockout bases, scoring schemes and predicates
 description:
-  Analysis of account access graphs as described in the doctoral thesis
-  "Secure, Private, and Personal: Advancing Digital Identity" (Sven Hammann).
+  Analysis of account access graphs as described in the paper
+  "User Account Access Graphs" (Sven Hammann, Saša Radomirović, Ralf Sasse and
+  David Basin, ACM CCS 2019), <https://doi.org/10.1145/3319535.3354193>.
   The web page in ../web-app runs these modules, compiled to WebAssembly.
 license:            Apache-2.0
 license-file:       LICENSE

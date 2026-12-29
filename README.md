@@ -248,6 +248,12 @@ haskell/run-tests.sh    # tests the analysis; needs only GHC
 
 ## Origin and licence
 
-The method, and the original tool, come from Sven Hammann's doctoral thesis
-"Secure, Private, and Personal: Advancing Digital Identity" (ETH Zurich).
+The method comes from the paper
+["User Account Access Graphs"](https://doi.org/10.1145/3319535.3354193) by
+Sven Hammann, Saša Radomirović, Ralf Sasse and David Basin (ACM CCS 2019).
+The analysis is built on
+[their Haskell code](https://infsec.ethz.ch/research/software/account_access_graphs.html),
+which they published together with a Java front end that the web page here
+replaces.
+
 Licensed under the Apache License 2.0, see [`LICENSE`](LICENSE).
