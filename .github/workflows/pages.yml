@@ -11,14 +11,6 @@ on:
 permissions:
   contents: read
 
-env:
-  # The version of GHC's WebAssembly backend: a commit of
-  # https://github.com/haskell-wasm/ghc-wasm-meta and one of its flavours.
-  # web-app/Dockerfile has the same version: change both.
-  # After changing it, check web-app/licences (see web-app/README.md).
-  GHC_WASM_META: f82e579926cf0933eeaa094787b6a7a6cfc3c369
-  FLAVOUR: "9.14"
-
 jobs:
   haskell:
     runs-on: ubuntu-24.04
@@ -48,22 +40,21 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: web-app/package-lock.json
-      - name: Restore GHC for WebAssembly
-        id: ghc-wasm
-        uses: actions/cache@v6
+      - uses: docker/setup-buildx-action@v4
+      # the compiler; built again only when the Dockerfile changes or the
+      # cache is gone
+      - name: Build or restore the image with the compiler
+        uses: docker/build-push-action@v7
         with:
-          path: ~/.ghc-wasm
-          key: ghc-wasm-${{ runner.os }}-${{ env.FLAVOUR }}-${{ env.GHC_WASM_META }}
-      - name: Install GHC for WebAssembly
-        if: steps.ghc-wasm.outputs.cache-hit != 'true'
-        run: |
-          mkdir "$RUNNER_TEMP/ghc-wasm-meta"
-          cd "$RUNNER_TEMP/ghc-wasm-meta"
-          curl -fsSL --retry 5 -o meta.tar.gz "https://github.com/haskell-wasm/ghc-wasm-meta/archive/$GHC_WASM_META.tar.gz"
-          tar xzf meta.tar.gz --strip-components=1
-          ./setup.sh
+          context: web-app
+          tags: aag-ghc-wasm
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha
       - name: Build the page
         run: web-app/build.sh
+        env:
+          IMAGE: aag-ghc-wasm
       - name: Test the page
         run: node web-app/test.mjs
       - name: Collect the site

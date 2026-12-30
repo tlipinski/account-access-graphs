@@ -1,6 +1,6 @@
-# GHC's WebAssembly backend, for build.sh on a machine that does not have it.
-# The image holds only the compiler: it reads the sources as a tar file on
-# stdin and writes the compiled analysis to stdout.
+# GHC's WebAssembly backend, for build.sh. The image holds only the
+# compiler: it reads the sources as a tar file on stdin and writes the
+# compiled analysis to stdout.
 FROM ubuntu:24.04
 
 RUN apt-get update \
@@ -8,7 +8,8 @@ RUN apt-get update \
       ca-certificates curl file gcc jq libc6-dev libgmp10 libnuma1 libtinfo6 make unzip xz-utils zstd \
  && rm -rf /var/lib/apt/lists/*
 
-# The same version as in ../.github/workflows/pages.yml: change both.
+# The version: a commit of https://github.com/haskell-wasm/ghc-wasm-meta and
+# one of its flavours. After changing it, check licences/ (see README.md).
 ARG GHC_WASM_META=f82e579926cf0933eeaa094787b6a7a6cfc3c369
 ARG FLAVOUR=9.14
 

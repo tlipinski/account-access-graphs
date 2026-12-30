@@ -107,10 +107,8 @@ downloads the compiler, which takes some minutes and about 2 GB; after that, a
 build takes seconds. `CONTAINER=podman ./build.sh` chooses Podman when both
 are there.
 
-Without a container: install the backend with
-[ghc-wasm-meta](https://gitlab.haskell.org/haskell-wasm/ghc-wasm-meta)
-into `~/.ghc-wasm` (or into `$PREFIX`; then set `GHC_WASM` to it).
-`build.sh` uses it if it is there.
+The GitHub workflow builds the page the same way, and keeps the image in the
+cache of GitHub Actions.
 
 ```sh
 ./build.sh        # writes dist/aag.html
@@ -131,7 +129,7 @@ node test.mjs     # tests the built analysis and the page's own code
 | `src/doc.js`     | the file, with its undo history                           |
 | `src/graph.js`   | the graph: the JSON format, and the changes the blocks make (no DOM) |
 | `src/blocks.js`  | the blocks: account and attacker cards                    |
-| `compile.sh`     | compiles the analysis; run by `build.sh`, here or in the container |
+| `compile.sh`     | compiles the analysis; `build.sh` runs it in the container |
 | `Dockerfile`     | the container with the compiler                          |
 | `bundle.mjs`     | packs everything into one HTML file                       |
 | `licences/`      | the licences of the third-party code in the page          |

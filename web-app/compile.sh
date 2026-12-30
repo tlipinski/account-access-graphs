@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 # Usage: compile.sh
 #
-# Compiles the analysis to build/aag-web.wasm. Run by build.sh, here or in
-# the container (see Dockerfile). Needs wasm32-wasi-ghc on the PATH.
+# Compiles the analysis to build/aag-web.wasm. Runs in the
+# container that build.sh starts (see Dockerfile).
 set -eu
 cd "$(dirname "$0")"
 
