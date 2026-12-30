@@ -117,8 +117,8 @@ analysedDotTests = group "analysis and annotated drawing"
               mail = [r | r <- reports, arAccount r == V "mail"]
           in assertEqual "accounts" [V "mail", V "bank"] (map arAccount reports)
              ++ assertEqual "bank access, smaller sets first"
-                  [[[V "passport"], [V "pwdMail"], [V "phone", V "pwdBank"]]] (map arAccess bank)
-             ++ assertEqual "bank via recovery" [[[V "passport"], [V "pwdMail"]]] (map arViaRecovery bank)
+                  [[[V "passport"], [V "pwd_mail"], [V "phone", V "pwd_bank"]]] (map arAccess bank)
+             ++ assertEqual "bank via recovery" [[[V "passport"], [V "pwd_mail"]]] (map arViaRecovery bank)
              ++ assertEqual "bank recovery not redundant" [Just False] (map arRecoveryRedundant bank)
              ++ assertEqual "mail has no recovery" [Nothing] (map arRecoveryRedundant mail)
              ++ assertEqual "mail needs no recovery" [[]] (map arViaRecovery mail)
@@ -129,7 +129,7 @@ analysedDotTests = group "analysis and annotated drawing"
             [(V "transfer", [(V "bank", [V "card"])])] (enough ag)
       , withGraph [Init ["pwd", "card"], "bank" :<- ["pwd"], "transfer" :<- ["bank", "card"]] $ \ag ->
           assertEqual "a card of its own protects transfers" [] (enough ag)
-      , withGraph [Init ["pwd"], Init ["pwdMail"], "mail" :<- ["pwdMail"], "bank" :<- ["pwd", "mail"], "bank" :<~ ["mail"]] $ \ag ->
+      , withGraph [Init ["pwd"], Init ["pwd_mail"], "mail" :<- ["pwd_mail"], "bank" :<- ["pwd", "mail"], "bank" :<~ ["mail"]] $ \ag ->
           assertEqual "recovery counts: mail alone opens the bank"
             [(V "bank", [(V "mail", [V "pwd"])])] (enough ag)
       , withGraph [Init ["x"], "b" :<- ["a", "x"], "c" :<- ["y"]] $ \ag ->
@@ -169,7 +169,7 @@ analysedDotTests = group "analysis and annotated drawing"
       [ withGraph bankSrc $ \ag ->
           let creds = analyseCredentials ag (analyseAccounts ag)
               of_ c = [(crOpens r, crLocksOut r) | r <- creds, crCredential r == V c]
-          in assertEqual "pwdMail" [([V "mail", V "bank"], [V "mail"])] (of_ "pwdMail")
+          in assertEqual "pwd_mail" [([V "mail", V "bank"], [V "mail"])] (of_ "pwd_mail")
              ++ assertEqual "phone" [([], [])] (of_ "phone")
              ++ assertEqual "passport" [([V "bank"], [])] (of_ "passport")
       , withGraph [Init ["a"], "c" :<- ["a", "b"]] $ \ag ->
@@ -177,11 +177,11 @@ analysedDotTests = group "analysis and annotated drawing"
             [[]] [crLocksOut r | r <- analyseCredentials ag (analyseAccounts ag)]
       ]
   , test "attackers (bank example)"
-      [ withGraph (bankSrc ++ [Attacker "phisher" ["pwdMail", "pwdBank"], Attacker "courier" ["passport"], Attacker "nobody" ["phone"]]) $ \ag ->
+      [ withGraph (bankSrc ++ [Attacker "phisher" ["pwd_mail", "pwd_bank"], Attacker "courier" ["passport"], Attacker "nobody" ["phone"]]) $ \ag ->
           let attackers = analyseAttackers ag
               out = renderAnalysedDot "t" ag
           in assertEqual "phisher: mail by login, bank only through mail recovery"
-               [AttackerReport "phisher" [V "pwdMail", V "pwdBank"] [V "mail", V "bank"] [V "bank"] [(V "bank", [V "mail"])] Nothing]
+               [AttackerReport "phisher" [V "pwd_mail", V "pwd_bank"] [V "mail", V "bank"] [V "bank"] [(V "bank", [V "mail"])] Nothing]
                (take 1 attackers)
              ++ assertEqual "courier: bank through passport recovery"
                   [([V "bank"], [V "bank"], [(V "bank", [V "passport"])])]
@@ -204,10 +204,10 @@ analysedDotTests = group "analysis and annotated drawing"
       ]
   , test "kinds: accounts and the attackers they bring"
       [ withGraph
-          [ Init ["master", "pwdMail", "phone", "sim", "q"]
-          , "vault" :<- ["master", "totp"], "totp" :<- ["phone"], "pwdBank" :<- ["vault"]
-          , "mail" :<- ["pwdMail"], "mail" :<~ ["q"], "bank" :<- ["pwdBank", "sim"], "bank" :<~ ["mail"]
-          , Kinds Password ["master", "pwdMail", "pwdBank"], Kinds Credential ["totp"], Kinds Sms ["sim"]
+          [ Init ["master", "pwd_mail", "phone", "sim", "q"]
+          , "vault" :<- ["master", "totp"], "totp" :<- ["phone"], "pwd_bank" :<- ["vault"]
+          , "mail" :<- ["pwd_mail"], "mail" :<~ ["q"], "bank" :<- ["pwd_bank", "sim"], "bank" :<~ ["mail"]
+          , Kinds Password ["master", "pwd_mail", "pwd_bank"], Kinds Credential ["totp"], Kinds Sms ["sim"]
           , Kinds Device ["phone"], Kinds WeakSecret ["q"]
           , Attacker "guesser" ["master"] ] $ \ag ->
           let attackers = [(atName r, atHolds r, atFrom r, atGetsInto r, atBackdoors r) | r <- analyseAttackers ag]
@@ -215,13 +215,13 @@ analysedDotTests = group "analysis and annotated drawing"
                [V "vault", V "mail", V "bank"] (accounts ag)
              ++ assertEqual "attacker lines first, then kinds; a line replaces the kind's attacker of the same name"
                   [ ("guesser", [V "master"], Nothing, [], [])
-                  , ("phisher", [V "master", V "pwdBank", V "pwdMail"], Just "gets every password", [V "mail", V "bank"], [V "bank"])
+                  , ("phisher", [V "master", V "pwd_bank", V "pwd_mail"], Just "gets every password", [V "mail", V "bank"], [V "bank"])
                   , ("simswap", [V "sim"], Just "gets every sms", [], [])
-                  , ("remote", [V "master", V "pwdBank", V "pwdMail", V "sim", V "q"], Just "gets every password, sms and secret", [V "mail", V "bank"], [])
+                  , ("remote", [V "master", V "pwd_bank", V "pwd_mail", V "sim", V "q"], Just "gets every password, sms and secret", [V "mail", V "bank"], [])
                   , ("thief-phone", [V "phone"], Just "steals the device", [], []) ]
                   attackers
              ++ assertEqual "credential reports only name accounts"
-                  [[V "mail", V "bank"]] [crOpens c | c <- analyseCredentials ag (analyseAccounts ag), crCredential c == V "pwdMail"]
+                  [[V "mail", V "bank"]] [crOpens c | c <- analyseCredentials ag (analyseAccounts ag), crCredential c == V "pwd_mail"]
       , withGraph [Init ["q"], "mail" :<~ ["q"], Kinds WeakSecret ["q"]] $ \ag ->
           assertEqual "the guesser of the kind finds the backdoor"
             [("guesser", [V "mail"])] [(atName r, atBackdoors r) | r <- analyseAttackers ag]
@@ -239,10 +239,10 @@ analysedDotTests = group "analysis and annotated drawing"
   , test "annotations in the boxes"
       [ withGraph bankSrc $ \ag ->
           let out = renderAnalysedDot "bank" ag
-          in assertBool "bank access" ("access: {phone, pwdBank}" `isInfixOf` out)
-             ++ assertBool "bank via recovery" ("via recovery: {passport} {pwdMail}" `isInfixOf` out)
-             ++ assertBool "bank lockout" ("lockout: {passport, phone, pwdMail} {passport, pwdBank, pwdMail}" `isInfixOf` out
-                                          || "lockout: {passport, phone, pwdMail}" `isInfixOf` out)
+          in assertBool "bank access" ("access: {phone, pwd_bank}" `isInfixOf` out)
+             ++ assertBool "bank via recovery" ("via recovery: {passport} {pwd_mail}" `isInfixOf` out)
+             ++ assertBool "bank lockout" ("lockout: {passport, phone, pwd_mail} {passport, pwd_bank, pwd_mail}" `isInfixOf` out
+                                          || "lockout: {passport, phone, pwd_mail}" `isInfixOf` out)
              ++ assertBool "credential opens" ("opens alone: mail, bank" `isInfixOf` out)
              ++ assertBool "credential locks out" ("loss locks out: mail" `isInfixOf` out)
              ++ assertBool "title" ("label=<<b>bank</b>>;" `isInfixOf` out)
@@ -296,8 +296,8 @@ analysedDotTests = group "analysis and annotated drawing"
   where
     takeovers ag = [(arAccount r, arTakeover r, arTakeoverViaRecovery r) | r <- analyseAccounts ag]
     enough ag = [(arAccount r, arEnoughAlone r) | r <- analyseAccounts ag, not (null (arEnoughAlone r))]
-    bankSrc = [ Init ["pwdMail", "pwdBank", "phone", "passport"], "mail" :<- ["pwdMail"]
-              , "bank" :<- ["pwdBank", "phone"], "bank" :<~ ["mail"], "bank" :<~ ["passport"] ]
+    bankSrc = [ Init ["pwd_mail", "pwd_bank", "phone", "passport"], "mail" :<- ["pwd_mail"]
+              , "bank" :<- ["pwd_bank", "phone"], "bank" :<~ ["mail"], "bank" :<~ ["passport"] ]
     countOf pat s = length [() | t <- tails' s, pat `isPrefixOf` t]
     tails' [] = [[]]
     tails' s@(_ : r) = s : tails' r

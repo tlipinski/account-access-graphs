@@ -7,10 +7,10 @@
 //     "description": "…",
 //     "things": [
 //       { "name": "bank", "kind": "account", "description": "…",
-//         "ways": [{ "with": ["pwdBank", "phone"], "note": "…" },
+//         "ways": [{ "with": ["pwd_bank", "phone"], "note": "…" },
 //                  { "with": ["mail"], "recovery": true },
 //                  { "with": ["passport"], "recovery": true, "off": true }] },
-//       { "name": "pwdBank", "kind": "password", "held": true }
+//       { "name": "pwd_bank", "kind": "password", "held": true }
 //     ],
 //     "attackers": [{ "name": "thief", "description": "…", "holds": ["phone"] }]
 //   }

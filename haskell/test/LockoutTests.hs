@@ -60,9 +60,9 @@ coldLockoutTests = group "cold-start lockout base (AccountGraphLockout)"
                   [[V "master"]] (lockoutBase (agGraph ag) (V "bw") (initOrRoots ag))
       , withGraph (cycleSrc ++ ["other" :<- ["codes"]]) $ \ag ->
           assertEqual "credential report: codes locks out bw and ente"
-            [[V "bw", V "totpBw", V "ente", V "other"]]
+            [[V "bw", V "totp_bw", V "ente", V "other"]]
             [crLocksOut c | c <- analyseCredentials ag (analyseAccounts ag), crCredential c == V "codes"]
-      , withGraph [Init ["master"], "bw" :<- ["master", "totpBw"], "bw" :<~ ["master", "codes"], "totpBw" :<- ["ente"], "ente" :<- ["bw"]] $ \ag ->
+      , withGraph [Init ["master"], "bw" :<- ["master", "totp_bw"], "bw" :<~ ["master", "codes"], "totp_bw" :<- ["ente"], "ente" :<- ["bw"]] $ \ag ->
           assertEqual "codes not in V_init: no access, lockout [[]]"
             [([], [[]])] [(arAccess r, arLockout r) | r <- analyseAccounts ag, arAccount r == V "bw"]
       ]
@@ -94,9 +94,9 @@ coldLockoutTests = group "cold-start lockout base (AccountGraphLockout)"
   where
     cycleSrc =
       [ Init ["master", "codes"]
-      , "bw" :<- ["master", "totpBw"]
+      , "bw" :<- ["master", "totp_bw"]
       , "bw" :<~ ["master", "codes"]
-      , "totpBw" :<- ["ente"]
+      , "totp_bw" :<- ["ente"]
       , "ente" :<- ["bw"]
       ]
     roots g = [x | x <- vertices g, not (hasIncomingEdge g x)]

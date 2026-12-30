@@ -1,25 +1,25 @@
 {
   "format": 1,
-  "description": "An e-mail account and a bank account. The bank opens with pwdBank and the phone together, or by recovery through the mail account, or with the passport.",
+  "description": "An e-mail account and a bank account. The bank opens with pwd_bank and the phone together, or by recovery through the mail account, or with the passport.",
   "things": [
     {
       "name": "mail",
       "kind": "account",
       "ways": [
-        {"with": ["pwdMail"]}
+        {"with": ["pwd_mail"]}
       ]
     },
-    {"name": "pwdMail", "held": true},
+    {"name": "pwd_mail", "held": true},
     {
       "name": "bank",
       "kind": "account",
       "ways": [
-        {"with": ["pwdBank", "phone"]},
+        {"with": ["pwd_bank", "phone"]},
         {"with": ["mail"], "recovery": true},
         {"with": ["passport"], "recovery": true}
       ]
     },
-    {"name": "pwdBank", "held": true},
+    {"name": "pwd_bank", "held": true},
     {"name": "phone", "held": true},
     {"name": "passport", "held": true}
   ],
@@ -27,7 +27,7 @@
     {
       "name": "phisher",
       "description": "An attacker who phishes both passwords gets into the mail, and through the mail recovery into the bank: a backdoor.",
-      "holds": ["pwdMail", "pwdBank"]
+      "holds": ["pwd_mail", "pwd_bank"]
     }
   ]
 }

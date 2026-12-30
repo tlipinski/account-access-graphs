@@ -1,18 +1,18 @@
 {
   "format": 1,
-  "description": "A password manager (vault) holds the bank password, and an authenticator app on the phone makes the one-time codes.\n\nThe kinds say what a thing is. A thing with a kind is not an account, even if something opens it (pwdBank, totpMail, totpVault), and kinds bring their own attackers: a phisher for the passwords, a SIM swap for the SMS numbers, a remote attacker who has both, a thief for every device.",
+  "description": "A password manager (vault) holds the bank password, and an authenticator app on the phone makes the one-time codes.\n\nThe kinds say what a thing is. A thing with a kind is not an account, even if something opens it (pwd_bank, totp_mail, totp_vault), and kinds bring their own attackers: a phisher for the passwords, a SIM swap for the SMS numbers, a remote attacker who has both, a thief for every device.",
   "things": [
     {
       "name": "vault",
       "kind": "account",
       "ways": [
-        {"with": ["master", "totpVault"]},
+        {"with": ["master", "totp_vault"]},
         {"with": ["master", "codes"], "recovery": true, "note": "recovery codes printed on paper"}
       ]
     },
     {"name": "master", "kind": "password", "held": true},
     {
-      "name": "totpVault",
+      "name": "totp_vault",
       "kind": "credential",
       "ways": [
         {"with": ["phone"]}
@@ -20,7 +20,7 @@
     },
     {"name": "codes", "kind": "credential", "held": true},
     {
-      "name": "pwdBank",
+      "name": "pwd_bank",
       "kind": "password",
       "ways": [
         {"with": ["vault"], "note": "the bank password is stored in the vault"}
@@ -31,13 +31,13 @@
       "name": "mail",
       "kind": "account",
       "ways": [
-        {"with": ["pwdMail", "totpMail"]},
+        {"with": ["pwd_mail", "totp_mail"]},
         {"with": ["sim"], "recovery": true, "note": "reset by SMS"}
       ]
     },
-    {"name": "pwdMail", "kind": "password", "held": true},
+    {"name": "pwd_mail", "kind": "password", "held": true},
     {
-      "name": "totpMail",
+      "name": "totp_mail",
       "kind": "credential",
       "ways": [
         {"with": ["phone"]}
@@ -48,7 +48,7 @@
       "name": "bank",
       "kind": "account",
       "ways": [
-        {"with": ["pwdBank", "sim"], "note": "SMS code at login"},
+        {"with": ["pwd_bank", "sim"], "note": "SMS code at login"},
         {"with": ["mail"], "recovery": true}
       ]
     },

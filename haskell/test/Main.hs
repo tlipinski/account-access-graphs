@@ -60,7 +60,7 @@ graphTests = group "graph construction and accessors"
       , assertBool "graph without edges is consistent" (areColorsConsistent (graph "ab" [] ""))
       ]
   , test "incoming / hasIncomingEdge / colorsWithIncomingEdges"
-      [ assertEqual "incoming bank, colour a" [v "pwdBank", v "phone"] (incoming bankGraph (v "bank") (C 'a'))
+      [ assertEqual "incoming bank, colour a" [v "pwd_bank", v "phone"] (incoming bankGraph (v "bank") (C 'a'))
       , assertEqual "incoming bank, colour r" [v "mail"] (incoming bankGraph (v "bank") (C 'r'))
       , assertEqual "no incoming of unused colour" [] (incoming bankGraph (v "mail") (C 'p'))
       , assertBool "bank has incoming edges" (hasIncomingEdge bankGraph (v "bank"))
@@ -71,15 +71,15 @@ graphTests = group "graph construction and accessors"
       , assertBool "not hasIncomingEdgeOfColor" (not (hasIncomingEdgeOfColor bankGraph (v "mail") (C 'p')))
       ]
   , test "verticesWithEdgesTo / reachableVertices"
-      [ assertEqual "predecessors of bank" [v "pwdBank", v "phone", v "passport", v "mail"]
+      [ assertEqual "predecessors of bank" [v "pwd_bank", v "phone", v "passport", v "mail"]
           (verticesWithEdgesTo bankGraph (v "bank"))
       , assertEqual "everything leads to bank" (vertices bankGraph) (reachableVertices bankGraph [v "bank"])
-      , assertEqual "mail is reached only from its password" [v "pwdMail", v "mail"]
+      , assertEqual "mail is reached only from its password" [v "pwd_mail", v "mail"]
           (reachableVertices bankGraph [v "mail"])
       ]
   , test "removeEdges"
       [ assertEqual "recovery edges removed"
-          (edgesFromStrings [("pwdMail", "mail", 'a'), ("pwdBank", "bank", 'a'), ("phone", "bank", 'a')])
+          (edgesFromStrings [("pwd_mail", "mail", 'a'), ("pwd_bank", "bank", 'a'), ("phone", "bank", 'a')])
           (edges (removeEdges bankRecoveryEdges bankGraph))
       , assertEqual "vertices kept" (vertices bankGraph) (vertices (removeEdges bankRecoveryEdges bankGraph))
       , assertEqual "colours kept" (colors bankGraph) (colors (removeEdges bankRecoveryEdges bankGraph))
@@ -162,10 +162,10 @@ accessTests :: Test
 accessTests = group "access"
   [ test "accessFrom"
       [ assertEqual "mail password gives mail and, via recovery, bank"
-          [v "pwdMail", v "mail", v "bank"] (accessFrom bankGraph [v "pwdMail"])
-      , assertEqual "bank password alone is not enough" [v "pwdBank"] (accessFrom bankGraph [v "pwdBank"])
+          [v "pwd_mail", v "mail", v "bank"] (accessFrom bankGraph [v "pwd_mail"])
+      , assertEqual "bank password alone is not enough" [v "pwd_bank"] (accessFrom bankGraph [v "pwd_bank"])
       , assertEqual "bank password and phone open bank"
-          [v "pwdBank", v "phone", v "bank"] (accessFrom bankGraph [v "pwdBank", v "phone"])
+          [v "pwd_bank", v "phone", v "bank"] (accessFrom bankGraph [v "pwd_bank", v "phone"])
       , assertEqual "nothing from nothing" [] (accessFrom bankGraph [])
       ]
   , test "isAccessibleFrom"
@@ -175,15 +175,15 @@ accessTests = group "access"
       ]
   , test "accessBase with credentials as V_init"
       [ assertSetOfSets "bank"
-          [[v "pwdBank", v "phone"], [v "pwdMail"], [v "passport"]]
+          [[v "pwd_bank", v "phone"], [v "pwd_mail"], [v "passport"]]
           (accessBase bankGraph (v "bank") bankCredentials)
-      , assertSetOfSets "mail" [[v "pwdMail"]] (accessBase bankGraph (v "mail") bankCredentials)
+      , assertSetOfSets "mail" [[v "pwd_mail"]] (accessBase bankGraph (v "mail") bankCredentials)
       , assertSetOfSets "credential in V_init" [[v "phone"]] (accessBase bankGraph (v "phone") bankCredentials)
       , assertSetOfSets "root not in V_init" [] (accessBase bankGraph (v "phone") [])
       ]
   , test "minAccessTo uses all vertices as V_init"
       [ assertSetOfSets "bank"
-          [[v "pwdBank", v "phone"], [v "pwdMail"], [v "mail"], [v "passport"], [v "bank"]]
+          [[v "pwd_bank", v "phone"], [v "pwd_mail"], [v "mail"], [v "passport"], [v "bank"]]
           (minAccessTo bankGraph (v "bank"))
       ]
   , test "accessTo enumerates every access set"
@@ -205,25 +205,25 @@ lockoutTests :: Test
 lockoutTests = group "lockout"
   [ test "lockoutFrom"
       [ assertEqual "losing mail password and phone loses mail only"
-          [v "pwdMail", v "phone", v "mail"] (lockoutFrom bankGraph [v "pwdMail", v "phone"])
+          [v "pwd_mail", v "phone", v "mail"] (lockoutFrom bankGraph [v "pwd_mail", v "phone"])
       , assertEqual "also losing the passport loses bank"
-          [v "pwdMail", v "phone", v "passport", v "mail", v "bank"]
-          (lockoutFrom bankGraph [v "pwdMail", v "phone", v "passport"])
+          [v "pwd_mail", v "phone", v "passport", v "mail", v "bank"]
+          (lockoutFrom bankGraph [v "pwd_mail", v "phone", v "passport"])
       ]
   , test "isInLockoutFrom"
-      [ assertBool "bank locked" (isInLockoutFrom bankGraph (v "bank") [v "pwdBank", v "mail", v "passport"])
-      , assertBool "bank not locked" (not (isInLockoutFrom bankGraph (v "bank") [v "pwdBank", v "mail"]))
+      [ assertBool "bank locked" (isInLockoutFrom bankGraph (v "bank") [v "pwd_bank", v "mail", v "passport"])
+      , assertBool "bank not locked" (not (isInLockoutFrom bankGraph (v "bank") [v "pwd_bank", v "mail"]))
       ]
   , test "lockoutBase with credentials as V_init"
       [ assertSetOfSets "bank"
-          [[v "phone", v "pwdMail", v "passport"], [v "pwdBank", v "pwdMail", v "passport"]]
+          [[v "phone", v "pwd_mail", v "passport"], [v "pwd_bank", v "pwd_mail", v "passport"]]
           (lockoutBase bankGraph (v "bank") bankCredentials)
-      , assertSetOfSets "mail" [[v "pwdMail"]] (lockoutBase bankGraph (v "mail") bankCredentials)
+      , assertSetOfSets "mail" [[v "pwd_mail"]] (lockoutBase bankGraph (v "mail") bankCredentials)
       ]
   , test "minLockout uses all vertices as V_init"
       [ assertSetOfSets "bank"
-          [ [v "phone", v "mail", v "passport"], [v "phone", v "pwdMail", v "passport"]
-          , [v "pwdBank", v "mail", v "passport"], [v "pwdBank", v "pwdMail", v "passport"]
+          [ [v "phone", v "mail", v "passport"], [v "phone", v "pwd_mail", v "passport"]
+          , [v "pwd_bank", v "mail", v "passport"], [v "pwd_bank", v "pwd_mail", v "passport"]
           , [v "bank"] ]
           (minLockout bankGraph (v "bank"))
       ]
@@ -245,7 +245,7 @@ idGraphTests = group "id graphs"
       , assertEqual "inverse" (Map.fromList [(1, V 'a'), (2, V 'b')]) (idToVertexMap [vc 'a', vc 'b'])
       , assertEqual "getVertexId" 6 (getVertexId bankIds (v "bank"))
       , assertEqual "getVertexFromId" (v "phone") (getVertexFromId bankBack 3)
-      , assertEqual "getBaseFromIdBase" [[v "pwdMail", v "bank"]] (getBaseFromIdBase bankBack [[1, 6]])
+      , assertEqual "getBaseFromIdBase" [[v "pwd_mail", v "bank"]] (getBaseFromIdBase bankBack [[1, 6]])
       ]
   , test "toIdGraph"
       [ assertEqual "vertices" [1 .. 6] (verticesId bankIdGraph)
@@ -282,8 +282,8 @@ scoringTests = group "scoring schemes"
       , assertEqual "initialScore" 2 (initialScore sumScheme (v "phone"))
       , assertEqual "eval" 6 (eval sumScheme [1, 2, 3])
       , assertEqual "combine" 1 (combine sumScheme [4, 1, 3])
-      , assertEqual "evalSet" 3 (evalSet sumScheme [v "pwdBank", v "phone"])
-      , assertEqual "scoreFromBase" 3 (scoreFromBase sumScheme [[v "pwdBank", v "phone"], [v "passport"]])
+      , assertEqual "evalSet" 3 (evalSet sumScheme [v "pwd_bank", v "phone"])
+      , assertEqual "scoreFromBase" 3 (scoreFromBase sumScheme [[v "pwd_bank", v "phone"], [v "passport"]])
       ]
   , test "sumThenMin"
       [ assertEqual "security of bank: weakest access set is the mail password" 1
@@ -355,18 +355,18 @@ scoringTests = group "scoring schemes"
     sumScheme :: ScoringScheme String Int
     sumScheme = sumThenMin bankCredentials bankStrength
     -- 0 = vulnerable, 1 = not vulnerable
-    pwdVuln x = if x `elem` [v "pwdMail", v "pwdBank"] then 0 else 1
+    pwdVuln x = if x `elem` [v "pwd_mail", v "pwd_bank"] then 0 else 1
     phoneVuln x = if x == v "phone" then 0 else 1
     hierarchy x = case x of
       V "phone" -> 2
       V "passport" -> 3
       _ -> 1
     attacker x = case x of
-      V "pwdMail" -> [(Rem, ExpSkill)]
-      V "pwdBank" -> [(Rem, SomeSkill)]
+      V "pwd_mail" -> [(Rem, ExpSkill)]
+      V "pwd_bank" -> [(Rem, SomeSkill)]
       V "phone" -> [(Loc, NoSkill)]
       _ -> [(Loc, ExpSkill)]
-    secrecy x = if x == v "pwdMail" then NoSecret else Secret
+    secrecy x = if x == v "pwd_mail" then NoSecret else Secret
     location x = if x `elem` [v "phone", v "passport"] then Loc else Rem
 
 ------------------------------------------------------------------------------

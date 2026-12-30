@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "description": "A phone and what it opens: devices, the lock screen, open sessions, \"Sign in with Google\" and a reused password.",
+  "description": "A phone and what it opens: devices, the lock screen, open sessions, signing in to a shop with another account, and a reused password.",
   "things": [
     {
       "name": "phone_unlocked",
@@ -25,34 +25,35 @@
       "name": "sim",
       "kind": "sms",
       "held": true,
-      "description": "Your phone number. The lock screen shows SMS previews, so whoever holds the locked phone reads the codes, and through the SMS recovery of Google gets into everything. Let the SIM come from phone_unlocked instead (no previews), and the thief gets into nothing.",
+      "description": "Your phone number. The lock screen shows SMS previews, so whoever holds the locked phone reads the codes, and through the SMS recovery of the provider account gets into everything. Let the SIM come from phone_unlocked instead (no previews), and the thief gets into nothing.",
       "ways": [
         {"with": ["phone"]}
       ]
     },
     {
-      "name": "google",
+      "name": "provider",
       "kind": "account",
+      "description": "The account that your mail belongs to, and that you also sign in to other services with.",
       "ways": [
-        {"with": ["pwdGoogle", "totp"]},
-        {"with": ["pwdGoogle", "sim"]},
+        {"with": ["pwd_provider", "totp"]},
+        {"with": ["pwd_provider", "sim"]},
         {"with": ["sim"], "recovery": true},
         {"with": ["codes"], "recovery": true}
       ]
     },
-    {"name": "pwdGoogle", "kind": "password", "held": true},
+    {"name": "pwd_provider", "kind": "password", "held": true},
     {
       "name": "codes",
       "kind": "credential",
       "held": true,
-      "description": "Google backup codes, on paper."
+      "description": "Backup codes of the provider account, on paper."
     },
     {
-      "name": "gmail",
+      "name": "mail",
       "kind": "account",
-      "description": "Reading the mail, which is all a reset link needs. The Gmail app on the phone stays signed in: an open session.",
+      "description": "Reading the mail, which is all a reset link needs. The mail app on the phone stays signed in: an open session.",
       "ways": [
-        {"with": ["google"]},
+        {"with": ["provider"]},
         {"with": ["phone_unlocked"]}
       ]
     },
@@ -60,18 +61,18 @@
       "name": "bank",
       "kind": "account",
       "ways": [
-        {"with": ["pwdBank", "sim"]},
-        {"with": ["gmail"], "recovery": true}
+        {"with": ["pwd_bank", "sim"]},
+        {"with": ["mail"], "recovery": true}
       ]
     },
-    {"name": "pwdBank", "kind": "password", "held": true},
+    {"name": "pwd_bank", "kind": "password", "held": true},
     {
       "name": "shop",
       "kind": "account",
-      "description": "\"Sign in with Google\", or the Google password used again (the same thing, so a phished pwdGoogle opens the shop too).",
+      "description": "\"Sign in with\" the provider account, or its password used again (the same thing, so a phished pwd_provider opens the shop too).",
       "ways": [
-        {"with": ["google"]},
-        {"with": ["pwdGoogle"]}
+        {"with": ["provider"]},
+        {"with": ["pwd_provider"]}
       ]
     }
   ],

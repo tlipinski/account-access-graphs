@@ -31,22 +31,22 @@ test("bank: the report", async () => {
   const { accounts, credentials } = await analyse("bank", readFileSync(dir + "bank.json", "utf8"));
   assert.deepEqual(accounts.find((a) => a.name === "bank"), {
     name: "bank",
-    access: [["passport"], ["pwdMail"], ["phone", "pwdBank"]],
-    viaRecovery: [["passport"], ["pwdMail"]],
-    lockout: [["passport", "phone", "pwdMail"], ["passport", "pwdBank", "pwdMail"]],
+    access: [["passport"], ["pwd_mail"], ["phone", "pwd_bank"]],
+    viaRecovery: [["passport"], ["pwd_mail"]],
+    lockout: [["passport", "phone", "pwd_mail"], ["passport", "pwd_bank", "pwd_mail"]],
     recoveryRedundant: false,
     backdoorFor: ["phisher"],
     enoughAlone: [],
     takeover: [],
     takeoverViaRecovery: [],
   });
-  assert.deepEqual(credentials[0], { name: "pwdMail", opens: ["mail", "bank"], locksOut: ["mail"] });
+  assert.deepEqual(credentials[0], { name: "pwd_mail", opens: ["mail", "bank"], locksOut: ["mail"] });
 });
 
 test("phone: the lock screen", async () => {
   const { attackers } = await analyse("phone", readFileSync(dir + "phone.json", "utf8"));
   const thief = attackers.find((a) => a.name === "thief-phone");
-  assert.deepEqual(thief.getsInto, ["google", "gmail", "bank", "shop"]);
+  assert.deepEqual(thief.getsInto, ["provider", "mail", "bank", "shop"]);
   // no SMS previews: the SIM comes from the unlocked phone
   const g = JSON.parse(readFileSync(dir + "phone.json", "utf8"));
   const sim = g.things.find((t) => t.name === "sim");
@@ -59,7 +59,7 @@ test("phone: the lock screen", async () => {
 test("bank: the attacker", async () => {
   const { attackers } = await analyse("bank", readFileSync(dir + "bank.json", "utf8"));
   assert.deepEqual(attackers, [{
-    name: "phisher", from: null, holds: ["pwdMail", "pwdBank"], getsInto: ["mail", "bank"], backdoors: ["bank"],
+    name: "phisher", from: null, holds: ["pwd_mail", "pwd_bank"], getsInto: ["mail", "bank"], backdoors: ["bank"],
     recoveryUsed: [{ target: "bank", sources: ["mail"] }],
   }]);
 });
@@ -361,14 +361,14 @@ test("Blocks: what nothing uses goes", () => {
   const bank = G.view(g).entities.get("bank").ways;
   g = G.removeWay(g, bank.find((w) => w.sources.includes("passport")));
   assert.equal(g.things.some((t) => t.name === "passport"), false);
-  // the phisher holds pwdMail: it stays
-  g = G.removeSource(g, G.view(g).entities.get("mail").ways[0], "pwdMail");
+  // the phisher holds pwd_mail: it stays
+  g = G.removeSource(g, G.view(g).entities.get("mail").ways[0], "pwd_mail");
   assert.deepEqual(G.view(g).entities.get("mail").ways, []);
-  assert.ok(g.things.some((t) => t.name === "pwdMail"));
-  g = G.deleteThing(g, "pwdBank");
-  assert.deepEqual(g.attackers.map((a) => a.holds), [["pwdMail"]]);
+  assert.ok(g.things.some((t) => t.name === "pwd_mail"));
+  g = G.deleteThing(g, "pwd_bank");
+  assert.deepEqual(g.attackers.map((a) => a.holds), [["pwd_mail"]]);
   // the last thing an attacker holds takes the attacker, and then nothing uses it
-  g = G.removeHold(g, "phisher", "pwdMail");
+  g = G.removeHold(g, "phisher", "pwd_mail");
   assert.deepEqual(g.attackers, []);
   assert.deepEqual(g.things.map((t) => t.name), ["mail", "bank", "phone"]);
 });
@@ -377,11 +377,11 @@ test("Blocks: accounts and attackers", async () => {
   let g = G.fromJson(readFileSync(dir + "bank.json", "utf8"));
   g = G.addAccount(g, "shop");
   assert.ok((await run(g)).vertices.includes("shop"));
-  g = G.addThing(g, "pwdShop", "password");
-  g = G.addWay(g, "shop", ["pwdShop"], false);
+  g = G.addThing(g, "pwd_shop", "password");
+  g = G.addWay(g, "shop", ["pwd_shop"], false);
   g = G.addWay(g, "shop", ["mail"], true);
-  assert.deepEqual(g.things.find((t) => t.name === "shop").ways, [{ with: ["pwdShop"] }, { with: ["mail"], recovery: true }]);
-  assert.ok((await run(g)).init.includes("pwdShop"));
+  assert.deepEqual(g.things.find((t) => t.name === "shop").ways, [{ with: ["pwd_shop"] }, { with: ["mail"], recovery: true }]);
+  assert.ok((await run(g)).init.includes("pwd_shop"));
   g = G.addAttacker(g, "thief", "phone");
   g = G.addHold(g, "thief", "passport");
   let r = await run(g);

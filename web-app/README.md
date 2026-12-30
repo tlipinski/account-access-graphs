@@ -62,12 +62,12 @@ attacker left with nothing goes too.
       "name": "bank",
       "kind": "account",
       "ways": [
-        {"with": ["pwdBank", "phone"], "note": "app on the phone"},
+        {"with": ["pwd_bank", "phone"], "note": "app on the phone"},
         {"with": ["mail"], "recovery": true},
         {"with": ["passport"], "recovery": true, "off": true}
       ]
     },
-    {"name": "pwdBank", "kind": "password", "held": true},
+    {"name": "pwd_bank", "kind": "password", "held": true},
     {"name": "phone", "kind": "device", "held": true}
   ],
   "attackers": [{"name": "thief", "holds": ["phone"]}]

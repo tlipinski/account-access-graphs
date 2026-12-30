@@ -3,52 +3,52 @@
   "description": "A typical personal setup: two e-mail accounts that can recover each other, a SIM card used for SMS codes, and accounts that depend on them. The two mail accounts form a cycle: each is a way into the other.",
   "things": [
     {
-      "name": "gmail",
+      "name": "mail",
       "kind": "account",
       "ways": [
-        {"with": ["pwdGmail", "phone"]},
-        {"with": ["proton"], "recovery": true},
+        {"with": ["pwd_mail", "phone"]},
+        {"with": ["mail2"], "recovery": true},
         {"with": ["sim"], "recovery": true}
       ]
     },
-    {"name": "pwdGmail", "kind": "password", "held": true},
+    {"name": "pwd_mail", "kind": "password", "held": true},
     {"name": "phone", "held": true},
     {
-      "name": "proton",
+      "name": "mail2",
       "kind": "account",
       "ways": [
-        {"with": ["pwdProton", "totpApp"]},
-        {"with": ["gmail"], "recovery": true}
+        {"with": ["pwd_mail2", "totp_app"]},
+        {"with": ["mail"], "recovery": true}
       ]
     },
     {"name": "sim", "kind": "sms", "held": true},
-    {"name": "pwdProton", "kind": "password", "held": true},
-    {"name": "totpApp", "held": true},
+    {"name": "pwd_mail2", "kind": "password", "held": true},
+    {"name": "totp_app", "held": true},
     {
       "name": "bank",
       "kind": "account",
       "ways": [
-        {"with": ["pwdBank", "sim"]},
+        {"with": ["pwd_bank", "sim"]},
         {"with": ["passport"], "recovery": true}
       ]
     },
-    {"name": "pwdBank", "kind": "password", "held": true},
+    {"name": "pwd_bank", "kind": "password", "held": true},
     {"name": "passport", "held": true},
     {
       "name": "shop",
       "kind": "account",
       "ways": [
-        {"with": ["pwdShop"]},
-        {"with": ["gmail"], "recovery": true}
+        {"with": ["pwd_shop"]},
+        {"with": ["mail"], "recovery": true}
       ]
     },
-    {"name": "pwdShop", "kind": "password", "held": true}
+    {"name": "pwd_shop", "kind": "password", "held": true}
   ],
   "attackers": [
     {
       "name": "thief",
       "description": "Steals the unlocked phone.",
-      "holds": ["phone", "sim", "totpApp"]
+      "holds": ["phone", "sim", "totp_app"]
     }
   ]
 }

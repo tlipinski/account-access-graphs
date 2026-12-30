@@ -4,19 +4,19 @@
 -- >   "format": 1,
 -- >   "description": "An e-mail account and a bank account.",
 -- >   "things": [
--- >     {"name": "mail", "kind": "account", "ways": [{"with": ["pwdMail"]}]},
--- >     {"name": "pwdMail", "kind": "password", "held": true},
+-- >     {"name": "mail", "kind": "account", "ways": [{"with": ["pwd_mail"]}]},
+-- >     {"name": "pwd_mail", "kind": "password", "held": true},
 -- >     {
 -- >       "name": "bank",
 -- >       "kind": "account",
 -- >       "description": "Main bank.",
 -- >       "ways": [
--- >         {"with": ["pwdBank", "phone"], "note": "app on the phone"},
+-- >         {"with": ["pwd_bank", "phone"], "note": "app on the phone"},
 -- >         {"with": ["mail"], "recovery": true},
 -- >         {"with": ["passport"], "recovery": true, "off": true}
 -- >       ]
 -- >     },
--- >     {"name": "pwdBank", "kind": "password", "held": true},
+-- >     {"name": "pwd_bank", "kind": "password", "held": true},
 -- >     {"name": "phone", "kind": "device", "held": true},
 -- >     {"name": "passport", "held": true}
 -- >   ],

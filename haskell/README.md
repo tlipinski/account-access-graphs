@@ -20,22 +20,22 @@ the files that the web page in `../web-app` saves.
   "format": 1,
   "description": "An e-mail account and a bank account.",
   "things": [
-    {"name": "mail", "kind": "account", "ways": [{"with": ["pwdMail"]}]},
-    {"name": "pwdMail", "held": true},
+    {"name": "mail", "kind": "account", "ways": [{"with": ["pwd_mail"]}]},
+    {"name": "pwd_mail", "held": true},
     {
       "name": "bank",
       "kind": "account",
       "ways": [
-        {"with": ["pwdBank", "phone"], "note": "app on the phone"},
+        {"with": ["pwd_bank", "phone"], "note": "app on the phone"},
         {"with": ["mail"], "recovery": true},
         {"with": ["passport"], "recovery": true}
       ]
     },
-    {"name": "pwdBank", "held": true},
+    {"name": "pwd_bank", "held": true},
     {"name": "phone", "held": true},
     {"name": "passport", "held": true}
   ],
-  "attackers": [{"name": "phisher", "holds": ["pwdMail", "pwdBank"]}]
+  "attackers": [{"name": "phisher", "holds": ["pwd_mail", "pwd_bank"]}]
 }
 ```
 
@@ -45,7 +45,7 @@ the files that the web page in `../web-app` saves.
   control characters; two things cannot share one.
 - `ways` are the ways into a thing. A way gives access with **all** the
   things in `with` together, and the ways of a thing are alternatives. In
-  the example, the bank is opened by pwdBank **and** phone, **or** by mail,
+  the example, the bank is opened by pwd_bank **and** phone, **or** by mail,
   **or** by the passport.
 - A way with `"recovery": true` is a recovery path: its edges are recovery
   edges (E_rec).
@@ -67,7 +67,7 @@ the files that the web page in `../web-app` saves.
   `bank.json:7: expected ',' or ']' after a value in a list`. What is wrong
   in the graph comes with where it is, every mistake on a line of its own:
   `bank.json: things[2] (bank): ways[0]: with: expected a list`,
-  `bank.json: bank: a way with "pwdBnak", which is not a thing`.
+  `bank.json: bank: a way with "pwd_bnak", which is not a thing`.
 
 Nobody has to write these files by hand: the web page builds them with
 clicks. Vertices and colours are strings, so a file gives a
@@ -172,9 +172,9 @@ every attacker, `analyseAttackers` (in `AccountGraphAnalysis`) reports:
   into without the recovery edges of the graph (of any account);
 - the recovery ways into those accounts that they can use without getting
   into the account first. These are the ways to look at. On a cycle where
-  gmail recovers by sim and proton by gmail, which lets them into both
-  accounts, the recovery of gmail by proton is not listed, because they need
-  gmail to reach proton.
+  mail recovers by sim and mail2 by mail, which lets them into both
+  accounts, the recovery of mail by mail2 is not listed, because they need
+  mail to reach mail2.
 
 `isBackdoorFor g erec held v` is the predicate. It is `hasBackdoor` from
 Section 6 of the paper with a two-level attacker model in the style of
@@ -207,8 +207,8 @@ Java front end ran on its `X_full` vertices (an account plus the extra
 credentials for, say, transfers).
 
 It also finds a second factor kept next to the password: when both
-`pwdShop` and `totpShop` come from `vault`, the report on shop says that
-`totpShop` alone is enough. In `examples/manager.json` transfers need
+`pwd_shop` and `totp_shop` come from `vault`, the report on shop says that
+`totp_shop` alone is enough. In `examples/manager.json` transfers need
 the bank and an SMS code, but the SMS reset of the mail already leads into
 the bank, so the SIM alone is enough.
 
@@ -220,9 +220,9 @@ password manager or the codes of an authenticator app. A kind says what
 such a thing is, and the reports leave it out of the accounts:
 
 ```json
-{"name": "mail", "kind": "account", "ways": [{"with": ["pwdMail", "totpMail"]}]},
-{"name": "totpMail", "kind": "credential", "ways": [{"with": ["phone"]}], "description": "the authenticator app on the phone"},
-{"name": "pwdBank", "kind": "password", "ways": [{"with": ["vault"]}], "description": "stored in the password manager"}
+{"name": "mail", "kind": "account", "ways": [{"with": ["pwd_mail", "totp_mail"]}]},
+{"name": "totp_mail", "kind": "credential", "ways": [{"with": ["phone"]}], "description": "the authenticator app on the phone"},
+{"name": "pwd_bank", "kind": "password", "ways": [{"with": ["vault"]}], "description": "stored in the password manager"}
 ```
 
 Kinds also bring attackers, so a file needs no attackers of its own to be
@@ -247,7 +247,7 @@ attacker of their own.
 
 `deviceStealAttacker` steals every device at once; here every device has a
 thief of its own, which shows what each loss costs. A device opens what its
-edges say: give `totpMail` a way with `phone` for an app on the phone. An
+edges say: give `totp_mail` a way with `phone` for an app on the phone. An
 attacker of the file with the same name as one of these replaces it. `allAttackers` in
 `AccountGraphAnalysis` lists them all.
 
@@ -262,14 +262,14 @@ things and ways they make. `examples/phone.json` uses most of them.
 
 | Situation | Things and ways |
 |---|---|
-| A password kept in a password manager | `pwdBank` with a way from `vault` |
-| The same password for two accounts | the same thing in both: `pwdMail` in a way into mail and into shop |
-| "Sign in with Google" | a way into shop with `google` |
+| A password kept in a password manager | `pwd_bank` with a way from `vault` |
+| The same password for two accounts | the same thing in both: `pwd_mail` in a way into mail and into shop |
+| "Sign in with …" another account | a way into shop with `provider`, that account |
 | Unlocking a device | `phone_unlocked` with the ways phone & pin and phone & finger; `phone` is the device you hold, of kind device |
 | An app on the device | a way from the unlocked device: `totp` from `phone_unlocked` |
 | SMS previews on the lock screen | `sim` with a way from `phone`: the locked phone shows the codes. Without previews: from `phone_unlocked` |
 | An app that stays signed in (an open session) | a way into the account with `phone_unlocked` |
-| An open session that gives only part of the account | a thing for that part, such as `gmail` (reading the mail) with the ways `google` and `phone_unlocked`; recovery by mail then needs only `gmail` |
+| An open session that gives only part of the account | a thing for that part, such as `mail` (reading the mail) with the ways `provider` and `phone_unlocked`; recovery by mail then needs only `mail` |
 | A step beyond the login, such as transfers | `transfer` with the way bank & card (see "Steps that add nothing") |
 | Two phones | a thing for each and for each number: `phone1`, `sim1`, `phone2`, `sim2` |
 | Recovery codes on paper | a held thing, as a recovery way: `codes` |
@@ -278,7 +278,7 @@ things and ways they make. `examples/phone.json` uses most of them.
 Two things to keep in mind:
 
 - An open session counts as a way in, for the lockout base too: with a way
-  into gmail with `phone_unlocked`, losing the Google password does not lock
+  into mail with `phone_unlocked`, losing the provider password does not lock
   you out of the mail while the phone works. Switch the way off to see the
   lockout without the session.
 - A thief who steals a device gets what its ways give from the locked
@@ -287,7 +287,7 @@ Two things to keep in mind:
   unlocked.
 
 In `examples/phone.json` the lock screen shows SMS previews. Whoever steals
-the locked phone reads the codes, resets Google by SMS, and gets into the
+the locked phone reads the codes, resets the provider account by SMS, and gets into the
 mail, the bank and the shop. With the SIM from `phone_unlocked` instead, the
 thief gets into nothing.
 
@@ -319,7 +319,7 @@ How it compares with `lockoutBase` from the paper:
   give the same result. The tests check this on every small graph.
 - On cycles, `lockoutFrom` takes the least fixpoint, which never forces the
   accounts of a cycle out: they keep each other alive. Example: bw opens
-  with master & totpBw and recovers with master & codes, totpBw comes from
+  with master & totp_bw and recovers with master & codes, totp_bw comes from
   ente, and ente from bw. Losing
   `codes` leaves no way into the cycle, so `coldLockoutBase` lists `{codes}`
   next to `{master}`. `lockoutBase` lists only `{master}`.

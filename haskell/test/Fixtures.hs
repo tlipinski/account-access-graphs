@@ -7,28 +7,28 @@ import Data.List (subsequences)
 -- * Small realistic example, in the shape the Java front end generated
 --   (string vertices, character colours).
 --
---   Credentials: pwdMail, pwdBank, phone, passport
+--   Credentials: pwd_mail, pwd_bank, phone, passport
 --   Accounts:    mail, bank
 --
---   pwdMail  --a--> mail          (login to mail with its password)
---   pwdBank  --a--> bank  \       (login to bank needs password AND phone:
---   phone    --a--> bank  /        two edges of the same colour)
---   mail     --r--> bank          (recovery of bank via e-mail)
---   passport --p--> bank          (in-person recovery with passport)
+--   pwd_mail  --a--> mail          (login to mail with its password)
+--   pwd_bank  --a--> bank  \       (login to bank needs password AND phone:
+--   phone     --a--> bank  /        two edges of the same colour)
+--   mail      --r--> bank          (recovery of bank via e-mail)
+--   passport  --p--> bank          (in-person recovery with passport)
 
 bankGraph :: Graph String Char
 bankGraph = G (verticesFromStrings bankVertexNames) bankEdges bankColors
 
 bankVertexNames :: [String]
-bankVertexNames = ["pwdMail", "pwdBank", "phone", "passport", "mail", "bank"]
+bankVertexNames = ["pwd_mail", "pwd_bank", "phone", "passport", "mail", "bank"]
 
 bankCredentials :: [Vertex String]
-bankCredentials = verticesFromStrings ["pwdMail", "pwdBank", "phone", "passport"]
+bankCredentials = verticesFromStrings ["pwd_mail", "pwd_bank", "phone", "passport"]
 
 bankEdges :: [Edge String Char]
 bankEdges = edgesFromStrings
-  [ ("pwdMail", "mail", 'a')
-  , ("pwdBank", "bank", 'a')
+  [ ("pwd_mail", "mail", 'a')
+  , ("pwd_bank", "bank", 'a')
   , ("phone", "bank", 'a')
   , ("mail", "bank", 'r')
   , ("passport", "bank", 'p')
@@ -43,8 +43,8 @@ bankRecoveryEdges = edgesFromStrings [("mail", "bank", 'r'), ("passport", "bank"
 
 -- | Initial scores: how hard each credential is for an attacker to obtain.
 bankStrength :: Num d => Vertex String -> d
-bankStrength (V "pwdMail") = 1
-bankStrength (V "pwdBank") = 1
+bankStrength (V "pwd_mail") = 1
+bankStrength (V "pwd_bank") = 1
 bankStrength (V "phone") = 2
 bankStrength (V "passport") = 10
 bankStrength _ = 0
