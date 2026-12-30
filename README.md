@@ -104,6 +104,7 @@ Each account has a card, with its ways to sign in and its ways to recover.
 | Require one more thing in a way | **+** at the end of the line |
 | Use something new | Type its name in the picker, then click what it is. It counts as held, unless it is an account |
 | Take a thing out of a way | **×** on the block |
+| Use another thing in its place, in this way only | Click its block, **Replace in this way…** |
 | Remove a way | **×** at the end of the line |
 | Leave a way out of the analysis, but keep it | Point at the line, **switch off** |
 | Rename a thing everywhere | Click its block, type the name, press Enter |
@@ -237,7 +238,7 @@ Choose one under **Example** at the top of the page:
 - [`MIGRATION.md`](MIGRATION.md): how the page replaced the original Java
   front end
 
-To build and test the page you need node, npm and GHC's WebAssembly backend
+To build and test the page you need node, npm and Docker or Podman
 (see [`web-app/README.md`](web-app/README.md)):
 
 ```sh

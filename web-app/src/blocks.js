@@ -129,16 +129,44 @@ export function createBlocks(root, { apply, undo, redo, template }) {
     })];
   }
 
-  function chip(name, { onRemove, removeLabel } = {}) {
+  /** `replacer(name)`: how to put something else in this chip's place, for
+   * its card (see openEntity). */
+  function chip(name, { onRemove, removeLabel, replacer } = {}) {
     const e = model.entities.get(name);
     const kind = model.accounts.includes(name) ? "account" : e?.kind ?? "plain";
     const held = model.held(name);
     const button = el("button", { type: "button", className: "chip-name", title: held ? "You hold it at the start" : "" },
       ...(held ? [hand()] : []), name);
-    button.onclick = () => openEntity(button, name);
+    button.onclick = () => openEntity(button, name, replacer);
     return el("span", { className: `chip k-${kind}${held ? " held" : ""}` }, button,
       ...(onRemove ? [Object.assign(el("button", { type: "button", className: "chip-x", ariaLabel: removeLabel }, "×"), { onclick: onRemove })] : []));
   }
+
+  /** Replacing a thing in one way. It is looked up again each time, since the
+   * graph can change (a new name, undo) while the card is open. */
+  const wayReplacer = ({ target, index }) => (name) => {
+    const w = model.entities.get(target)?.ways[index];
+    if (!w?.sources.includes(name)) return null;
+    return {
+      label: "Replace in this way…",
+      title: `Instead of ${name}, in this way into ${target}`,
+      allowNew: true,
+      exclude: [target, ...w.sources, ...[...model.vertices].filter((n) => G.replaceRepeats(graph, w, name, n))],
+      done: (to, kind) => apply(G.replaceSource(withNew(graph, to, kind), w, name, to)),
+    };
+  };
+
+  /** Replacing a thing that an attacker gets. */
+  const holdReplacer = (attacker) => (name) => {
+    const a = model.attackers.find((x) => x.name === attacker);
+    if (!a?.holds.includes(name)) return null;
+    return {
+      label: "Replace for this attacker…",
+      title: `Instead of ${name}, ${attacker} gets`,
+      exclude: a.holds,
+      done: (to) => apply(G.replaceHold(graph, attacker, name, to)),
+    };
+  };
 
   /** The rows of ways into `target`, of one sort (logins or recovery). */
   function wayRows(target, recovery) {
@@ -155,7 +183,7 @@ export function createBlocks(root, { apply, undo, redo, template }) {
       const row = el("div", { className: `way${w.off ? " off" : ""}` },
         ...(w.off ? [el("span", { className: "off-label" }, "off:")] : []),
         ...w.sources.flatMap((s, i) => [i ? el("span", { className: "and", title: "and: all of these together" }, "&") : "",
-          chip(s, { onRemove: () => apply(G.removeSource(graph, w, s)), removeLabel: `Remove ${s} from this way` })]),
+          chip(s, { onRemove: () => apply(G.removeSource(graph, w, s)), removeLabel: `Remove ${s} from this way`, replacer: wayReplacer(w) })]),
         add,
         editable(w.note, {
           className: "note", placeholder: "✎ note", label: "A note on this way",
@@ -209,6 +237,7 @@ export function createBlocks(root, { apply, undo, redo, template }) {
           // an attacker who holds nothing is an error: the last one takes the attacker
           onRemove: () => apply(G.removeHold(graph, a.name, h)),
           removeLabel: `${a.name} does not get ${h}`,
+          replacer: holdReplacer(a.name),
         })),
         add),
       ...(report ? [el("div", { className: "attacker-result" },
@@ -318,8 +347,9 @@ export function createBlocks(root, { apply, undo, redo, template }) {
   }
 
   /** The card of a thing: its name, kind, whether you hold it, where it
-   * comes from, what it opens, who gets it. */
-  function openEntity(anchor, first) {
+   * comes from, what it opens, who gets it. Opened from a way or an
+   * attacker, it can also put something else in its place there. */
+  function openEntity(anchor, first, replacer) {
     let name = first;
     const draw = () => {
       const e = model.entities.get(name);
@@ -347,7 +377,11 @@ export function createBlocks(root, { apply, undo, redo, template }) {
       const attackers = (info?.attackers ?? []).filter((a) => a.holds.includes(name) || a.getsInto.includes(name)).map((a) => a.name);
       const remove = el("button", { type: "button", className: "danger" }, `Delete ${name} everywhere`);
       remove.onclick = () => { close(); apply(G.deleteThing(graph, name)); };
+      const replacing = replacer?.(name);
+      const replace = el("button", { type: "button" }, replacing?.label ?? "");
+      replace.onclick = () => pick(replace, replacing, (to, kind) => { close(); replacing.done(to, kind); });
       return [
+        ...(replacing ? [el("div", { className: "row" }, replace)] : []),
         el("div", { className: "row" }, input, el("span", { className: "none small" }, "Enter renames it everywhere")),
         problem,
         el("div", { className: "kinds", role: "group", ariaLabel: "What it is" },

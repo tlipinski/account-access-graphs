@@ -176,6 +176,19 @@ export const removeSource = (g, way, name) => change(g, (o) => {
   tidy(o);
 });
 
+/** Would the way be the same as another with `to` in the place of `from`? */
+export const replaceRepeats = (g, way, from, to) =>
+  duplicate(find(g, way.target), way.index, way.sources.map((s) => (s === from ? to : s)));
+
+/** Puts another thing in the place of a source, in this way only: nothing if
+ * the way has that thing already or would be the same as another. */
+export const replaceSource = (g, way, from, to) => change(g, (o) => {
+  const w = wayOf(o, way);
+  if (w.with.includes(to) || replaceRepeats(o, way, from, to)) return;
+  w.with = w.with.map((s) => (s === from ? to : s));
+  tidy(o);
+});
+
 export const removeWay = (g, way) => change(g, (o) => {
   find(o, way.target).ways.splice(way.index, 1);
   tidy(o);
@@ -246,6 +259,13 @@ export const addHold = (g, name, thing) => change(g, (o) => {
 export const removeHold = (g, name, thing) => change(g, (o) => {
   const a = attacker(o, name);
   a.holds = a.holds.filter((h) => h !== thing);
+  tidy(o);
+});
+/** Puts another thing in the place of one that an attacker holds. */
+export const replaceHold = (g, name, from, to) => change(g, (o) => {
+  const a = attacker(o, name);
+  if (a.holds.includes(to)) return;
+  a.holds = a.holds.map((h) => (h === from ? to : h));
   tidy(o);
 });
 /** A new attacker, who holds one thing to begin with (an attacker who holds

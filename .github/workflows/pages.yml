@@ -14,6 +14,7 @@ permissions:
 env:
   # The version of GHC's WebAssembly backend: a commit of
   # https://github.com/haskell-wasm/ghc-wasm-meta and one of its flavours.
+  # web-app/Dockerfile has the same version: change both.
   # After changing it, check web-app/licences (see web-app/README.md).
   GHC_WASM_META: f82e579926cf0933eeaa094787b6a7a6cfc3c369
   FLAVOUR: "9.14"

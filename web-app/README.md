@@ -33,7 +33,10 @@ you hold it at the start. You work with clicks:
   set its kind and whether you hold it, describe it, and say where it comes
   from, such as a password kept in a password manager. The card also shows what it is
   used for and which attackers get it, and it can delete the thing
-  everywhere.
+  everywhere. **Replace in this way…** puts another thing, existing or new,
+  in its place in that one way; the note and the rest of the way stay. On an
+  attacker's card, **Replace for this attacker…** does the same with what
+  the attacker gets, from the things the graph has.
 - **Attackers** have cards of their own: what they get, and what that gets
   them into.
 - **Notes and descriptions:** click a note at the end of a line to change
@@ -98,9 +101,16 @@ is out of date would give a wrong analysis.
 
 ## Building
 
-Needs node, npm and GHC's WebAssembly backend, which
+Needs node, npm and Docker or Podman. The analysis is compiled in a
+container (`Dockerfile`) with GHC's WebAssembly backend. The first build
+downloads the compiler, which takes some minutes and about 2 GB; after that, a
+build takes seconds. `CONTAINER=podman ./build.sh` chooses Podman when both
+are there.
+
+Without a container: install the backend with
 [ghc-wasm-meta](https://gitlab.haskell.org/haskell-wasm/ghc-wasm-meta)
-installs into `~/.ghc-wasm` (or into `$PREFIX`; then set `GHC_WASM` to it).
+into `~/.ghc-wasm` (or into `$PREFIX`; then set `GHC_WASM` to it).
+`build.sh` uses it if it is there.
 
 ```sh
 ./build.sh        # writes dist/aag.html
@@ -121,6 +131,8 @@ node test.mjs     # tests the built analysis and the page's own code
 | `src/doc.js`     | the file, with its undo history                           |
 | `src/graph.js`   | the graph: the JSON format, and the changes the blocks make (no DOM) |
 | `src/blocks.js`  | the blocks: account and attacker cards                    |
+| `compile.sh`     | compiles the analysis; run by `build.sh`, here or in the container |
+| `Dockerfile`     | the container with the compiler                          |
 | `bundle.mjs`     | packs everything into one HTML file                       |
 | `licences/`      | the licences of the third-party code in the page          |
 
@@ -130,7 +142,7 @@ node test.mjs     # tests the built analysis and the page's own code
 its licences. `licences/index.json` lists them; the bundler puts the texts
 into the page. Update it when a dependency or the version of GHC changes. To
 see which libraries the analysis links, add `-optl-Wl,-Map=FILE` to the
-`wasm32-wasi-ghc` line in `build.sh`. GHC's runtime includes GMP, which is
+`wasm32-wasi-ghc` line in `compile.sh`. GHC's runtime includes GMP, which is
 under the LGPL: the sources of the page have to stay available with it.
 
 ## Publishing

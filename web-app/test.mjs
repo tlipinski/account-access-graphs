@@ -267,6 +267,12 @@ test("Blocks: adding and removing sources and ways", async () => {
           (ds) => ds.flatMap((d) => (is(d) ? (dup ? [] : [{ ...d, sources: left }]) : [d])), `remove ${s} from ${label}`);
         assert.ok(!hidden || dup);
       }
+      for (const s of w.sources) {
+        const to = names.find((n) => n !== w.target && !w.sources.includes(n) && !G.replaceRepeats(g, w, s, n));
+        if (!to) continue;
+        await checkChange(file, g, (x) => G.replaceSource(x, w, s, to),
+          (ds) => ds.map((d) => (is(d) ? { ...d, sources: d.sources.map((x) => (x === s ? to : x)) } : d)), `${to} for ${s} in ${label}`);
+      }
       await checkChange(file, g, (x) => G.removeWay(x, w), (ds) => ds.filter((d) => !is(d)), `remove ${label}`);
       await checkChange(file, g, (x) => G.setOff(x, w, true), (ds) => ds.filter((d) => !is(d)), `switch off ${label}`);
       await checkChange(file, g, (x) => G.setOff(G.setOff(x, w, true), w, false), (ds) => ds, `switch on ${label}`);
@@ -323,6 +329,31 @@ test("Blocks: kinds and what you hold", async () => {
       assert.equal(after.init.length, before.init.length + (held ? 1 : -1));
     }
   }
+});
+
+test("Blocks: replacing a thing in one place", () => {
+  const thing = (name, kind, ways = []) => ({ name, kind, ways });
+  const g = G.canon({
+    things: [thing("p", "password"), thing("q", "password"), thing("phone", "device"),
+      thing("a", "account", [{ with: ["p", "phone"], recovery: true, note: "n", off: true }, { with: ["q", "phone"] }]),
+      thing("b", "account", [{ with: ["p"] }])],
+    attackers: [{ name: "thief", holds: ["phone", "q"] }],
+  });
+  const ways = (x, name) => x.things.find((t) => t.name === name).ways;
+  const [first] = G.view(g).entities.get("a").ways;
+  // the place, note, sort and switch stay, and so do the other ways
+  const h = G.replaceSource(G.addThing(g, "key", "device"), first, "p", "key");
+  assert.deepEqual(ways(h, "a"), [{ with: ["key", "phone"], recovery: true, note: "n", off: true }, { with: ["q", "phone"] }]);
+  assert.deepEqual(ways(h, "b"), [{ with: ["p"] }]);
+  // not one that is there already, nor a way like another
+  assert.deepEqual(G.replaceSource(g, first, "p", "phone"), g);
+  assert.equal(G.replaceRepeats(g, first, "p", "q"), true);
+  assert.deepEqual(G.replaceSource(g, first, "p", "q"), g);
+  // what nothing uses any more goes
+  const [only] = G.view(h).entities.get("b").ways;
+  assert.equal(G.replaceSource(h, only, "p", "q").things.some((t) => t.name === "p"), false);
+  assert.deepEqual(G.replaceHold(g, "thief", "phone", "p").attackers[0].holds, ["p", "q"]);
+  assert.deepEqual(G.replaceHold(g, "thief", "phone", "q"), g);
 });
 
 test("Blocks: what nothing uses goes", () => {
