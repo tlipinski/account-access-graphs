@@ -199,8 +199,8 @@ function report({ accounts, credentials, attackers }) {
     el("td", {}, a.getsInto.join(", ") || none()),
     el("td", {}, ...(a.backdoors.length
       ? [el("div", { className: "recovery" }, a.backdoors.join(", ")),
-         el("div", { className: "none" }, "through:"),
-         ...a.recoveryUsed.map((r) => el("div", {}, el("code", {}, `[${r.target}] * ${r.sources.join(" + ")}`)))]
+         el("div", { className: "none" }, "how:"),
+         ...a.recoveryUsed.map((r) => el("div", {}, `recovers ${r.target} with ${r.sources.join(" + ")}`))]
       : [none()])))));
 
   $("credentials").replaceChildren(...credentials.map((c) => el("tr", {},
