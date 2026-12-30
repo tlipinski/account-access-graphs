@@ -51,20 +51,20 @@ coldLockoutTests = group "cold-start lockout base (AccountGraphLockout)"
       [ withGraph cycleSrc $ \ag ->
           let reports = analyseAccounts ag
               of_ x = [r | r <- reports, arAccount r == V x]
-          in assertEqual "bw access" [[[V "codes", V "master"]]] (map arAccess (of_ "bw"))
-             ++ assertEqual "losing the codes locks out bw"
-                  [[[V "codes"], [V "master"]]] (map arLockout (of_ "bw"))
-             ++ assertEqual "and ente" [[[V "codes"], [V "master"]]] (map arLockout (of_ "ente"))
-             ++ assertEqual "the recovery is not redundant" [Just False] (map arRecoveryRedundant (of_ "bw"))
+          in assertEqual "vault access" [[[V "codes", V "master"]]] (map arAccess (of_ "vault"))
+             ++ assertEqual "losing the codes locks out vault"
+                  [[[V "codes"], [V "master"]]] (map arLockout (of_ "vault"))
+             ++ assertEqual "and authenticator" [[[V "codes"], [V "master"]]] (map arLockout (of_ "authenticator"))
+             ++ assertEqual "the recovery is not redundant" [Just False] (map arRecoveryRedundant (of_ "vault"))
              ++ assertSetOfSets "lockoutBase (paper) misses {codes}"
-                  [[V "master"]] (lockoutBase (agGraph ag) (V "bw") (initOrRoots ag))
+                  [[V "master"]] (lockoutBase (agGraph ag) (V "vault") (initOrRoots ag))
       , withGraph (cycleSrc ++ ["other" :<- ["codes"]]) $ \ag ->
-          assertEqual "credential report: codes locks out bw and ente"
-            [[V "bw", V "totp_bw", V "ente", V "other"]]
+          assertEqual "credential report: codes locks out vault and authenticator"
+            [[V "vault", V "totp_vault", V "authenticator", V "other"]]
             [crLocksOut c | c <- analyseCredentials ag (analyseAccounts ag), crCredential c == V "codes"]
-      , withGraph [Init ["master"], "bw" :<- ["master", "totp_bw"], "bw" :<~ ["master", "codes"], "totp_bw" :<- ["ente"], "ente" :<- ["bw"]] $ \ag ->
+      , withGraph [Init ["master"], "vault" :<- ["master", "totp_vault"], "vault" :<~ ["master", "codes"], "totp_vault" :<- ["authenticator"], "authenticator" :<- ["vault"]] $ \ag ->
           assertEqual "codes not in V_init: no access, lockout [[]]"
-            [([], [[]])] [(arAccess r, arLockout r) | r <- analyseAccounts ag, arAccount r == V "bw"]
+            [([], [[]])] [(arAccess r, arLockout r) | r <- analyseAccounts ag, arAccount r == V "vault"]
       ]
   , test "isBackdoorFor = hasBackdoor with a 0/1 attacker model (all 3-vertex graphs, recovery = colour g)"
       [ forAll [ (Shown g, x, s) | g <- allGraphs3, x <- vertices g, hasIncomingEdge g x
@@ -94,10 +94,10 @@ coldLockoutTests = group "cold-start lockout base (AccountGraphLockout)"
   where
     cycleSrc =
       [ Init ["master", "codes"]
-      , "bw" :<- ["master", "totp_bw"]
-      , "bw" :<~ ["master", "codes"]
-      , "totp_bw" :<- ["ente"]
-      , "ente" :<- ["bw"]
+      , "vault" :<- ["master", "totp_vault"]
+      , "vault" :<~ ["master", "codes"]
+      , "totp_vault" :<- ["authenticator"]
+      , "authenticator" :<- ["vault"]
       ]
     roots g = [x | x <- vertices g, not (hasIncomingEdge g x)]
 

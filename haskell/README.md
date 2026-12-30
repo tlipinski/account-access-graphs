@@ -318,9 +318,9 @@ How it compares with `lockoutBase` from the paper:
 - On acyclic graphs with V_init = the vertices without incoming edges, both
   give the same result. The tests check this on every small graph.
 - On cycles, `lockoutFrom` takes the least fixpoint, which never forces the
-  accounts of a cycle out: they keep each other alive. Example: bw opens
-  with master & totp_bw and recovers with master & codes, totp_bw comes from
-  ente, and ente from bw. Losing
+  accounts of a cycle out: they keep each other alive. Example: vault opens
+  with master & totp_vault and recovers with master & codes, totp_vault comes
+  from authenticator, and authenticator from vault. Losing
   `codes` leaves no way into the cycle, so `coldLockoutBase` lists `{codes}`
   next to `{master}`. `lockoutBase` lists only `{master}`.
 - A vertex without incoming edges that is not in V_init counts as not held.
