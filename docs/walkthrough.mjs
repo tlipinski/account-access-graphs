@@ -2,7 +2,7 @@
 //
 // Makes the pictures of the walkthrough in ../README.md: goes through its
 // steps in web-app/dist/aag.html (run web-app/build.sh first) with real
-// clicks, and marks on the pictures where to click. Needs node 22 or later
+// clicks, and marks on the pictures where to click. Also makes my-accounts.svg. Needs node 22 or later
 // and Chromium or Chrome ($CHROMIUM: its command).
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
@@ -173,6 +173,16 @@ try {
   await add(3, "mail", "mail");
   await add(4, "bank", "bank");
   await add(5, "other", "shop");
+
+  // the finished drawing
+  writeFileSync(join(import.meta.dirname, "my-accounts.svg"), await run(() => {
+    const svg = document.querySelector("#drawing svg").cloneNode(true);
+    const { width, height } = svg.viewBox.baseVal;
+    svg.setAttribute("width", `${width}pt`); // not as zoomed on the page
+    svg.setAttribute("height", `${height}pt`);
+    svg.removeAttribute("style");
+    return new XMLSerializer().serializeToString(svg) + "\n";
+  }));
 
   // what the README says about the result
   assert.deepEqual(await attackers(), {

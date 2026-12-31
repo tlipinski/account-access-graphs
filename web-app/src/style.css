@@ -26,6 +26,13 @@ section { min-width: 0; background: #fff; border: 1px solid var(--line); border-
 #drawing svg { display: block; margin: auto; }
 #drawing.pannable { cursor: grab; }
 #drawing.dragging { cursor: grabbing; }
+.layout { display: inline-flex; border: 1px solid #b7c0cb; border-radius: 6px; overflow: hidden; }
+.layout label { position: relative; display: flex; padding: 5px 8px; color: var(--muted); cursor: pointer; }
+.layout label + label { border-left: 1px solid #b7c0cb; }
+.layout label:hover { background: #f3f5f8; }
+.layout label:has(:checked) { background: #dcebf5; color: var(--accent); }
+.layout label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+.layout input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .hint { color: var(--muted); font-size: 13px; }
 .pan-hint { display: none; }
 .bar:has(+ #drawing.pannable) .pan-hint { display: inline; }

@@ -5,6 +5,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { Graphviz } from "@hpcc-js/wasm-graphviz";
 import { loadAnalyser } from "./src/analyse.js";
+import { topToBottom } from "./src/layout.js";
 
 process.chdir(import.meta.dirname);
 const analyseOnce = await loadAnalyser(readFileSync("build/aag-web.wasm"));
@@ -26,6 +27,12 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
     for (const dot of [result.dot, result.plainDot]) assert.match(graphviz.dot(dot, "svg"), /<svg/);
   });
 }
+
+test("manager: the drawing from top to bottom", async () => {
+  const { dot, plainDot } = await analyse("manager", readFileSync(dir + "manager.json", "utf8"));
+  const width = (d) => Number(/<svg width="(\d+)pt"/.exec(graphviz.dot(d, "svg"))[1]);
+  for (const d of [dot, plainDot]) assert.ok(width(topToBottom(d)) < width(d) / 2);
+});
 
 test("bank: the report", async () => {
   const { accounts, credentials } = await analyse("bank", readFileSync(dir + "bank.json", "utf8"));

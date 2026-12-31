@@ -247,9 +247,10 @@ when you have lost the manager.
 - **Thick lines** lie on a cycle: accounts that lead back to each other, such
   as two mail accounts that recover each other.
 
-Untick **Analysis in the drawing** to see the graph alone. Ctrl + wheel
-zooms, dragging moves the drawing, **Fit** shows all of it, and **Save SVG**
-saves it as a picture.
+Untick **Analysis in the drawing** to see the graph alone. The two icons next
+to it lay the drawing out from top to bottom or from left to right. Ctrl +
+wheel zooms, dragging moves the drawing, **Fit** shows all of it, and **Save
+SVG** saves it as a picture.
 
 In the boxes, each `{…}` is one set of things that is needed together:
 
