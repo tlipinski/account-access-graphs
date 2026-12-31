@@ -15,7 +15,7 @@ as:
 - Does my second factor add anything, or does it come from the same place
   as the password?
 
-![The graph of the walkthrough below: a phone, a mail account, a bank and a shop](docs/my-accounts.svg)
+[![The graph of the walkthrough below: a phone, a mail account, a bank and a shop](docs/my-accounts.svg)](docs/my-accounts.svg?raw=true)
 
 ## Privacy
 
@@ -43,14 +43,15 @@ gone when you close the tab, unless you save it**.
 ## Walkthrough: your first graph
 
 This takes four templates and builds the graph in the picture above. The
-pictures show each step, with rings around what to click.
+pictures show each step, with rings around what to click. Click a picture to
+see it larger.
 
 ### 1. Start with an empty graph
 
 The page opens with an example, `personal`. Click **New** (1) to replace it
 with an empty graph, then **+ From a template…** (2).
 
-![The top of the page: 1 marks New, 2 marks From a template](docs/walkthrough/1-new.webp)
+[![The top of the page: 1 marks New, 2 marks From a template](docs/walkthrough/1-new.webp)](docs/walkthrough/1-new.webp?raw=true)
 
 ### 2. Add your phone
 
@@ -59,14 +60,14 @@ Start with your devices, since the accounts refer to them. Choose **Phone**
 card, and shows SMS previews on the lock screen. Click **Add to the graph**
 (2).
 
-<img src="docs/walkthrough/2-phone-form.webp" width="400" alt="The form with Phone chosen: PIN, Fingerprint, SIM card and SMS previews are ticked; 1 marks the list, 2 marks Add to the graph">
+<a href="docs/walkthrough/2-phone-form.webp?raw=true"><img src="docs/walkthrough/2-phone-form.webp" width="400" alt="The form with Phone chosen: PIN, Fingerprint, SIM card and SMS previews are ticked; 1 marks the list, 2 marks Add to the graph"></a>
 
 The blocks are on the left and the drawing is on the right. Arrows that meet
 in an `&` are needed together: the phone unlocks with the phone and the PIN,
 or with the phone and a finger. The SMS previews make the arrow from `phone` to
 `sim`. There is no card yet, because only accounts have one.
 
-![The page after this step: no accounts on the left; on the right a drawing of phone, finger, pin_phone, sim and phone_unlocked](docs/walkthrough/2-phone.webp)
+[![The page after this step: no accounts on the left; on the right a drawing of phone, finger, pin_phone, sim and phone_unlocked](docs/walkthrough/2-phone.webp)](docs/walkthrough/2-phone.webp?raw=true)
 
 ### 3. Add your e-mail account
 
@@ -77,8 +78,8 @@ recovers with an SMS code or with backup codes on paper.
 <table>
 <tr><th>The form</th><th>The new card</th></tr>
 <tr>
-<td valign="top"><img src="docs/walkthrough/3-mail-form.webp" width="400" alt="The form with E-mail chosen: password and authenticator app, recovery by SMS and with backup codes"></td>
-<td valign="top"><img src="docs/walkthrough/3-mail-card.webp" width="420" alt="The card of mail: sign in with pwd_mail and totp_mail; recovery with sim or with codes_mail"></td>
+<td valign="top"><a href="docs/walkthrough/3-mail-form.webp?raw=true"><img src="docs/walkthrough/3-mail-form.webp" width="400" alt="The form with E-mail chosen: password and authenticator app, recovery by SMS and with backup codes"></a></td>
+<td valign="top"><a href="docs/walkthrough/3-mail-card.webp?raw=true"><img src="docs/walkthrough/3-mail-card.webp" width="420" alt="The card of mail: sign in with pwd_mail and totp_mail; recovery with sim or with codes_mail"></a></td>
 </tr>
 </table>
 
@@ -86,7 +87,7 @@ Each line on the card is one way in, and a hand marks what you hold. The card
 already warns that the recovery is a backdoor. In the drawing, dashed arrows
 are recovery:
 
-![The drawing with mail added: a dashed arrow leads from sim straight to mail, past the login](docs/walkthrough/3-mail-drawing.webp)
+[![The drawing with mail added: a dashed arrow leads from sim straight to mail, past the login](docs/walkthrough/3-mail-drawing.webp)](docs/walkthrough/3-mail-drawing.webp?raw=true)
 
 ### 4. Add your bank
 
@@ -95,12 +96,12 @@ Choose **Bank**: password and SMS code, and recovery with an identity document.
 <table>
 <tr><th>The form</th><th>The new card</th></tr>
 <tr>
-<td valign="top"><img src="docs/walkthrough/4-bank-form.webp" width="400" alt="The form with Bank chosen: password and SMS code, recovery with an identity document"></td>
-<td valign="top"><img src="docs/walkthrough/4-bank-card.webp" width="420" alt="The card of bank: sign in with pwd_bank and sim; recovery with id"></td>
+<td valign="top"><a href="docs/walkthrough/4-bank-form.webp?raw=true"><img src="docs/walkthrough/4-bank-form.webp" width="400" alt="The form with Bank chosen: password and SMS code, recovery with an identity document"></a></td>
+<td valign="top"><a href="docs/walkthrough/4-bank-card.webp?raw=true"><img src="docs/walkthrough/4-bank-card.webp" width="420" alt="The card of bank: sign in with pwd_bank and sim; recovery with id"></a></td>
 </tr>
 </table>
 
-![The drawing with bank added, which uses the same sim as mail](docs/walkthrough/4-bank-drawing.webp)
+[![The drawing with bank added, which uses the same sim as mail](docs/walkthrough/4-bank-drawing.webp)](docs/walkthrough/4-bank-drawing.webp?raw=true)
 
 ### 5. Add a shop
 
@@ -110,20 +111,20 @@ a link sent to `mail`.
 <table>
 <tr><th>The form</th><th>The new card</th></tr>
 <tr>
-<td valign="top"><img src="docs/walkthrough/5-other-form.webp" width="400" alt="The form with Other account chosen: password, recovery with a reset link to mail"></td>
-<td valign="top"><img src="docs/walkthrough/5-other-card.webp" width="420" alt="The card of shop: sign in with pwd_shop; recovery with mail"></td>
+<td valign="top"><a href="docs/walkthrough/5-other-form.webp?raw=true"><img src="docs/walkthrough/5-other-form.webp" width="400" alt="The form with Other account chosen: password, recovery with a reset link to mail"></a></td>
+<td valign="top"><a href="docs/walkthrough/5-other-card.webp?raw=true"><img src="docs/walkthrough/5-other-card.webp" width="420" alt="The card of shop: sign in with pwd_shop; recovery with mail"></a></td>
 </tr>
 </table>
 
 The graph is complete:
 
-![The finished drawing: phone, mail, bank and shop](docs/my-accounts.svg)
+[![The finished drawing: phone, mail, bank and shop](docs/my-accounts.svg)](docs/my-accounts.svg?raw=true)
 
 ### 6. Read the result
 
 Below the drawing, the **Attackers** table shows who gets into what:
 
-![The Attackers table: simswap and thief-phone get into mail and shop, only through recovery](docs/walkthrough/6-attackers.webp)
+[![The Attackers table: simswap and thief-phone get into mail and shop, only through recovery](docs/walkthrough/6-attackers.webp)](docs/walkthrough/6-attackers.webp?raw=true)
 
 `thief-phone` gets into `mail` and `shop`, both only through recovery. The
 thief needs neither your PIN nor your password: the locked phone shows the SMS
@@ -136,15 +137,15 @@ help, because its recovery goes around it.
 Each line has an **on/off** switch at its right end. On the `mail` card, click
 the one on the recovery line with `sim`:
 
-<img src="docs/walkthrough/7-switch-off.webp" width="520" alt="The card of mail with a ring around the switch on the line with sim">
+<a href="docs/walkthrough/7-switch-off.webp?raw=true"><img src="docs/walkthrough/7-switch-off.webp" width="520" alt="The card of mail with a ring around the switch on the line with sim"></a>
 
 The line stays on the card, but no longer counts:
 
-<img src="docs/walkthrough/7-switched-off.webp" width="520" alt="The card of mail with the line with sim greyed out and its switch off">
+<a href="docs/walkthrough/7-switched-off.webp?raw=true"><img src="docs/walkthrough/7-switched-off.webp" width="520" alt="The card of mail with the line with sim greyed out and its switch off"></a>
 
 `thief-phone` and `simswap` now get into nothing:
 
-![The Attackers table after the fix: thief-phone and simswap get into nothing](docs/walkthrough/8-attackers-after.webp)
+[![The Attackers table after the fix: thief-phone and simswap get into nothing](docs/walkthrough/8-attackers-after.webp)](docs/walkthrough/8-attackers-after.webp?raw=true)
 
 Then check the price in the **Accounts** table: `mail` is now locked out after
 losing `codes_mail + phone`, where before you would also have had to lose the
