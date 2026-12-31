@@ -6,6 +6,8 @@ h1 { font-size: 17px; margin: 0 8px 0 0; }
 h2 { font-size: 15px; margin: 18px 0 6px; }
 h2:first-child { margin-top: 0; }
 .privacy { margin: 0; color: var(--muted); font-size: 13px; }
+.source { display: flex; color: inherit; border-radius: 50%; }
+.source:hover { color: var(--accent); }
 button, select { font: inherit; padding: 4px 10px; border: 1px solid #b7c0cb; border-radius: 6px; background: #fff; color: inherit; }
 button:hover:enabled { border-color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
