@@ -133,10 +133,14 @@ help, because its recovery goes around it.
 
 ### 7. Try a fix
 
-On the `mail` card, point at the recovery line with `sim` and click
-**switch off**, which shows when you point at the line.
+Each line has an **on/off** switch at its right end. On the `mail` card, click
+the one on the recovery line with `sim`:
 
-<img src="docs/walkthrough/7-switch-off.webp" width="520" alt="The card of mail with a ring around switch off on the line with sim">
+<img src="docs/walkthrough/7-switch-off.webp" width="520" alt="The card of mail with a ring around the switch on the line with sim">
+
+The line stays on the card, but no longer counts:
+
+<img src="docs/walkthrough/7-switched-off.webp" width="520" alt="The card of mail with the line with sim greyed out and its switch off">
 
 `thief-phone` and `simswap` now get into nothing:
 
@@ -144,7 +148,7 @@ On the `mail` card, point at the recovery line with `sim` and click
 
 Then check the price in the **Accounts** table: `mail` is now locked out after
 losing `codes_mail + phone`, where before you would also have had to lose the
-SIM. Whether that is a good trade is up to you; **switch on** or **Undo**
+SIM. Whether that is a good trade is up to you; the switch or **Undo**
 takes it back.
 
 ### 8. Save it
@@ -183,7 +187,7 @@ Each account has a card, with its ways to sign in and its ways to recover.
 | Take a thing out of a way | **×** on the block |
 | Use another thing in its place, in this way only | Click its block, **Replace in this way…** |
 | Remove a way | **×** at the end of the line |
-| Leave a way out of the analysis, but keep it | Point at the line, **switch off** |
+| Leave a way out of the analysis, but keep it | The **on/off** switch at the end of the line |
 | Rename a thing everywhere | Click its block, type the name, press Enter |
 | Change what it is, or whether you hold it | Click its block |
 | Say where it comes from | Click its block, **+ where it comes from** |

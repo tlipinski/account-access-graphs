@@ -176,12 +176,15 @@ export function createBlocks(root, { apply, undo, redo, template }) {
       add.onclick = () => pick(add, { exclude: [target, ...w.sources], allowNew: true }, (name, kind) =>
         apply(G.addSource(withNew(graph, name, kind), w, name)));
       const toggle = el("button", { type: "button", className: "way-toggle",
-        title: w.off ? "Count this way again" : "Keep this way here, but leave it out of the analysis" }, w.off ? "switch on" : "switch off");
+        title: w.off ? "Off: left out of the analysis. Click to count this way again" : "On. Click to keep this way here, but leave it out of the analysis" },
+      el("span", { className: "switch" }), w.off ? "off" : "on");
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", String(!w.off));
+      toggle.setAttribute("aria-label", "Count this way in the analysis");
       toggle.onclick = () => apply(G.setOff(graph, w, !w.off));
       const remove = el("button", { type: "button", className: "way-x", title: "Remove this way" }, "×");
       remove.onclick = () => apply(G.removeWay(graph, w));
       const row = el("div", { className: `way${w.off ? " off" : ""}` },
-        ...(w.off ? [el("span", { className: "off-label" }, "off:")] : []),
         ...w.sources.flatMap((s, i) => [i ? el("span", { className: "and", title: "and: all of these together" }, "&") : "",
           chip(s, { onRemove: () => apply(G.removeSource(graph, w, s)), removeLabel: `Remove ${s} from this way`, replacer: wayReplacer(w) })]),
         add,

@@ -191,6 +191,7 @@ try {
   await click(`${reset} .way-toggle`);
   await awayWithMouse();
   await analysed();
+  await shot("7-switched-off", { around: ['[data-account="mail"]'], margin: 8 });
   const after = await attackers();
   assert.deepEqual([after["thief-phone"], after.simswap], ["nothing", "nothing"]);
   await size(...WINDOW);

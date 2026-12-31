@@ -26,9 +26,9 @@ you hold it at the start. You work with clicks:
   and creates a new thing once you say what it is. A new thing that is not
   an account is held at the start.
 - **×** on a block takes it out of that way; **×** at the end of a line
-  takes the way out. **switch off**, next to it, keeps the way on the card
+  takes the way out. The **on/off** switch next to it keeps the way on the card
   but leaves it out of the analysis, for a way you are thinking about or
-  have given up; **switch on** counts it again.
+  have given up. Another click counts it again.
 - **Clicking a block** opens its card. There you can rename it (everywhere),
   set its kind and whether you hold it, describe it, and say where it comes
   from, such as a password kept in a password manager. The card also shows what it is
