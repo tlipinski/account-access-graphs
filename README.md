@@ -248,7 +248,7 @@ when you have lost the manager.
   as two mail accounts that recover each other.
 
 Untick **Analysis in the drawing** to see the graph alone. The two icons next
-to it lay the drawing out from top to bottom or from left to right. Ctrl +
+to it lay the drawing out from bottom to top or from left to right. Ctrl +
 wheel zooms, dragging moves the drawing, **Fit** shows all of it, and **Save
 SVG** saves it as a picture.
 

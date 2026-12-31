@@ -122,7 +122,7 @@ node test.mjs     # tests the built analysis and the page's own code
 | `hs/Main.hs`     | WASI command: graph file on stdin, analysis as JSON on stdout |
 | `src/analyse.js` | runs that command in the browser or in node               |
 | `src/worker.js`  | analysis and drawing, in a Web Worker                     |
-| `src/layout.js`  | turns the drawing from left-to-right to top-to-bottom      |
+| `src/layout.js`  | turns the drawing from left-to-right to bottom-to-top      |
 | `src/app.js`     | the page; stops an analysis after 10 seconds              |
 | `src/templates.js` | the templates of the Add form, and what they add (no DOM, tested in `test.mjs`) |
 | `src/form.js`    | the Add form                                              |

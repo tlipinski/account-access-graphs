@@ -60,7 +60,7 @@ function pump() {
 }
 
 function update() {
-  queued = { name: fileName.replace(/\.json$/, ""), source: doc.text, annotate: $("annotate").checked, down: $("down").checked };
+  queued = { name: fileName.replace(/\.json$/, ""), source: doc.text, annotate: $("annotate").checked, up: $("up").checked };
   if (ready) setStatus("Analysing…");
   pump();
 }
@@ -288,7 +288,7 @@ const blocks = createBlocks($("blocks"), {
 // for the browser tests
 $("blocks").aag = { get json() { return doc.text; }, get graph() { return graph; } };
 $("annotate").addEventListener("change", update);
-for (const id of ["down", "across"]) $(id).addEventListener("change", () => {
+for (const id of ["up", "across"]) $(id).addEventListener("change", () => {
   zoom = null; // the drawing gets another shape
   update();
 });
