@@ -1,6 +1,7 @@
 // The "Add" dialog: pick a template and answer its questions (templates.js
 // builds what it adds).
 import { el } from "./dom.js";
+import { ui } from "./ui.js";
 import { LOGIN, RECOVERY, TEMPLATES, UNLOCK, buildAddition, choices, defaultAnswers } from "./templates.js";
 
 const dialog = document.getElementById("add-dialog");
@@ -41,14 +42,14 @@ function refresh() {
 
 function render(template) {
   answers = defaultAnswers(template, info);
-  const what = el("select", { id: "add-what" },
+  const what = el("select", { id: "add-what", className: ui.fieldSelect },
     ...Object.entries(TEMPLATES).map(([id, t]) => el("option", { value: id, selected: id === template }, t.label)));
   what.onchange = () => { render(what.value); form.querySelector("#add-what").focus(); };
-  const name = el("input", { type: "text", id: "add-name", value: answers.name, spellcheck: false, autocomplete: "off" });
+  const name = el("input", { type: "text", id: "add-name", className: ui.formInput, value: answers.name, spellcheck: false, autocomplete: "off" });
   name.oninput = () => { answers.name = name.value; refresh(); };
   name.onkeydown = (e) => { if (e.key === "Enter") ok.click(); };
   form.replaceChildren(
-    el("div", { className: "fields" },
+    el("div", { className: ui.fields },
       el("label", { htmlFor: "add-what" }, "What"), what,
       el("label", { htmlFor: "add-name" }, "Name"), name),
     ...(TEMPLATES[template].device ? deviceFields() : accountFields(TEMPLATES[template])));
@@ -77,14 +78,14 @@ function accountFields(t) {
     const list = c[spec.pick];
     if (!list.length) {
       box.querySelector("input").disabled = true;
-      return el("div", { className: "row" }, box, el("span", { className: "none" }, "(add an account first)"));
+      return el("div", { className: ui.formRow }, box, el("span", { className: ui.none }, "(add an account first)"));
     }
     const select = pickList(list, a.pick, label, (v) => {
       a.pick = v;
       a.on = true;
       box.querySelector("input").checked = true;
     });
-    return el("div", { className: "row" }, box, select);
+    return el("div", { className: ui.formRow }, box, select);
   };
   const more = [];
   const none = (text) => [{ value: "", label: text }];
@@ -116,11 +117,11 @@ function accountFields(t) {
 function check(label, checked, set) {
   const input = el("input", { type: "checkbox", checked });
   input.onchange = () => { set(input.checked); refresh(); };
-  return el("label", { className: "check" }, input, " ", label);
+  return el("label", { className: ui.check }, input, " ", label);
 }
 
 function labelled(text, select) {
-  return el("label", { className: "row" }, el("span", {}, text), select);
+  return el("label", { className: ui.formRow }, el("span", {}, text), select);
 }
 
 /** A select; options with a `group` go into an optgroup of that name. */

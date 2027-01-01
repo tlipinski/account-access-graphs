@@ -35,5 +35,6 @@ tar -cf build/sources.tar -C .. haskell/src web-app/hs web-app/compile.sh
 mv build/container.wasm build/aag-web.wasm
 rm build/sources.tar
 
-[ -d node_modules ] || npm ci --no-fund --no-audit
+# again after a change of the dependencies
+[ node_modules/.package-lock.json -nt package-lock.json ] || npm ci --no-fund --no-audit
 node bundle.mjs

@@ -1,5 +1,6 @@
 import workerSource from "../build/worker.bundle.txt";
 import { el } from "./dom.js";
+import { ui } from "./ui.js";
 import { openAddDialog } from "./form.js";
 import { graphInfo } from "./templates.js";
 import { createDoc } from "./doc.js";
@@ -69,7 +70,7 @@ function update() {
 
 function setStatus(text, bad = false) {
   status.textContent = text;
-  status.classList.toggle("bad", bad);
+  status.toggleAttribute("data-bad", bad);
 }
 
 function fail(message) {
@@ -93,14 +94,14 @@ function show({ result, svg }) {
 }
 
 function errorItem({ line, message }) {
-  return el("li", {}, line ? `Line ${line}: ${message}` : message);
+  return el("li", { className: "mb-[3px] border-l-3 border-bad bg-bad-soft px-2 py-[3px] text-bad wrap-anywhere" }, line ? `Line ${line}: ${message}` : message);
 }
 
 /** With null, the last good drawing and report stay, faded. */
 function setDrawing(svg) {
   svgText = svg;
   $("save-svg").disabled = !svg;
-  drawing.classList.toggle("stale", !svg);
+  drawing.toggleAttribute("data-stale", !svg);
   document.querySelector(".report").style.opacity = svg ? "" : ".35";
   if (!svg) return;
   const parsed = new DOMParser().parseFromString(svg, "image/svg+xml").documentElement;
@@ -123,7 +124,7 @@ function applyZoom() {
 
 /** The drawing can be dragged when it does not fit into the panel. */
 function updatePannable() {
-  drawing.classList.toggle("pannable",
+  drawing.toggleAttribute("data-pannable",
     drawing.scrollWidth > drawing.clientWidth || drawing.scrollHeight > drawing.clientHeight);
 }
 
@@ -138,13 +139,13 @@ drawing.addEventListener("mousedown", (e) => {
   if (e.button > 2 || onScrollbar) return;
   e.preventDefault(); // no text selection, no middle-button autoscroll
   const start = { x: e.clientX, y: e.clientY, left: drawing.scrollLeft, top: drawing.scrollTop };
-  drawing.classList.add("dragging");
+  drawing.toggleAttribute("data-dragging", true);
   const move = (m) => {
     drawing.scrollLeft = start.left - (m.clientX - start.x);
     drawing.scrollTop = start.top - (m.clientY - start.y);
   };
   const end = () => {
-    drawing.classList.remove("dragging");
+    drawing.toggleAttribute("data-dragging", false);
     // on Windows the context menu opens after the button is released,
     // possibly outside the drawing
     menuBlockedUntil = performance.now() + 500;
@@ -191,29 +192,29 @@ drawing.addEventListener("wheel", (e) => {
 }, { passive: false });
 
 function report({ accounts, credentials, attackers }) {
-  const none = () => el("span", { className: "none" }, "nothing");
+  const none = () => el("span", { className: ui.none }, "nothing");
   $("no-attackers").hidden = attackers.length > 0;
   $("attackers-table").hidden = attackers.length === 0;
   $("attackers").replaceChildren(...attackers.map((a) => el("tr", {},
-    el("td", {}, el("div", {}, a.name), el("div", { className: "none" }, `${a.from ?? "holds"}: ${a.holds.join(", ")}`)),
+    el("td", {}, el("div", {}, a.name), el("div", { className: ui.none }, `${a.from ?? "holds"}: ${a.holds.join(", ")}`)),
     el("td", {}, a.getsInto.join(", ") || none()),
     el("td", {}, ...(a.backdoors.length
-      ? [el("div", { className: "recovery" }, a.backdoors.join(", ")),
-         el("div", { className: "none" }, "how:"),
+      ? [el("div", { className: ui.recovery }, a.backdoors.join(", ")),
+         el("div", { className: ui.none }, "how:"),
          ...a.recoveryUsed.map((r) => el("div", {}, `recovers ${r.target} with ${r.sources.join(" + ")}`))]
       : [none()])))));
 
   $("credentials").replaceChildren(...credentials.map((c) => el("tr", {},
     el("td", {}, c.name),
-    el("td", { className: "recovery" }, c.opens.join(", ") || none()),
-    el("td", { className: "caution" }, c.locksOut.join(", ") || none()))));
+    el("td", { className: ui.recovery }, c.opens.join(", ") || none()),
+    el("td", { className: ui.caution }, c.locksOut.join(", ") || none()))));
 
   $("takeovers").replaceChildren(...accounts.map((a) => {
     const login = a.takeover.filter((x) => !a.takeoverViaRecovery.includes(x));
     return el("tr", {},
       el("td", {}, a.name),
       el("td", {}, login.join(", ") || none()),
-      el("td", { className: "recovery" }, a.takeoverViaRecovery.join(", ") || none()));
+      el("td", { className: ui.recovery }, a.takeoverViaRecovery.join(", ") || none()));
   }));
 
   const sets = (base, className = "") => base.map((s) => el("div", { className }, s.join(" + ")));
@@ -221,20 +222,20 @@ function report({ accounts, credentials, attackers }) {
     const key = (s) => JSON.stringify(s);
     const recovery = new Set(a.viaRecovery.map(key));
     const login = a.access.filter((s) => !recovery.has(key(s)));
-    const ways = [...sets(login), ...a.viaRecovery.map((s) => el("div", { className: "recovery" }, `${s.join(" + ")} (recovery)`))];
+    const ways = [...sets(login), ...a.viaRecovery.map((s) => el("div", { className: ui.recovery }, `${s.join(" + ")} (recovery)`))];
     const lockout = a.access.length ? sets(a.lockout) : [];
     if (a.backdoorFor.length) {
-      ways.push(el("div", { className: "recovery" }, `Backdoor for: ${a.backdoorFor.join(", ")}`));
+      ways.push(el("div", { className: ui.recovery }, `Backdoor for: ${a.backdoorFor.join(", ")}`));
     }
     for (const e of a.enoughAlone) {
-      ways.push(el("div", { className: "caution" }, `${e.vertex} alone is enough (adds nothing: ${e.addsNothing.join(", ")})`));
+      ways.push(el("div", { className: ui.caution }, `${e.vertex} alone is enough (adds nothing: ${e.addsNothing.join(", ")})`));
     }
     if (a.recoveryRedundant && a.access.length) {
-      lockout.push(el("div", { className: "caution" }, "Its recovery adds ways in but protects against no loss."));
+      lockout.push(el("div", { className: ui.caution }, "Its recovery adds ways in but protects against no loss."));
     }
     return el("tr", {},
       el("td", {}, a.name),
-      el("td", {}, ...(ways.length ? ways : [el("span", { className: "none" }, "no way in from what you hold")])),
+      el("td", {}, ...(ways.length ? ways : [el("span", { className: ui.none }, "no way in from what you hold")])),
       el("td", {}, ...lockout));
   }));
 }
@@ -320,6 +321,10 @@ $("save").onclick = () => {
   savedText = doc.text;
 };
 $("save-svg").onclick = () => download(fileName.replace(/\.\w+$/, "") + ".svg", "image/svg+xml", svgText);
+
+// Not kept: the page stores nothing (see the header). Without a choice, the
+// theme is the system's.
+$("theme").onchange = ({ target }) => { document.documentElement.dataset.theme = target.value; };
 
 $("licences").onclick = () => $("licences-dialog").showModal();
 $("licences-close").onclick = () => $("licences-dialog").close();

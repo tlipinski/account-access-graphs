@@ -162,6 +162,7 @@ const attackers = () => run(() => Object.fromEntries([...document.querySelectorA
 
 try {
   await size(...WINDOW);
+  await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "light" }] });
   await send("Page.navigate", { url: page });
   await until(() => document.querySelector("#drawing svg"));
   await analysed();

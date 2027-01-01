@@ -3,6 +3,7 @@
 // (graph.js); the view is drawn again from it.
 import { el } from "./dom.js";
 import { validName } from "./templates.js";
+import { EDITABLE, KIND, ui } from "./ui.js";
 import * as G from "./graph.js";
 import { KINDS } from "./graph.js";
 
@@ -11,7 +12,7 @@ import { KINDS } from "./graph.js";
 function hand() {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
-  for (const [k, v] of Object.entries({ viewBox: "0 0 24 24", class: "hand", "aria-hidden": "true", fill: "none", stroke: "currentColor",
+  for (const [k, v] of Object.entries({ viewBox: "0 0 24 24", class: ui.hand, "aria-hidden": "true", fill: "none", stroke: "currentColor",
     "stroke-width": "2.2", "stroke-linecap": "round", "stroke-linejoin": "round" })) svg.setAttribute(k, v);
   for (const d of ["M9 11.5V4.8M12 11V3.6M15 11.5V4.8M18 13V7.4",
     "M18 13v1.5a6.5 6.5 0 0 1-6.5 6.5H11a6 6 0 0 1-4.6-2.2L3.6 15.4a1.6 1.6 0 0 1 2.5-2L9 16V11.5"]) {
@@ -32,17 +33,17 @@ const KIND_LABELS = { password: "password", sms: "SMS", secret: "secret", device
  */
 export function createBlocks(root, { apply, undo, redo, template }) {
   let graph = G.emptyGraph(), info = null, model = G.view(graph);
-  const list = el("div", { className: "blocks-list" });
-  const banner = el("p", { className: "blocks-banner", hidden: true });
+  const list = el("div", { className: ui.list });
+  const banner = el("p", { className: ui.banner, hidden: true });
   const addButton = el("button", { type: "button" }, "+ Add…");
   const fromTemplate = el("button", { type: "button", id: "add" }, "+ From a template…");
   const undoButton = el("button", { type: "button", title: "Undo (Ctrl+Z)" }, "↶ Undo");
   const redoButton = el("button", { type: "button", title: "Redo (Ctrl+Shift+Z)" }, "↷ Redo");
   root.replaceChildren(
-    el("div", { className: "blocks-bar" }, addButton, fromTemplate, undoButton, redoButton),
-    el("p", { className: "legend" },
-      ...["account", ...KINDS].map((k) => el("span", { className: `chip-sample k-${k}` }, k === "account" ? "account" : KIND_LABELS[k])),
-      el("span", { className: "chip-sample k-plain held" }, hand(), "you hold it"),
+    el("div", { className: ui.bar }, addButton, fromTemplate, undoButton, redoButton),
+    el("p", { className: ui.legend },
+      ...["account", ...KINDS].map((k) => el("span", { className: `${ui.sample} ${KIND[k]}` }, k === "account" ? "account" : KIND_LABELS[k])),
+      el("span", { className: `${ui.sample} ${KIND.plain}` }, hand(), "you hold it"),
       " Click a block to change it."),
     banner, list);
   undoButton.onclick = undo;
@@ -74,7 +75,7 @@ export function createBlocks(root, { apply, undo, redo, template }) {
     const passed = performance.now() - added.at, name = CSS.escape(added.name);
     if (passed >= MARK_TIME) return (added = null);
     const card = list.querySelector(`[data-account="${name}"], [data-thing="${name}"]`);
-    card?.classList.add("added");
+    card?.classList.add(...ui.added.split(" "));
     card?.style.setProperty("animation-delay", `${-passed}ms`);
     return card;
   }
@@ -90,14 +91,14 @@ export function createBlocks(root, { apply, undo, redo, template }) {
     const scroll = list.scrollTop;
     list.replaceChildren(
       editable(model.description, {
-        className: "about graph-about", placeholder: "✎ what this graph is about", label: "A description of the graph", multiline: true,
+        look: EDITABLE.graph, placeholder: "✎ what this graph is about", label: "A description of the graph", multiline: true,
         save: (v) => apply(G.setGraphDescription(graph, v)),
       }),
       ...(model.accounts.length ? model.accounts.map(accountCard)
-        : [el("p", { className: "none" }, "No accounts yet. Start with + Add or + From a template.")]),
+        : [el("p", { className: ui.none }, "No accounts yet. Start with + Add or + From a template.")]),
       ...(model.others.length ? [el("h3", {}, "Devices and other things"), ...model.others.map(otherCard)] : []),
       el("h3", {}, "Attackers"),
-      el("p", { className: "none small" }, "Besides these, kinds bring their own: a phisher gets every password, a SIM swap every SMS, a guesser every secret, a remote attacker all of these together, a thief each device."),
+      el("p", { className: ui.noneSmall }, "Besides these, kinds bring their own: a phisher gets every password, a SIM swap every SMS, a guesser every secret, a remote attacker all of these together, a thief each device."),
       ...model.attackers.map(attackerCard),
       addAttackerButton());
     list.scrollTop = scroll;
@@ -110,13 +111,13 @@ export function createBlocks(root, { apply, undo, redo, template }) {
   /** Text that turns into a field when clicked, such as a comment.
    * `save(value)` gets a changed value; Enter saves (Ctrl+Enter in a
    * description), and so does leaving the field; Escape does not. */
-  function editable(value, { className, placeholder, label, multiline = false, save }) {
-    const shown = el("button", { type: "button", className: `editable ${className}${value ? "" : " empty"}`, title: label }, value || placeholder);
+  function editable(value, { look, placeholder, label, multiline = false, save }) {
+    const shown = el("button", { type: "button", className: value ? look.shown : look.empty, title: label }, value || placeholder);
     shown.onclick = () => {
       editing = true;
       const field = multiline
-        ? el("textarea", { className: `editable ${className}`, value, rows: Math.max(2, value.split("\n").length + 1), ariaLabel: label })
-        : el("input", { type: "text", className: `editable ${className}`, value, ariaLabel: label, spellcheck: true });
+        ? el("textarea", { className: look.field, value, rows: Math.max(2, value.split("\n").length + 1), ariaLabel: label })
+        : el("input", { type: "text", className: look.field, value, ariaLabel: label, spellcheck: true });
       let done = false;
       const finish = (keep) => {
         if (done) return;
@@ -139,31 +140,30 @@ export function createBlocks(root, { apply, undo, redo, template }) {
 
   /** A card's header with its description: an empty one is a button in the
    * header, so that it takes no room. */
-  function withDescription(head, about) {
-    if (!about.length) return [head];
-    if (!about[0].classList.contains("empty")) return [head, ...about];
+  function withDescription(head, value, about) {
+    if (value) return [head, ...about];
     head.insertBefore(about[0], head.querySelector(".way-x"));
     return [head];
   }
 
   /** The description of an account, attacker or thing. */
-  function description(value, what, save) {
+  function description(value, what, save, look = EDITABLE.card) {
     return [editable(value, {
-      className: "about", placeholder: "✎ description", label: `A description of ${what}`, multiline: true, save,
+      look, placeholder: "✎ description", label: `A description of ${what}`, multiline: true, save,
     })];
   }
 
-  /** `replacer(name)`: how to put something else in this chip's place, for
+  /** `head`: as the name in a card's header. `replacer(name)`: how to put something else in this chip's place, for
    * its card (see openEntity). */
-  function chip(name, { onRemove, removeLabel, replacer } = {}) {
+  function chip(name, { onRemove, removeLabel, replacer, head = false } = {}) {
     const e = model.entities.get(name);
     const kind = model.accounts.includes(name) ? "account" : e?.kind ?? "plain";
     const held = model.held(name);
-    const button = el("button", { type: "button", className: "chip-name", title: held ? "You hold it at the start" : "" },
+    const button = el("button", { type: "button", className: head ? ui.headName : ui.chipName, title: held ? "You hold it at the start" : "" },
       ...(held ? [hand()] : []), name);
     button.onclick = () => openEntity(button, name, replacer);
-    return el("span", { className: `chip k-${kind}${held ? " held" : ""}` }, button,
-      ...(onRemove ? [Object.assign(el("button", { type: "button", className: "chip-x", ariaLabel: removeLabel }, "×"), { onclick: onRemove })] : []));
+    return el("span", { className: head ? ui.headChip : `${ui.chip} ${KIND[kind]}` }, button,
+      ...(onRemove ? [Object.assign(el("button", { type: "button", className: ui.chipRemove, ariaLabel: removeLabel }, "×"), { onclick: onRemove })] : []));
   }
 
   /** Replacing a thing in one way. It is looked up again each time, since the
@@ -196,34 +196,35 @@ export function createBlocks(root, { apply, undo, redo, template }) {
   function wayRows(target, recovery) {
     const ways = (model.entities.get(target)?.ways ?? []).filter((w) => w.recovery === recovery);
     return ways.map((w) => {
-      const add = el("button", { type: "button", className: "add", ariaLabel: "Add to this way", title: "Add something this way also needs" }, "+");
+      const add = el("button", { type: "button", className: ui.add, ariaLabel: "Add to this way", title: "Add something this way also needs" }, "+");
       add.onclick = () => pick(add, { exclude: [target, ...w.sources], allowNew: true }, (name, kind) =>
         apply(G.addSource(withNew(graph, name, kind), w, name)));
-      const toggle = el("button", { type: "button", className: "way-toggle",
+      const toggle = el("button", { type: "button", className: ui.toggle,
         title: w.off ? "Off: left out of the analysis. Click to count this way again" : "On. Click to keep this way here, but leave it out of the analysis" },
-      el("span", { className: "switch" }), w.off ? "off" : "on");
+      el("span", { className: ui.knob }), w.off ? "off" : "on");
       toggle.setAttribute("role", "switch");
       toggle.setAttribute("aria-checked", String(!w.off));
       toggle.setAttribute("aria-label", "Count this way in the analysis");
       toggle.onclick = () => apply(G.setOff(graph, w, !w.off));
-      const remove = el("button", { type: "button", className: "way-x", title: "Remove this way" }, "×");
+      const remove = el("button", { type: "button", className: ui.removeWay, title: "Remove this way" }, "×");
       remove.onclick = () => apply(G.removeWay(graph, w));
-      const row = el("div", { className: `way${w.off ? " off" : ""}` },
-        ...w.sources.flatMap((s, i) => [i ? el("span", { className: "and", title: "and: all of these together" }, "&") : "",
+      const row = el("div", { className: ui.way },
+        ...w.sources.flatMap((s, i) => [i ? el("span", { className: ui.and, title: "and: all of these together" }, "&") : "",
           chip(s, { onRemove: () => apply(G.removeSource(graph, w, s)), removeLabel: `Remove ${s} from this way`, replacer: wayReplacer(w) })]),
         add,
         editable(w.note, {
-          className: "note", placeholder: "✎ note", label: "A note on this way",
+          look: EDITABLE.note, placeholder: "✎ note", label: "A note on this way",
           save: (v) => apply(G.setNote(graph, w, v)),
         }),
         toggle,
         remove);
+      row.toggleAttribute("data-off", w.off);
       return row;
     });
   }
 
   function addWayButton(target, recovery, label) {
-    const b = el("button", { type: "button", className: "add-way" }, label);
+    const b = el("button", { type: "button", className: ui.addWay }, label);
     b.onclick = () => pick(b, { exclude: [target], allowNew: true }, (name, kind) =>
       apply(G.addWay(withNew(graph, name, kind), target, [name], recovery)));
     return b;
@@ -232,16 +233,16 @@ export function createBlocks(root, { apply, undo, redo, template }) {
   function accountCard(name) {
     const report = info?.accounts.find((a) => a.name === name);
     const badges = [];
-    if (report && !report.access.length) badges.push(el("span", { className: "badge none" }, "no way in from what you hold"));
-    if (report?.backdoorFor.length) badges.push(el("span", { className: "badge recovery" }, `recovery is a backdoor for ${report.backdoorFor.join(", ")}`));
-    for (const e of report?.enoughAlone ?? []) badges.push(el("span", { className: "badge caution" }, `${e.vertex} alone is enough`));
-    const card = el("article", { className: "acct" },
-      ...withDescription(el("header", {}, chip(name), ...badges),
+    if (report && !report.access.length) badges.push(el("span", { className: `${ui.badge} ${ui.none}` }, "no way in from what you hold"));
+    if (report?.backdoorFor.length) badges.push(el("span", { className: `${ui.badge} ${ui.recovery}` }, `recovery is a backdoor for ${report.backdoorFor.join(", ")}`));
+    for (const e of report?.enoughAlone ?? []) badges.push(el("span", { className: `${ui.badge} ${ui.caution}` }, `${e.vertex} alone is enough`));
+    const card = el("article", { className: ui.card },
+      ...withDescription(el("header", { className: ui.header }, chip(name, { head: true }), ...badges), model.entities.get(name).description,
         description(model.entities.get(name).description, name, (v) => apply(G.setDescription(graph, name, v)))),
-      el("div", { className: "ways-title" }, "Sign in with"),
+      el("div", { className: ui.title }, "Sign in with"),
       ...wayRows(name, false),
       addWayButton(name, false, "+ way to sign in"),
-      el("div", { className: "ways-title" }, "Recovery"),
+      el("div", { className: ui.title }, "Recovery"),
       ...wayRows(name, true),
       addWayButton(name, true, "+ way to recover"));
     card.setAttribute("data-account", name);
@@ -251,47 +252,48 @@ export function createBlocks(root, { apply, undo, redo, template }) {
   /** What a device's card can add: a lock, if it has none yet, and other
    * things that come from it. */
   function deviceButtons(device, parts) {
-    const unlock = el("button", { type: "button", className: "add-way" }, "+ what unlocks it");
+    const unlock = el("button", { type: "button", className: ui.addWay }, "+ what unlocks it");
     unlock.onclick = () => pick(unlock, { title: `What unlocks ${device}? (PIN, password, fingerprint…)`, exclude: [device], allowNew: true }, (name, kind) =>
       apply(G.addUnlock(withNew(graph, name, kind), device, name)));
-    const gives = el("button", { type: "button", className: "add-way" }, "+ what you get from it");
+    const gives = el("button", { type: "button", className: ui.addWay }, "+ what you get from it");
     gives.onclick = () => pick(gives, { title: `What do you get from ${device}? (SIM, app…)`, exclude: [device, ...parts], allowNew: true }, (name, kind) => {
       const g = withNew(graph, name, kind);
       // a new thing is not held by itself: you get it from the device
       apply(G.addWay(kind ? G.setHeld(g, name, false) : g, name, [device], false));
     });
     const locked = model.vertices.has(G.unlockedName(device)) || parts.some((p) => p.endsWith("_unlocked"));
-    return [el("div", { className: "device-buttons" }, ...(locked ? [] : [unlock]), gives)];
+    return [el("div", { className: ui.deviceButtons }, ...(locked ? [] : [unlock]), gives)];
   }
 
   /** The card of a device, with the ways into what comes from it (see
    * graph.js `otherCards`). */
   function otherCard({ name, parts }) {
-    const card = el("article", { className: `acct${model.entities.get(name).kind === "device" ? " device" : ""}` },
-      ...withDescription(el("header", {}, chip(name)),
+    const isDevice = model.entities.get(name).kind === "device";
+    const card = el("article", { className: ui.card },
+      ...withDescription(el("header", { className: isDevice ? ui.headerDevice : ui.header }, chip(name, { head: true })), model.entities.get(name).description,
         description(model.entities.get(name).description, name, (v) => apply(G.setDescription(graph, name, v)))),
       ...parts.flatMap((p) => [
-        el("div", { className: "ways-title" }, ...(p === name ? [] : [chip(p), " "]), p === name ? "Comes from" : "comes from"),
+        el("div", { className: ui.title }, ...(p === name ? [] : [chip(p), " "]), p === name ? "Comes from" : "comes from"),
         ...wayRows(p, false),
         addWayButton(p, false, `+ way to get ${p}`),
       ]),
-      ...(model.entities.get(name).kind === "device" ? deviceButtons(name, parts) : []));
+      ...(isDevice ? deviceButtons(name, parts) : []));
     card.setAttribute("data-thing", name);
     return card;
   }
 
   function attackerCard(a) {
     const report = info?.attackers.find((x) => x.name === a.name);
-    const name = el("button", { type: "button", className: "attacker-name" }, a.name);
+    const name = el("button", { type: "button", className: ui.attackerName }, a.name);
     name.onclick = () => askName(name, "Rename the attacker", (to) => apply(G.renameAttacker(graph, a.name, to)), a.name);
-    const add = el("button", { type: "button", className: "add", ariaLabel: "The attacker also gets", title: "The attacker also gets" }, "+");
+    const add = el("button", { type: "button", className: ui.add, ariaLabel: "The attacker also gets", title: "The attacker also gets" }, "+");
     add.onclick = () => pick(add, { exclude: a.holds }, (h) => apply(G.addHold(graph, a.name, h)));
-    const remove = el("button", { type: "button", className: "way-x", title: "Remove this attacker" }, "×");
+    const remove = el("button", { type: "button", className: ui.attackerRemove, title: "Remove this attacker" }, "×");
     remove.onclick = () => apply(G.deleteAttacker(graph, a.name));
-    return el("article", { className: "acct attacker" },
-      ...withDescription(el("header", {}, name, el("span", { className: "none" }, "gets"), remove),
+    return el("article", { className: ui.card + " attacker" },
+      ...withDescription(el("header", { className: ui.headerAttacker }, name, el("span", { className: ui.attackerGets }, "gets"), remove), a.description,
         description(a.description, a.name, (v) => apply(G.setAttackerDescription(graph, a.name, v)))),
-      el("div", { className: "way" },
+      el("div", { className: ui.way },
         ...a.holds.map((h) => chip(h, {
           // an attacker who holds nothing is an error: the last one takes the attacker
           onRemove: () => apply(G.removeHold(graph, a.name, h)),
@@ -299,13 +301,13 @@ export function createBlocks(root, { apply, undo, redo, template }) {
           replacer: holdReplacer(a.name),
         })),
         add),
-      ...(report ? [el("div", { className: "attacker-result" },
-        "Gets into: ", report.getsInto.length ? el("b", {}, report.getsInto.join(", ")) : el("span", { className: "none" }, "nothing"),
-        ...(report.backdoors.length ? [el("span", { className: "recovery" }, ` (only through recovery: ${report.backdoors.join(", ")})`)] : []))] : []));
+      ...(report ? [el("div", { className: ui.attackerResult },
+        "Gets into: ", report.getsInto.length ? el("b", {}, report.getsInto.join(", ")) : el("span", { className: ui.none }, "nothing"),
+        ...(report.backdoors.length ? [el("span", { className: ui.recovery }, ` (only through recovery: ${report.backdoors.join(", ")})`)] : []))] : []));
   }
 
   function addAttackerButton() {
-    const b = el("button", { type: "button", className: "add-way" }, "+ Attacker");
+    const b = el("button", { type: "button", className: ui.addWay }, "+ Attacker");
     b.onclick = () => pick(b, { title: "What does the attacker get?" }, (h) => {
       let n = 1;
       while (model.attackers.some((a) => a.name === `attacker${n}`)) n++;
@@ -321,14 +323,13 @@ export function createBlocks(root, { apply, undo, redo, template }) {
   // ------------------------------------------------------------ popovers
 
   // two layers: a card, and above it a picker (which a card can open)
-  const layer = () => {
-    const p = el("div", { className: "popover", hidden: true });
+  const layer = (className) => {
+    const p = el("div", { className, hidden: true });
     p.setAttribute("role", "dialog");
     document.body.append(p);
     return p;
   };
-  const popover = layer(), picker = layer();
-  picker.classList.add("picker");
+  const popover = layer(ui.popover), picker = layer(ui.picker);
   const hide = (p) => { p.hidden = true; p.refresh = null; };
   const close = () => { hide(picker); hide(popover); };
   document.addEventListener("mousedown", (e) => {
@@ -356,8 +357,8 @@ export function createBlocks(root, { apply, undo, redo, template }) {
   /** Choose a thing: an existing one, or (allowNew) a new one with its
    * kind. `done(name, kind)`, kind only for a new thing. */
   function pick(anchor, { exclude = [], allowNew = false, title = "" }, done) {
-    const input = el("input", { type: "text", placeholder: allowNew ? "Name, new or existing" : "Name", spellcheck: false, autocomplete: "off" });
-    const results = el("div", { className: "pick-results" });
+    const input = el("input", { type: "text", className: ui.popInput, placeholder: allowNew ? "Name, new or existing" : "Name", spellcheck: false, autocomplete: "off" });
+    const results = el("div", { className: ui.results });
     const choose = (name, kind) => { hide(picker); done(name, kind); };
     const fill = () => {
       const q = input.value.trim();
@@ -369,13 +370,13 @@ export function createBlocks(root, { apply, undo, redo, template }) {
           c.querySelector(".chip-name").onclick = () => choose(n);
           return c;
         }),
-        ...(fresh ? [el("div", { className: "pick-new" }, `New: ${q}, which is`,
-          el("div", { className: "kinds" }, ...[...KINDS, "account"].map((k) =>
-            Object.assign(el("button", { type: "button", className: `k-${k}` }, k === "account" ? "an account" : KIND_LABELS[k]),
+        ...(fresh ? [el("div", { className: ui.pickNew }, `New: ${q}, which is`,
+          el("div", { className: ui.kinds }, ...[...KINDS, "account"].map((k) =>
+            Object.assign(el("button", { type: "button", className: `${ui.kind} ${KIND[k]}` }, k === "account" ? "an account" : KIND_LABELS[k]),
               { onclick: () => choose(q, k) }))))] : []),
-        ...(q && allowNew && !fresh && !names.length ? [el("div", { className: "none" },
+        ...(q && allowNew && !fresh && !names.length ? [el("div", { className: ui.none },
           validName(q) ? "" : BAD_NAME)] : []),
-        ...(!names.length && !q ? [el("div", { className: "none" }, "Type a name.")] : []));
+        ...(!names.length && !q ? [el("div", { className: ui.none }, "Type a name.")] : []));
     };
     input.oninput = fill;
     input.onkeydown = (e) => {
@@ -383,13 +384,13 @@ export function createBlocks(root, { apply, undo, redo, template }) {
       const first = results.querySelector(".chip-name");
       if (first) choose(first.textContent);
     };
-    open(anchor, () => [...(title ? [el("div", { className: "pop-title" }, title)] : []), input, results], picker);
+    open(anchor, () => [...(title ? [el("div", { className: ui.popTitle }, title)] : []), input, results], picker);
     fill();
   }
 
   function askName(anchor, title, done, value = "") {
-    const input = el("input", { type: "text", value, spellcheck: false, autocomplete: "off" });
-    const problem = el("div", { className: "recovery small" });
+    const input = el("input", { type: "text", className: ui.popInput, value, spellcheck: false, autocomplete: "off" });
+    const problem = el("div", { className: ui.problem });
     const ok = el("button", { type: "button" }, "OK");
     const submit = () => {
       const n = input.value.trim();
@@ -401,18 +402,18 @@ export function createBlocks(root, { apply, undo, redo, template }) {
     };
     ok.onclick = submit;
     input.onkeydown = (e) => { if (e.key === "Enter") submit(); };
-    open(anchor, () => [el("div", { className: "pop-title" }, title), el("div", { className: "row" }, input, ok), problem], picker);
+    open(anchor, () => [el("div", { className: ui.popTitle }, title), el("div", { className: ui.row }, input, ok), problem], picker);
     input.select();
   }
 
   /** Asks what to add and its name: `done(name, kind)`. */
   function askNew(anchor, done) {
     let kind = "account";
-    const input = el("input", { type: "text", placeholder: "Name", ariaLabel: "Name", spellcheck: false, autocomplete: "off" });
-    const problem = el("div", { className: "recovery small" });
+    const input = el("input", { type: "text", className: ui.popInput, placeholder: "Name", ariaLabel: "Name", spellcheck: false, autocomplete: "off" });
+    const problem = el("div", { className: ui.problem });
     const ok = el("button", { type: "button" }, "Add");
     const kinds = ["account", "password", "device", ...KINDS.filter((k) => k !== "password" && k !== "device")].map((k) => {
-      const b = el("button", { type: "button", className: `k-${k}`, ariaPressed: String(k === kind) }, k === "account" ? "account" : KIND_LABELS[k]);
+      const b = el("button", { type: "button", className: `${ui.kind} ${KIND[k]}`, ariaPressed: String(k === kind) }, k === "account" ? "account" : KIND_LABELS[k]);
       b.onclick = () => {
         kind = k;
         for (const other of kinds) other.ariaPressed = String(other === b);
@@ -429,9 +430,9 @@ export function createBlocks(root, { apply, undo, redo, template }) {
     };
     ok.onclick = submit;
     input.onkeydown = (e) => { if (e.key === "Enter") submit(); };
-    open(anchor, () => [el("div", { className: "pop-title" }, "What do you want to add?"),
-      el("div", { className: "kinds", role: "group", ariaLabel: "What it is" }, ...kinds),
-      el("div", { className: "row" }, input, ok), problem], picker);
+    open(anchor, () => [el("div", { className: ui.popTitle }, "What do you want to add?"),
+      el("div", { className: ui.kinds, role: "group", ariaLabel: "What it is" }, ...kinds),
+      el("div", { className: ui.row }, input, ok), problem], picker);
   }
 
   /** The card of a thing: its name, kind, whether you hold it, where it
@@ -441,10 +442,10 @@ export function createBlocks(root, { apply, undo, redo, template }) {
     let name = first;
     const draw = () => {
       const e = model.entities.get(name);
-      if (!e) return [el("div", { className: "none" }, `${name} is gone.`)];
+      if (!e) return [el("div", { className: ui.none }, `${name} is gone.`)];
       const isAccount = model.accounts.includes(name);
-      const input = el("input", { type: "text", value: name, spellcheck: false, autocomplete: "off", ariaLabel: "Name" });
-      const problem = el("div", { className: "recovery small" });
+      const input = el("input", { type: "text", className: ui.popInput, value: name, spellcheck: false, autocomplete: "off", ariaLabel: "Name" });
+      const problem = el("div", { className: ui.problem });
       input.onkeydown = (ev) => {
         if (ev.key !== "Enter") return;
         const to = input.value.trim();
@@ -457,42 +458,42 @@ export function createBlocks(root, { apply, undo, redo, template }) {
       };
       const current = isAccount ? "account" : e.kind;
       const kindButton = (kind, label) => Object.assign(
-        el("button", { type: "button", className: `k-${kind ?? "plain"}`, ariaPressed: String(current === kind) }, label),
+        el("button", { type: "button", className: `${ui.kind} ${KIND[kind ?? "plain"]}`, ariaPressed: String(current === kind) }, label),
         { onclick: () => apply(G.setKind(graph, name, kind)) });
       const held = el("input", { type: "checkbox", checked: model.held(name) });
       held.onchange = () => apply(G.setHeld(graph, name, held.checked));
       const uses = [...model.entities.values()].flatMap((x) => x.ways).filter((w) => w.sources.includes(name));
       const attackers = (info?.attackers ?? []).filter((a) => a.holds.includes(name) || a.getsInto.includes(name)).map((a) => a.name);
-      const remove = el("button", { type: "button", className: "danger" }, `Delete ${name} everywhere`);
+      const remove = el("button", { type: "button", className: ui.danger }, `Delete ${name} everywhere`);
       remove.onclick = () => { close(); apply(G.deleteThing(graph, name)); };
       const replacing = replacer?.(name);
       const replace = el("button", { type: "button" }, replacing?.label ?? "");
       replace.onclick = () => pick(replace, replacing, (to, kind) => { close(); replacing.done(to, kind); });
       return [
-        ...(replacing ? [el("div", { className: "row" }, replace)] : []),
-        el("div", { className: "row" }, input, el("span", { className: "none small" }, "Enter renames it everywhere")),
+        ...(replacing ? [el("div", { className: ui.row }, replace)] : []),
+        el("div", { className: ui.row }, input, el("span", { className: ui.noneSmall }, "Enter renames it everywhere")),
         problem,
-        el("div", { className: "kinds", role: "group", ariaLabel: "What it is" },
+        el("div", { className: ui.kinds, role: "group", ariaLabel: "What it is" },
           kindButton("account", "account"),
           ...KINDS.map((k) => kindButton(k, KIND_LABELS[k])),
           // a thing with ways in and no kind is an account
           ...(e.ways.length ? [] : [kindButton(undefined, "nothing in particular")])),
-        el("label", { className: "row held-label" }, held, hand(), "You hold it at the start"),
-        ...(isAccount ? [el("div", { className: "none small" }, "Its ways in and its description are on its card.")] : [
-          ...description(e.description, name, (v) => apply(G.setDescription(graph, name, v))),
-          el("div", { className: "ways-title" }, "Comes from"),
+        el("label", { className: ui.heldRow }, held, hand(), "You hold it at the start"),
+        ...(isAccount ? [el("div", { className: ui.noneSmall }, "Its ways in and its description are on its card.")] : [
+          ...description(e.description, name, (v) => apply(G.setDescription(graph, name, v)), EDITABLE.graph),
+          el("div", { className: ui.title }, "Comes from"),
           ...wayRows(name, false),
           addWayButton(name, false, "+ where it comes from"),
         ]),
-        el("div", { className: "ways-title" }, "Used for"),
+        el("div", { className: ui.title }, "Used for"),
         uses.length
-          ? el("div", { className: "small" }, ...uses.map((w) => el("div", {},
+          ? el("div", { className: ui.small }, ...uses.map((w) => el("div", {},
               `${w.target}${w.recovery ? " (recovery)" : ""}`,
-              ...(w.sources.length > 1 ? [el("span", { className: "none" }, ` with ${w.sources.filter((s) => s !== name).join(", ")}`)] : []))))
-          : el("div", { className: "none small" }, "nothing"),
-        el("div", { className: "ways-title" }, "Attackers who get it"),
-        el("div", { className: attackers.length ? "small" : "none small" }, attackers.join(", ") || "none"),
-        el("div", { className: "row pop-actions" }, remove),
+              ...(w.sources.length > 1 ? [el("span", { className: ui.none }, ` with ${w.sources.filter((s) => s !== name).join(", ")}`)] : []))))
+          : el("div", { className: ui.noneSmall }, "nothing"),
+        el("div", { className: ui.title }, "Attackers who get it"),
+        el("div", { className: attackers.length ? ui.small : ui.noneSmall }, attackers.join(", ") || "none"),
+        el("div", { className: ui.actions }, remove),
       ];
     };
     open(anchor, draw);

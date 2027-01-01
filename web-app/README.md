@@ -105,6 +105,20 @@ Unlike the Java front end, the templates describe kinds of services, not
 real ones. Real services change how they sign people in, and a template that
 is out of date would give a wrong analysis.
 
+## Styles and themes
+
+The page is styled with Tailwind CSS, which `bundle.mjs` compiles into the
+page: nothing is loaded from the network. The classes are in `src/index.html`
+and, for what the scripts make, in `src/ui.js`. `src/style.css` holds the
+colours, each with its light and its dark value (`light-dark()`, so the page
+needs a browser from 2024 or later), and the styles of plain elements.
+
+The page follows the system's light or dark theme; **Theme** at the top
+chooses another. The choice is not kept, since the page stores nothing. In
+the dark theme, `src/style.css` also changes the colours of the drawing, which
+come from `../haskell/src/AccountGraphDot.hs`: a new colour there needs a line
+here. **Save SVG** always saves the light colours.
+
 ## Building
 
 Needs node, npm and Docker or Podman. The analysis is compiled in a
@@ -132,6 +146,8 @@ node test.mjs     # tests the built analysis and the page's own code
 | `src/app.js`     | the page; stops an analysis after 10 seconds              |
 | `src/templates.js` | the templates of the Add form, and what they add (no DOM, tested in `test.mjs`) |
 | `src/form.js`    | the Add form                                              |
+| `src/ui.js`      | the Tailwind classes of what the scripts make             |
+| `src/style.css`  | the colours of both themes, and plain elements            |
 | `src/dom.js`     | a helper that makes DOM elements                          |
 | `src/doc.js`     | the file, with its undo history                           |
 | `src/graph.js`   | the graph: the JSON format, and the changes the blocks make (no DOM) |

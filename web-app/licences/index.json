@@ -6,5 +6,6 @@
   {"name": "GNU MP (GMP)", "licence": "LGPL-3.0-or-later", "source": "https://gmplib.org/download/gmp/gmp-6.3.0.tar.xz", "files": ["licences/gmp.txt", "licences/lgpl-3.0.txt", "licences/gpl-3.0.txt"]},
   {"name": "wasi-libc, with musl, dlmalloc and cloudlibc", "licence": "MIT, CC0-1.0, BSD-2-Clause", "source": "https://github.com/WebAssembly/wasi-libc", "files": ["licences/wasi-libc.txt", "licences/wasi-libc-mit.txt", "licences/musl.txt", "licences/cloudlibc.txt"]},
   {"name": "LLVM compiler-rt", "licence": "Apache-2.0 WITH LLVM-exception", "source": "https://github.com/llvm/llvm-project", "files": ["licences/llvm.txt"]},
-  {"name": "@bjorn3/browser_wasi_shim", "licence": "MIT", "source": "https://github.com/bjorn3/browser_wasi_shim", "files": ["node_modules/@bjorn3/browser_wasi_shim/LICENSE-MIT"]}
+  {"name": "@bjorn3/browser_wasi_shim", "licence": "MIT", "source": "https://github.com/bjorn3/browser_wasi_shim", "files": ["node_modules/@bjorn3/browser_wasi_shim/LICENSE-MIT"]},
+  {"name": "Tailwind CSS", "licence": "MIT", "source": "https://github.com/tailwindlabs/tailwindcss", "files": ["node_modules/tailwindcss/LICENSE"]}
 ]

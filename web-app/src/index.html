@@ -8,8 +8,8 @@
 <style>%STYLE%</style>
 </head>
 <body>
-<header>
-  <h1>Account access graphs</h1>
+<header class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-surface px-4 py-2.5">
+  <h1 class="mr-2">Account access graphs</h1>
   <label>Example <select id="example"></select></label>
   <button id="new" type="button">New</button>
   <button id="open" type="button">Open…</button>
@@ -17,73 +17,78 @@
   <button id="save" type="button">Save</button>
   <button id="save-svg" type="button">Save SVG</button>
   <button id="licences" type="button">Licences</button>
-  <a class="source" href="https://github.com/tlipinski/account-access-graphs" target="_blank" rel="noopener noreferrer" title="Source code on GitHub" aria-label="Source code on GitHub">
+  <a class="flex rounded-full hover:text-accent" href="https://github.com/tlipinski/account-access-graphs" target="_blank" rel="noopener noreferrer" title="Source code on GitHub" aria-label="Source code on GitHub">
     <svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
   </a>
-  <p class="privacy">Runs only in this tab. Nothing is sent or stored: use Save to keep your graph.</p>
+  <label class="ml-auto">Theme <select id="theme" autocomplete="off">
+    <option value="system" selected>System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select></label>
+  <p class="w-full text-[13px] text-muted">Runs only in this tab. Nothing is sent or stored: use Save to keep your graph.</p>
 </header>
-<main>
-  <section class="edit" aria-label="Graph file">
-    <div id="blocks" class="blocks"></div>
-    <ul id="errors" role="alert"></ul>
+<main class="grid grid-cols-1 gap-3.5 px-4 py-3.5 min-[801px]:grid-cols-[minmax(300px,2fr)_3fr]">
+  <section class="edit min-w-0 rounded-lg border border-line bg-surface p-3 flex h-[62vh] min-h-[380px] flex-col gap-2" aria-label="Graph file">
+    <div id="blocks" class="flex min-h-0 flex-1 flex-col gap-1.5"></div>
+    <ul id="errors" class="max-h-[30%] overflow-auto text-[13px]" role="alert"></ul>
   </section>
-  <section class="view" aria-label="Drawing">
-    <div class="bar">
+  <section class="view group/view min-w-0 rounded-lg border border-line bg-surface p-3 flex h-[62vh] min-h-[380px] flex-col gap-2" aria-label="Drawing">
+    <div class="flex flex-wrap items-center gap-x-3.5 gap-y-2">
       <label><input id="annotate" type="checkbox" checked> Analysis in the drawing</label>
-      <span class="layout" role="radiogroup" aria-label="Layout of the drawing">
-        <label title="Bottom to top"><input id="up" type="radio" name="layout" aria-label="Bottom to top" checked><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6.5" y="1.5" width="7" height="5" rx="1"/><rect x="1.5" y="13.5" width="7" height="5" rx="1"/><rect x="11.5" y="13.5" width="7" height="5" rx="1"/><path d="M10 6.5V10M5 13.5V10H15V13.5"/></svg></label>
-        <label title="Left to right"><input id="across" type="radio" name="layout" aria-label="Left to right"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><g transform="matrix(0 1 -1 0 20 0)"><rect x="6.5" y="1.5" width="7" height="5" rx="1"/><rect x="1.5" y="13.5" width="7" height="5" rx="1"/><rect x="11.5" y="13.5" width="7" height="5" rx="1"/><path d="M10 6.5V10M5 13.5V10H15V13.5"/></g></svg></label>
+      <span class="inline-flex overflow-hidden rounded-md border border-edge" role="radiogroup" aria-label="Layout of the drawing">
+        <label class="relative flex cursor-pointer px-2 py-[5px] text-muted hover:bg-hover has-checked:bg-accent-soft has-checked:text-accent has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent" title="Bottom to top"><input id="up" class="absolute inset-0 cursor-pointer opacity-0" type="radio" name="layout" aria-label="Bottom to top" checked><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6.5" y="1.5" width="7" height="5" rx="1"/><rect x="1.5" y="13.5" width="7" height="5" rx="1"/><rect x="11.5" y="13.5" width="7" height="5" rx="1"/><path d="M10 6.5V10M5 13.5V10H15V13.5"/></svg></label>
+        <label class="relative flex cursor-pointer px-2 py-[5px] text-muted hover:bg-hover has-checked:bg-accent-soft has-checked:text-accent has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent border-l border-edge" title="Left to right"><input id="across" class="absolute inset-0 cursor-pointer opacity-0" type="radio" name="layout" aria-label="Left to right"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><g transform="matrix(0 1 -1 0 20 0)"><rect x="6.5" y="1.5" width="7" height="5" rx="1"/><rect x="1.5" y="13.5" width="7" height="5" rx="1"/><rect x="11.5" y="13.5" width="7" height="5" rx="1"/><path d="M10 6.5V10M5 13.5V10H15V13.5"/></g></svg></label>
       </span>
-      <span class="zoom">
+      <span>
         <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
         <button id="zoom-fit" type="button">Fit</button>
         <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
       </span>
-      <span class="hint">Ctrl + wheel: zoom<span class="pan-hint">, drag: move</span></span>
-      <span id="status" role="status">Loading…</span>
+      <span class="text-[13px] text-muted">Ctrl + wheel: zoom<span class="hidden group-has-[[data-pannable]]/view:inline">, drag: move</span></span>
+      <span id="status" class="text-[13px] text-muted data-bad:text-bad" role="status">Loading…</span>
     </div>
-    <div id="drawing"></div>
+    <div id="drawing" class="min-h-0 flex-1 overflow-auto data-dragging:cursor-grabbing! data-pannable:cursor-grab data-stale:opacity-35 [&_svg]:m-auto"></div>
   </section>
-  <section class="report" aria-label="Analysis">
+  <section class="report col-span-full min-w-0 rounded-lg border border-line bg-surface p-3" aria-label="Analysis">
     <h2>Attackers</h2>
-    <p id="no-attackers" class="none">No attackers yet. Click a block such as your SIM and make it SMS, or a password, to see what someone who gets hold of it gets into.</p>
-    <div class="scroll"><table id="attackers-table">
+    <p id="no-attackers" class="mb-1.5 text-muted">No attackers yet. Click a block such as your SIM and make it SMS, or a password, to see what someone who gets hold of it gets into.</p>
+    <div class="overflow-x-auto"><table id="attackers-table">
       <thead><tr><th>Attacker</th><th>Gets into</th><th>Only through recovery (a backdoor)</th></tr></thead>
       <tbody id="attackers"></tbody>
     </table></div>
     <h2>What each thing you hold does alone</h2>
-    <div class="scroll"><table>
+    <div class="overflow-x-auto"><table>
       <thead><tr><th>You hold</th><th>Someone with only this gets into</th><th>If you lose only this, you lose</th></tr></thead>
       <tbody id="credentials"></tbody>
     </table></div>
     <h2>If someone takes over an account</h2>
-    <div class="scroll"><table>
+    <div class="overflow-x-auto"><table>
       <thead><tr><th>They have only</th><th>They also get into</th><th>And, only through recovery, into</th></tr></thead>
       <tbody id="takeovers"></tbody>
     </table></div>
     <h2>Accounts</h2>
-    <div class="scroll"><table>
+    <div class="overflow-x-auto"><table>
       <thead><tr><th>Account</th><th>Ways in</th><th>Locked out after losing</th></tr></thead>
       <tbody id="accounts"></tbody>
     </table></div>
   </section>
 </main>
-<dialog id="add-dialog" aria-labelledby="add-title">
-  <h2 id="add-title">Add an account or device</h2>
-  <p id="add-stale" class="caution" hidden>The graph has errors: the lists below come from its last good version.</p>
+<dialog id="add-dialog" class="w-[min(680px,96vw)]" aria-labelledby="add-title">
+  <h2 id="add-title" class="mb-2.5">Add an account or device</h2>
+  <p id="add-stale" class="text-caution" hidden>The graph has errors: the lists below come from its last good version.</p>
   <div id="add-form"></div>
-  <p id="add-notes" class="none"></p>
-  <ul id="add-errors" role="alert"></ul>
-  <div class="buttons">
-    <button id="add-ok" type="button">Add to the graph</button>
+  <p id="add-notes" class="text-muted"></p>
+  <ul id="add-errors" class="mt-1.5 list-disc pl-[18px] text-[13px] text-bad" role="alert"></ul>
+  <div class="mt-2.5 flex gap-2">
+    <button id="add-ok" class="enabled:border-accent enabled:bg-accent enabled:text-on-accent" type="button">Add to the graph</button>
     <button id="add-cancel" type="button">Cancel</button>
   </div>
 </dialog>
-<dialog id="licences-dialog" aria-labelledby="licences-title">
-  <h2 id="licences-title">Licences</h2>
+<dialog id="licences-dialog" class="w-[min(860px,96vw)]" aria-labelledby="licences-title">
+  <h2 id="licences-title" class="mb-2.5">Licences</h2>
   <p>This page contains the software below. Click a name to read its licence.</p>
 %LICENCES%
-  <div class="buttons"><button id="licences-close" type="button">Close</button></div>
+  <div class="mt-2.5 flex gap-2"><button id="licences-close" type="button">Close</button></div>
 </dialog>
 <script>%SCRIPT%</script>
 </body>
