@@ -50,13 +50,7 @@ export function createBlocks(root, { apply, undo, redo, template }) {
   fromTemplate.onclick = template;
   addButton.onclick = () => askNew(addButton, (name, kind) => {
     apply(G.addThing(graph, name, kind));
-    requestAnimationFrame(() => {
-      const card = list.querySelector(`[data-account="${CSS.escape(name)}"], [data-thing="${CSS.escape(name)}"]`);
-      card?.scrollIntoView({ block: "nearest" });
-      // what an account or a device needs next
-      if (kind === "account") card?.querySelector(".add-way")?.click();
-      if (kind === "device") card?.querySelector(".add-unlock")?.click();
-    });
+    reveal(name);
   });
   root.addEventListener("keydown", (e) => {
     if (e.target.matches("input") || !(e.ctrlKey || e.metaKey)) return;
@@ -68,6 +62,28 @@ export function createBlocks(root, { apply, undo, redo, template }) {
   // ------------------------------------------------------------ drawing
 
   let editing = false;
+
+  /** The card added last: { name, at }. It is marked for a moment. */
+  let added = null;
+  const MARK_TIME = 1200; // ms, as the animation in style.css
+
+  /** Marks the card added last. Each drawing makes new cards (a new analysis
+   * draws them too), so the animation goes on from where it was. */
+  function markAdded() {
+    if (!added) return null;
+    const passed = performance.now() - added.at, name = CSS.escape(added.name);
+    if (passed >= MARK_TIME) return (added = null);
+    const card = list.querySelector(`[data-account="${name}"], [data-thing="${name}"]`);
+    card?.classList.add("added");
+    card?.style.setProperty("animation-delay", `${-passed}ms`);
+    return card;
+  }
+
+  /** Shows the card of something just added. */
+  function reveal(name) {
+    added = { name, at: performance.now() };
+    markAdded()?.scrollIntoView({ block: "nearest" });
+  }
 
   function render(textChanged = true) {
     model = G.view(graph);
@@ -85,6 +101,7 @@ export function createBlocks(root, { apply, undo, redo, template }) {
       ...model.attackers.map(attackerCard),
       addAttackerButton());
     list.scrollTop = scroll;
+    markAdded();
     // a new analysis does not take away a name being typed in the card
     const active = document.activeElement;
     if (textChanged || !(popover.contains(active) && active.matches("input, textarea"))) popover.refresh?.();
@@ -234,7 +251,7 @@ export function createBlocks(root, { apply, undo, redo, template }) {
   /** What a device's card can add: a lock, if it has none yet, and other
    * things that come from it. */
   function deviceButtons(device, parts) {
-    const unlock = el("button", { type: "button", className: "add-way add-unlock" }, "+ what unlocks it");
+    const unlock = el("button", { type: "button", className: "add-way" }, "+ what unlocks it");
     unlock.onclick = () => pick(unlock, { title: `What unlocks ${device}? (PIN, password, fingerprint…)`, exclude: [device], allowNew: true }, (name, kind) =>
       apply(G.addUnlock(withNew(graph, name, kind), device, name)));
     const gives = el("button", { type: "button", className: "add-way" }, "+ what you get from it");
@@ -496,5 +513,6 @@ export function createBlocks(root, { apply, undo, redo, template }) {
       if (!editing || changed) render(changed);
     },
     close,
+    reveal,
   };
 }

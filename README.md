@@ -184,7 +184,8 @@ unlocked phone and the SIM card.
 
 | To | Do this |
 |---|---|
-| Add an account, a password, a device or anything else | **+ Add…**, choose what it is and type its name. For an account or a device it then asks for the first way in or what unlocks it (Escape: nothing) |
+| Add an account, a password, a device or anything else | **+ Add…**, choose what it is and type its name. |
+| Say what unlocks a device | **+ what unlocks it** on its card |
 | Add what a device gives, such as its SIM card | **+ what you get from it** on its card |
 | Add a way in | **+ way to sign in** or **+ way to recover** on its card |
 | Require one more thing in a way | **+** at the end of the line |

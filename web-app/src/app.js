@@ -304,8 +304,7 @@ $("example").addEventListener("change", ({ target }) => {
 function openTemplate() {
   openAddDialog(graphInfo(lastGood), (addition) => {
     doc.replace(toJson(addAddition(graph, addition)));
-    const name = CSS.escape(addition.things[0]?.name ?? "");
-    document.querySelector(`[data-account="${name}"], [data-thing="${name}"]`)?.scrollIntoView({ block: "nearest" });
+    blocks.reveal(addition.things[0].name);
   }, hasErrors);
 }
 

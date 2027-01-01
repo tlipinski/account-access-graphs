@@ -75,6 +75,12 @@ button:disabled { opacity: .5; }
 .blocks-list h3 { font-size: 14px; margin: 16px 0 4px; }
 .small { font-size: 12px; }
 .acct { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-top: 8px; background: #fff; }
+/* a card just added pulses; in all MARK_TIME in blocks.js */
+.acct.added { animation: added .6s ease-in-out 2; }
+@keyframes added {
+  50% { border-color: var(--accent); background: #d3e8f7; box-shadow: 0 0 0 2px var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) { .acct.added { animation-duration: 1.2s; animation-iteration-count: 1; } }
 .acct header { padding: 0; border: 0; background: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
 .acct header .chip { font-size: 14px; }
 .attacker header { justify-content: flex-start; }
