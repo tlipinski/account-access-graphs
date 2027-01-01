@@ -184,7 +184,8 @@ unlocked phone and the SIM card.
 
 | To | Do this |
 |---|---|
-| Add an account | **+ Account** |
+| Add an account, a password, a device or anything else | **+ Add…**, choose what it is and type its name. For an account or a device it then asks for the first way in or what unlocks it (Escape: nothing) |
+| Add what a device gives, such as its SIM card | **+ what you get from it** on its card |
 | Add a way in | **+ way to sign in** or **+ way to recover** on its card |
 | Require one more thing in a way | **+** at the end of the line |
 | Use something new | Type its name in the picker, then click what it is. It counts as held, unless it is an account |
@@ -199,7 +200,8 @@ unlocked phone and the SIM card.
 | Write a note or a description | **✎ note** (point at the line) or **✎ description** |
 | Undo, redo | The buttons, or Ctrl+Z and Ctrl+Shift+Z |
 
-A thing that nothing uses any more disappears, unless it is an account.
+A thing that nothing uses any more disappears, unless it is an account or a
+device. What you have just added stays until something has used it.
 
 ### What kind of thing is it?
 

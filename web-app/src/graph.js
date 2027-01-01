@@ -143,8 +143,8 @@ export function view(g) {
  * The cards besides those of accounts and attackers: [{ name, parts }],
  * where a card shows the ways into each of its parts.
  *
- * - A device that something other than an account comes from, such as a phone
- *   with its unlocked state and its SIM.
+ * - Each device, with what comes from it besides accounts, such as the
+ *   unlocked state and the SIM of a phone.
  * - Anything that could not be reached from the other cards: every thing can
  *   be edited, and the card of a block leads only to where it comes from.
  */
@@ -158,18 +158,18 @@ function otherCards(g) {
   };
   const cards = [];
   const card = (name, parts) => {
-    cards.push({ name, parts: things.get(name).ways.length ? [name, ...parts] : parts });
+    cards.push({ name, parts: things.get(name).ways.length && !parts.includes(name) ? [name, ...parts] : parts });
     [name, ...parts].forEach(see);
   };
   g.things.filter(isAccount).forEach((t) => see(t.name));
   g.attackers.forEach((a) => a.holds.forEach(see));
   for (const d of g.things.filter((t) => t.kind === "device")) {
     const parts = g.things.filter((t) => t !== d && !isAccount(t) && t.ways.some((w) => w.with.includes(d.name)));
-    if (parts.length) card(d.name, parts.map((t) => t.name));
+    card(d.name, parts.map((t) => t.name));
   }
   // first what nothing comes from, since its card leads to its sources
   const sources = new Set(g.things.flatMap((t) => t.ways.flatMap((w) => w.with)));
-  for (const t of [...g.things.filter((x) => !sources.has(x.name)), ...g.things]) if (!seen.has(t.name)) card(t.name, []);
+  for (const t of [...g.things.filter((x) => !sources.has(x.name)), ...g.things]) if (!seen.has(t.name)) card(t.name, [t.name]);
   return cards;
 }
 
@@ -190,10 +190,14 @@ const wayOf = (g, way) => find(g, way.target).ways[way.index];
 const duplicate = (t, index, sources) => t.ways.some((w, i) => i !== index && key(w.with) === key(sources));
 
 /** After a change: a thing that nothing uses any more, which is no account
- * and has no ways in, goes; an attacker left with nothing goes too. */
-function tidy(g) {
-  const used = new Set([...g.things.flatMap((t) => t.ways.flatMap((w) => w.with)), ...g.attackers.flatMap((a) => a.holds)]);
-  g.things = g.things.filter((t) => used.has(t.name) || isAccount(t) || t.ways.length);
+ * or device and has no ways in, goes; an attacker left with nothing goes too.
+ * What had no use or ways `before` the change either stays: it was just
+ * added. */
+function tidy(g, before) {
+  const usedIn = (x) => new Set([...x.things.flatMap((t) => t.ways.flatMap((w) => w.with)), ...x.attackers.flatMap((a) => a.holds)]);
+  const used = usedIn(g), usedBefore = usedIn(before);
+  const unusedBefore = new Set(before.things.filter((t) => !usedBefore.has(t.name) && !t.ways.length).map((t) => t.name));
+  g.things = g.things.filter((t) => used.has(t.name) || unusedBefore.has(t.name) || isAccount(t) || t.kind === "device" || t.ways.length);
   g.attackers = g.attackers.filter((a) => a.holds.length);
 }
 
@@ -209,7 +213,7 @@ export const removeSource = (g, way, name) => change(g, (o) => {
   const sources = t.ways[way.index].with.filter((s) => s !== name);
   if (sources.length && !duplicate(t, way.index, sources)) t.ways[way.index].with = sources;
   else t.ways.splice(way.index, 1);
-  tidy(o);
+  tidy(o, g);
 });
 
 /** Would the way be the same as another with `to` in the place of `from`? */
@@ -222,12 +226,12 @@ export const replaceSource = (g, way, from, to) => change(g, (o) => {
   const w = wayOf(o, way);
   if (w.with.includes(to) || replaceRepeats(o, way, from, to)) return;
   w.with = w.with.map((s) => (s === from ? to : s));
-  tidy(o);
+  tidy(o, g);
 });
 
 export const removeWay = (g, way) => change(g, (o) => {
   find(o, way.target).ways.splice(way.index, 1);
-  tidy(o);
+  tidy(o, g);
 });
 
 /** Adds a way into a thing, after its others: nothing if it has that way. */
@@ -249,6 +253,14 @@ export const addAccount = (g, name) => change(g, (o) => { o.things.push({ name, 
 /** A new thing of a kind; one that is not an account you hold. */
 export const addThing = (g, name, kind) => kind === "account" ? addAccount(g, name)
   : change(g, (o) => { o.things.push({ name, kind, held: true, ways: [] }); });
+
+/** The name of a device's unlocked state, as the templates call it. */
+export const unlockedName = (device) => `${device}_unlocked`;
+
+/** A device's unlocked state: the device together with what unlocks it. */
+export const addUnlock = (g, device, name) => change(g, (o) => {
+  o.things.push({ name: unlockedName(device), kind: "credential", description: `${device}, unlocked`, ways: [{ with: [device, name] }] });
+});
 
 /** Renames a thing everywhere. */
 export const rename = (g, from, to) => change(g, (o) => {
@@ -274,7 +286,7 @@ export const deleteThing = (g, name) => change(g, (o) => {
     });
   }
   for (const a of o.attackers) a.holds = a.holds.filter((h) => h !== name);
-  tidy(o);
+  tidy(o, g);
 });
 
 /** Sets the kind: "account", one of KINDS, or null for none. */
@@ -295,21 +307,21 @@ export const addHold = (g, name, thing) => change(g, (o) => {
 export const removeHold = (g, name, thing) => change(g, (o) => {
   const a = attacker(o, name);
   a.holds = a.holds.filter((h) => h !== thing);
-  tidy(o);
+  tidy(o, g);
 });
 /** Puts another thing in the place of one that an attacker holds. */
 export const replaceHold = (g, name, from, to) => change(g, (o) => {
   const a = attacker(o, name);
   if (a.holds.includes(to)) return;
   a.holds = a.holds.map((h) => (h === from ? to : h));
-  tidy(o);
+  tidy(o, g);
 });
 /** A new attacker, who holds one thing to begin with (an attacker who holds
  * nothing is no attacker). */
 export const addAttacker = (g, name, thing) => change(g, (o) => { o.attackers.push({ name, holds: [thing] }); });
 export const deleteAttacker = (g, name) => change(g, (o) => {
   o.attackers = o.attackers.filter((a) => a.name !== name);
-  tidy(o);
+  tidy(o, g);
 });
 export const renameAttacker = (g, from, to) => change(g, (o) => { attacker(o, from).name = to; });
 export const setAttackerDescription = (g, name, text) => change(g, (o) => { attacker(o, name).description = text; });

@@ -406,6 +406,24 @@ test("Blocks: cards for devices, and every thing can be reached", async () => {
       for (const k of ["account", undefined, "credential"]) check(G.setKind(g, t.name, k), `${file}: ${t.name} -> ${k}`);
     }
   }
+  // a device without a template
+  let own = G.addThing(G.emptyGraph(), "tablet", "device");
+  assert.deepEqual(G.view(own).others, [{ name: "tablet", parts: [] }]);
+  assert.deepEqual((await run(own)).init, ["tablet"]);
+  own = G.addUnlock(G.addThing(own, "pin", "secret"), "tablet", "pin");
+  assert.deepEqual(G.view(own).others, [{ name: "tablet", parts: ["tablet_unlocked"] }]);
+  assert.ok((await run(own)).vertices.includes("tablet_unlocked"));
+  own = G.removeWay(own, G.view(own).entities.get("tablet_unlocked").ways[0]);
+  assert.deepEqual(own.things.map((t) => t.name), ["tablet"]);
+  // a password on its own has a card, and stays until something has used it
+  let alone = G.addThing(G.addThing(own, "pwd", "password"), "shop", "account");
+  assert.deepEqual(G.view(alone).others.at(-1), { name: "pwd", parts: ["pwd"] });
+  alone = G.deleteThing(alone, "tablet");
+  assert.deepEqual(alone.things.map((t) => t.name), ["pwd", "shop"]);
+  alone = G.addWay(alone, "shop", ["pwd"], false);
+  assert.deepEqual(G.view(alone).others, []);
+  alone = G.removeWay(alone, G.view(alone).entities.get("shop").ways[0]);
+  assert.deepEqual(alone.things.map((t) => t.name), ["shop"]);
   // a cycle that nothing else uses
   const cycle = G.canon({ things: [["a", "b"], ["b", "a"]].map(([name, s]) => ({ name, kind: "secret", ways: [{ with: [s] }] })) });
   assert.deepEqual(G.view(cycle).others, [{ name: "a", parts: ["a"] }]);

@@ -34,12 +34,12 @@ export function createBlocks(root, { apply, undo, redo, template }) {
   let graph = G.emptyGraph(), info = null, model = G.view(graph);
   const list = el("div", { className: "blocks-list" });
   const banner = el("p", { className: "blocks-banner", hidden: true });
-  const newAccount = el("button", { type: "button" }, "+ Account");
+  const addButton = el("button", { type: "button" }, "+ Add…");
   const fromTemplate = el("button", { type: "button", id: "add" }, "+ From a template…");
   const undoButton = el("button", { type: "button", title: "Undo (Ctrl+Z)" }, "↶ Undo");
   const redoButton = el("button", { type: "button", title: "Redo (Ctrl+Shift+Z)" }, "↷ Redo");
   root.replaceChildren(
-    el("div", { className: "blocks-bar" }, newAccount, fromTemplate, undoButton, redoButton),
+    el("div", { className: "blocks-bar" }, addButton, fromTemplate, undoButton, redoButton),
     el("p", { className: "legend" },
       ...["account", ...KINDS].map((k) => el("span", { className: `chip-sample k-${k}` }, k === "account" ? "account" : KIND_LABELS[k])),
       el("span", { className: "chip-sample k-plain held" }, hand(), "you hold it"),
@@ -48,9 +48,15 @@ export function createBlocks(root, { apply, undo, redo, template }) {
   undoButton.onclick = undo;
   redoButton.onclick = redo;
   fromTemplate.onclick = template;
-  newAccount.onclick = () => askName(newAccount, "New account", (name) => {
-    apply(G.addAccount(graph, name));
-    requestAnimationFrame(() => list.querySelector(`[data-account="${CSS.escape(name)}"] .add-way`)?.click());
+  addButton.onclick = () => askNew(addButton, (name, kind) => {
+    apply(G.addThing(graph, name, kind));
+    requestAnimationFrame(() => {
+      const card = list.querySelector(`[data-account="${CSS.escape(name)}"], [data-thing="${CSS.escape(name)}"]`);
+      card?.scrollIntoView({ block: "nearest" });
+      // what an account or a device needs next
+      if (kind === "account") card?.querySelector(".add-way")?.click();
+      if (kind === "device") card?.querySelector(".add-unlock")?.click();
+    });
   });
   root.addEventListener("keydown", (e) => {
     if (e.target.matches("input") || !(e.ctrlKey || e.metaKey)) return;
@@ -72,7 +78,7 @@ export function createBlocks(root, { apply, undo, redo, template }) {
         save: (v) => apply(G.setGraphDescription(graph, v)),
       }),
       ...(model.accounts.length ? model.accounts.map(accountCard)
-        : [el("p", { className: "none" }, "No accounts yet. Start with + Account or + From a template.")]),
+        : [el("p", { className: "none" }, "No accounts yet. Start with + Add or + From a template.")]),
       ...(model.others.length ? [el("h3", {}, "Devices and other things"), ...model.others.map(otherCard)] : []),
       el("h3", {}, "Attackers"),
       el("p", { className: "none small" }, "Besides these, kinds bring their own: a phisher gets every password, a SIM swap every SMS, a guesser every secret, a remote attacker all of these together, a thief each device."),
@@ -225,6 +231,22 @@ export function createBlocks(root, { apply, undo, redo, template }) {
     return card;
   }
 
+  /** What a device's card can add: a lock, if it has none yet, and other
+   * things that come from it. */
+  function deviceButtons(device, parts) {
+    const unlock = el("button", { type: "button", className: "add-way add-unlock" }, "+ what unlocks it");
+    unlock.onclick = () => pick(unlock, { title: `What unlocks ${device}? (PIN, password, fingerprint…)`, exclude: [device], allowNew: true }, (name, kind) =>
+      apply(G.addUnlock(withNew(graph, name, kind), device, name)));
+    const gives = el("button", { type: "button", className: "add-way" }, "+ what you get from it");
+    gives.onclick = () => pick(gives, { title: `What do you get from ${device}? (SIM, app…)`, exclude: [device, ...parts], allowNew: true }, (name, kind) => {
+      const g = withNew(graph, name, kind);
+      // a new thing is not held by itself: you get it from the device
+      apply(G.addWay(kind ? G.setHeld(g, name, false) : g, name, [device], false));
+    });
+    const locked = model.vertices.has(G.unlockedName(device)) || parts.some((p) => p.endsWith("_unlocked"));
+    return [el("div", { className: "device-buttons" }, ...(locked ? [] : [unlock]), gives)];
+  }
+
   /** The card of a device, with the ways into what comes from it (see
    * graph.js `otherCards`). */
   function otherCard({ name, parts }) {
@@ -235,7 +257,8 @@ export function createBlocks(root, { apply, undo, redo, template }) {
         el("div", { className: "ways-title" }, ...(p === name ? [] : [chip(p), " "]), p === name ? "Comes from" : "comes from"),
         ...wayRows(p, false),
         addWayButton(p, false, `+ way to get ${p}`),
-      ]));
+      ]),
+      ...(model.entities.get(name).kind === "device" ? deviceButtons(name, parts) : []));
     card.setAttribute("data-thing", name);
     return card;
   }
@@ -363,6 +386,35 @@ export function createBlocks(root, { apply, undo, redo, template }) {
     input.onkeydown = (e) => { if (e.key === "Enter") submit(); };
     open(anchor, () => [el("div", { className: "pop-title" }, title), el("div", { className: "row" }, input, ok), problem], picker);
     input.select();
+  }
+
+  /** Asks what to add and its name: `done(name, kind)`. */
+  function askNew(anchor, done) {
+    let kind = "account";
+    const input = el("input", { type: "text", placeholder: "Name", ariaLabel: "Name", spellcheck: false, autocomplete: "off" });
+    const problem = el("div", { className: "recovery small" });
+    const ok = el("button", { type: "button" }, "Add");
+    const kinds = ["account", "password", "device", ...KINDS.filter((k) => k !== "password" && k !== "device")].map((k) => {
+      const b = el("button", { type: "button", className: `k-${k}`, ariaPressed: String(k === kind) }, k === "account" ? "account" : KIND_LABELS[k]);
+      b.onclick = () => {
+        kind = k;
+        for (const other of kinds) other.ariaPressed = String(other === b);
+        input.focus();
+      };
+      return b;
+    });
+    const submit = () => {
+      const n = input.value.trim();
+      if (!validName(n)) return (problem.textContent = n ? BAD_NAME : "Give it a name.");
+      if (model.vertices.has(n)) return (problem.textContent = `${n} exists already.`);
+      hide(picker);
+      done(n, kind);
+    };
+    ok.onclick = submit;
+    input.onkeydown = (e) => { if (e.key === "Enter") submit(); };
+    open(anchor, () => [el("div", { className: "pop-title" }, "What do you want to add?"),
+      el("div", { className: "kinds", role: "group", ariaLabel: "What it is" }, ...kinds),
+      el("div", { className: "row" }, input, ok), problem], picker);
   }
 
   /** The card of a thing: its name, kind, whether you hold it, where it

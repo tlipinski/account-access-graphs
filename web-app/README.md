@@ -21,6 +21,9 @@ these come the ways to recover. Each block is a thing such as a password,
 a phone or another account. Its colour shows its kind, and a hand shows that
 you hold it at the start. You work with clicks:
 
+- **+ Add…** adds an account, a password, a device or anything else: choose
+  what it is and type its name. It can be changed later on the card of its
+  block.
 - **+** at the end of a line adds a block to that way. **+ way to sign in**
   and **+ way to recover** add a line. The picker offers what the graph has,
   and creates a new thing once you say what it is. A new thing that is not
@@ -38,7 +41,7 @@ you hold it at the start. You work with clicks:
   attacker's card, **Replace for this attacker…** does the same with what
   the attacker gets, from the things the graph has.
 - **Devices** have cards below the accounts, with the ways to get what comes
-  from them: the unlocked phone, its SIM card. Anything else that no other
+  from them: the unlocked phone, its SIM card. **+ what you get from it** adds the rest. Anything else that no other
   card leads to has a card there too.
 - **Attackers** have cards of their own: what they get, and what that gets
   them into.
@@ -49,8 +52,8 @@ you hold it at the start. You work with clicks:
   click it, or **✎ description**, to edit it; there, Ctrl+Enter saves.
 - **Undo** and **Redo**, or Ctrl+Z and Ctrl+Shift+Z.
 
-A thing that nothing uses any more, and that is no account, goes, and an
-attacker left with nothing goes too.
+A thing that nothing uses any more, and that is no account or device, goes
+(what was just added stays until something has used it), and an attacker left with nothing goes too.
 
 ## The file
 
