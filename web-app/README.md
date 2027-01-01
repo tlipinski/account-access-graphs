@@ -37,6 +37,9 @@ you hold it at the start. You work with clicks:
   in its place in that one way; the note and the rest of the way stay. On an
   attacker's card, **Replace for this attacker…** does the same with what
   the attacker gets, from the things the graph has.
+- **Devices** have cards below the accounts, with the ways to get what comes
+  from them: the unlocked phone, its SIM card. Anything else that no other
+  card leads to has a card there too.
 - **Attackers** have cards of their own: what they get, and what that gets
   them into.
 - **Notes and descriptions:** click a note at the end of a line to change
@@ -91,7 +94,7 @@ lists offer what the graph already has: its accounts, devices, phone numbers
 and passwords. It builds the ways with the patterns of
 `../haskell/README.md`.
 
-The new account comes after the others. Things the graph has already get
+The new account or device comes after the others. Things the graph has already get
 the new ways and keep their kind. Undo takes the whole addition back.
 **New** starts with an empty graph.
 

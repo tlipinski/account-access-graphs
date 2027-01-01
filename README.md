@@ -65,9 +65,10 @@ card, and shows SMS previews on the lock screen. Click **Add to the graph**
 The blocks are on the left and the drawing is on the right. Arrows that meet
 in an `&` are needed together: the phone unlocks with the phone and the PIN,
 or with the phone and a finger. The SMS previews make the arrow from `phone` to
-`sim`. There is no card yet, because only accounts have one.
+`sim`. The card of `phone` has the same ways as lines of blocks: change them
+there.
 
-[![The page after this step: no accounts on the left; on the right a drawing of phone, finger, pin_phone, sim and phone_unlocked](docs/walkthrough/2-phone.webp)](docs/walkthrough/2-phone.webp?raw=true)
+[![The page after this step: the card of phone on the left, with the ways to get phone_unlocked and sim; on the right a drawing of phone, finger, pin_phone, sim and phone_unlocked](docs/walkthrough/2-phone.webp)](docs/walkthrough/2-phone.webp?raw=true)
 
 ### 3. Add your e-mail account
 
@@ -177,7 +178,9 @@ which ways in and which recovery options it really has.
 
 ### With blocks
 
-Each account has a card, with its ways to sign in and its ways to recover.
+Each account has a card, with its ways to sign in and its ways to recover. A
+device has one too, with the ways to get what comes from it, such as the
+unlocked phone and the SIM card.
 
 | To | Do this |
 |---|---|
@@ -191,7 +194,7 @@ Each account has a card, with its ways to sign in and its ways to recover.
 | Leave a way out of the analysis, but keep it | The **on/off** switch at the end of the line |
 | Rename a thing everywhere | Click its block, type the name, press Enter |
 | Change what it is, or whether you hold it | Click its block |
-| Say where it comes from | Click its block, **+ where it comes from** |
+| Say where it comes from | Click its block, **+ where it comes from**; on a device's card, **+ way to get …** |
 | Delete it everywhere | Click its block, **Delete … everywhere** |
 | Write a note or a description | **✎ note** (point at the line) or **✎ description** |
 | Undo, redo | The buttons, or Ctrl+Z and Ctrl+Shift+Z |

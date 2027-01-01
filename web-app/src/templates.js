@@ -159,8 +159,8 @@ export function buildAddition(answers, info) {
 
   if (t.device) {
     const d = name, open = `${d}_unlocked`;
-    thing(open).description = `${d}, unlocked`;
     hold(d); kind("device", d); kind("credential", open);
+    thing(open).description = `${d}, unlocked`;
     for (const u of answers.unlock) {
       const v = UNLOCK[u].vertex(d);
       way(open, [d, v], UNLOCK[u].label.toLowerCase());

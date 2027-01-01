@@ -131,7 +131,7 @@ async function shot(name, { around, marks = [], margin = 0 } = {}) {
 
 // ------------------------------------------------------------ the steps
 
-const FORM = [500, 1000], WINDOW = [1100, 700], LARGE = [1400, 1300];
+const FORM = [500, 1000], WINDOW = [1100, 700], DEVICE = [1100, 1150], LARGE = [1400, 1300];
 const template = ["#blocks button", "From a template"];
 
 async function add(number, id, account) {
@@ -146,7 +146,7 @@ async function add(number, id, account) {
   await shot(`${number}-${id}-form`, { around: ["#add-dialog"], marks: ["#add-what", "#add-ok"] });
   await click("#add-ok");
   await until(() => !document.querySelector("dialog[open]"));
-  await size(...(account ? LARGE : WINDOW));
+  await size(...(account ? LARGE : DEVICE));
   await awayWithMouse();
   await analysed();
   if (!account) return shot(`${number}-${id}`, { around: ["main > .edit", "main > .view"], margin: 6 });

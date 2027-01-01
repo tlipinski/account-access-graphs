@@ -1,5 +1,5 @@
 // The block view: a card for each account, with a row of blocks for each way
-// in, and a card for each attacker. Every click makes a new graph
+// in, and cards for devices and for each attacker. Every click makes a new graph
 // (graph.js); the view is drawn again from it.
 import { el } from "./dom.js";
 import { validName } from "./templates.js";
@@ -73,6 +73,7 @@ export function createBlocks(root, { apply, undo, redo, template }) {
       }),
       ...(model.accounts.length ? model.accounts.map(accountCard)
         : [el("p", { className: "none" }, "No accounts yet. Start with + Account or + From a template.")]),
+      ...(model.others.length ? [el("h3", {}, "Devices and other things"), ...model.others.map(otherCard)] : []),
       el("h3", {}, "Attackers"),
       el("p", { className: "none small" }, "Besides these, kinds bring their own: a phisher gets every password, a SIM swap every SMS, a guesser every secret, a remote attacker all of these together, a thief each device."),
       ...model.attackers.map(attackerCard),
@@ -221,6 +222,21 @@ export function createBlocks(root, { apply, undo, redo, template }) {
       ...wayRows(name, true),
       addWayButton(name, true, "+ way to recover"));
     card.setAttribute("data-account", name);
+    return card;
+  }
+
+  /** The card of a device, with the ways into what comes from it (see
+   * graph.js `otherCards`). */
+  function otherCard({ name, parts }) {
+    const card = el("article", { className: "acct" },
+      ...withDescription(el("header", {}, chip(name)),
+        description(model.entities.get(name).description, name, (v) => apply(G.setDescription(graph, name, v)))),
+      ...parts.flatMap((p) => [
+        el("div", { className: "ways-title" }, ...(p === name ? [] : [chip(p), " "]), p === name ? "Comes from" : "comes from"),
+        ...wayRows(p, false),
+        addWayButton(p, false, `+ way to get ${p}`),
+      ]));
+    card.setAttribute("data-thing", name);
     return card;
   }
 

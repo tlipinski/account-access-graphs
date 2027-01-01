@@ -380,6 +380,37 @@ test("Blocks: what nothing uses goes", () => {
   assert.deepEqual(g.things.map((t) => t.name), ["mail", "bank", "phone"]);
 });
 
+test("Blocks: cards for devices, and every thing can be reached", async () => {
+  for (const id of ["phone", "computer"]) {
+    const answers = T.defaultAnswers(id, T.graphInfo(null));
+    const addition = T.buildAddition(answers, T.graphInfo(null));
+    assert.equal(addition.things[0].name, answers.name); // the page scrolls to its card
+    const { others } = G.view(G.addAddition(G.emptyGraph(), addition));
+    assert.deepEqual(others, [{ name: answers.name, parts: id === "phone" ? ["phone_unlocked", "sim"] : ["laptop_unlocked"] }]);
+  }
+  const check = (g, label) => {
+    const m = G.view(g), seen = new Set();
+    const see = (n) => {
+      if (seen.has(n)) return;
+      seen.add(n);
+      m.entities.get(n).ways.forEach((w) => w.sources.forEach(see));
+    };
+    [...m.accounts, ...m.others.flatMap((c) => [c.name, ...c.parts]), ...m.attackers.flatMap((a) => a.holds)].forEach(see);
+    assert.deepEqual([...m.vertices].filter((n) => !seen.has(n)), [], label);
+  };
+  const { g: phone } = await addTo(G.emptyGraph(), "phone");
+  for (const [file, g] of [...graphs, ["phone template", phone]]) {
+    check(g, file);
+    for (const t of g.things) {
+      check(G.deleteThing(g, t.name), `${file} without ${t.name}`);
+      for (const k of ["account", undefined, "credential"]) check(G.setKind(g, t.name, k), `${file}: ${t.name} -> ${k}`);
+    }
+  }
+  // a cycle that nothing else uses
+  const cycle = G.canon({ things: [["a", "b"], ["b", "a"]].map(([name, s]) => ({ name, kind: "secret", ways: [{ with: [s] }] })) });
+  assert.deepEqual(G.view(cycle).others, [{ name: "a", parts: ["a"] }]);
+});
+
 test("Blocks: accounts and attackers", async () => {
   let g = G.fromJson(readFileSync(dir + "bank.json", "utf8"));
   g = G.addAccount(g, "shop");
