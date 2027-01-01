@@ -267,7 +267,7 @@ export function createBlocks(root, { apply, undo, redo, template }) {
   /** The card of a device, with the ways into what comes from it (see
    * graph.js `otherCards`). */
   function otherCard({ name, parts }) {
-    const card = el("article", { className: "acct" },
+    const card = el("article", { className: `acct${model.entities.get(name).kind === "device" ? " device" : ""}` },
       ...withDescription(el("header", {}, chip(name)),
         description(model.entities.get(name).description, name, (v) => apply(G.setDescription(graph, name, v)))),
       ...parts.flatMap((p) => [

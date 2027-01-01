@@ -81,10 +81,17 @@ button:disabled { opacity: .5; }
   50% { border-color: var(--accent); background: #d3e8f7; box-shadow: 0 0 0 2px var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) { .acct.added { animation-duration: 1.2s; animation-iteration-count: 1; } }
-.acct header { padding: 0; border: 0; background: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
-.acct header .chip { font-size: 14px; }
+/* the header: a dark band, so that the name stands out from the blocks */
+.acct { --head: #34475a; }
+.acct.device { --head: #00528a; }
+.acct.attacker { --head: #8c2f26; }
+.acct header { padding: 5px 10px; border: 0; border-radius: 7px 7px 0 0; background: var(--head); color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -8px -10px 6px; }
+.acct header .chip { font-size: 15px; font-weight: 700; color: #fff; border-color: transparent; background: none; }
+.acct header .chip-name { padding-left: 0; }
+.acct header .chip-name:hover, .attacker-name:hover { text-decoration: underline; }
+.acct header .none, .acct header button.editable.empty { color: #e3e9ef; }
 .attacker header { justify-content: flex-start; }
-.attacker-name { font-weight: 700; border: 0; padding: 2px 4px; color: var(--bad); }
+.attacker-name { font-weight: 700; border: 0; padding: 2px 4px 2px 0; color: #fff; background: none; }
 .attacker-result { font-size: 13px; margin-top: 4px; }
 .badge { font-size: 12px; padding: 1px 6px; border-radius: 10px; background: #f5f7f9; }
 .ways-title { font-size: 12px; color: var(--muted); margin: 6px 0 2px; }
@@ -102,6 +109,7 @@ header .about.empty { width: auto; display: inline-block; margin: 0; font-size: 
 header textarea.about { flex-basis: 100%; }
 textarea.about { resize: vertical; font: 13px/1.4 system-ui, sans-serif; }
 .way .way-x, .attacker header .way-x { margin-left: auto; border: 0; color: var(--muted); padding: 0 6px; opacity: .3; }
+.attacker header .way-x { color: #fff; background: none; opacity: .7; }
 .way:hover .way-x, .acct header:hover .way-x { opacity: 1; }
 .way .add { border-style: dashed; padding: 0 8px; line-height: 22px; color: var(--muted); }
 .device-buttons { display: flex; flex-wrap: wrap; gap: 0 6px; margin-top: 6px; }

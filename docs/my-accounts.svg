@@ -1,43 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="462pt" height="555pt" viewBox="0.00 0.00 462.00 555.00">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 551.4)">
 <title>graph</title>
-<polygon fill="white" stroke="none" points="-4,4 -4,-551.4 458.35,-551.4 458.35,4 -4,4"/>
-<text xml:space="preserve" textLength="33.32" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="210.51" y="-533.6" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="12.00">graph</text>
+<polygon fill="white" stroke="none" points="-4,4 -4,-551.4 458.31,-551.4 458.31,4 -4,4"/>
+<text xml:space="preserve" textLength="33.33" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="210.49" y="-533.6" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="12.00">graph</text>
 <!-- v1 -->
 <g id="node1" class="node">
 <title>v1</title>
-<polygon fill="none" stroke="#333333" points="118.61,-180 15.39,-180 15.39,-144 118.61,-144 118.61,-180"/>
-<text xml:space="preserve" textLength="87.23" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="23.39" y="-159.7" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">phone_unlocked</text>
-</g>
-<!-- v8 -->
-<g id="node8" class="node">
-<title>v8</title>
-<polygon fill="none" stroke="#333333" points="89.35,-261.5 24.65,-261.5 24.65,-225.5 89.35,-225.5 89.35,-261.5"/>
-<text xml:space="preserve" textLength="48.71" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="32.65" y="-241.2" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">totp_mail</text>
-</g>
-<!-- v1&#45;&gt;v8 -->
-<g id="edge13" class="edge">
-<title>v1-&gt;v8</title>
-<path fill="none" stroke="#0072b2" d="M64.83,-180.25C63.59,-190.08 62.01,-202.65 60.6,-213.91"/>
-<polygon fill="#0072b2" stroke="#0072b2" points="57.16,-213.15 59.39,-223.51 64.11,-214.02 57.16,-213.15"/>
-</g>
-<!-- v2 -->
-<g id="node2" class="node">
-<title>v2</title>
-<path fill="#eef3fb" stroke="#4a6fa5" d="M260.41,-36C260.41,-36 173.59,-36 173.59,-36 167.59,-36 161.59,-30 161.59,-24 161.59,-24 161.59,-12 161.59,-12 161.59,-6 167.59,0 173.59,0 173.59,0 260.41,0 260.41,0 266.41,0 272.41,-6 272.41,-12 272.41,-12 272.41,-24 272.41,-24 272.41,-30 266.41,-36 260.41,-36"/>
-<text xml:space="preserve" textLength="33" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="200.5" y="-19.1" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">phone</text>
-<text xml:space="preserve" textLength="94.82" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="169.59" y="-9.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">opens alone: mail, shop</text>
+<path fill="#eef3fb" stroke="#4a6fa5" d="M260.53,-36C260.53,-36 173.47,-36 173.47,-36 167.47,-36 161.47,-30 161.47,-24 161.47,-24 161.47,-12 161.47,-12 161.47,-6 167.47,0 173.47,0 173.47,0 260.53,0 260.53,0 266.53,0 272.53,-6 272.53,-12 272.53,-12 272.53,-24 272.53,-24 272.53,-30 266.53,-36 260.53,-36"/>
+<text xml:space="preserve" textLength="32.99" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="200.5" y="-19.1" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">phone</text>
+<text xml:space="preserve" textLength="95.06" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="169.47" y="-9.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">opens alone: mail, shop</text>
 </g>
 <!-- v5 -->
 <g id="node5" class="node">
 <title>v5</title>
-<path fill="#eef3fb" stroke="#4a6fa5" d="M265.41,-108C265.41,-108 178.59,-108 178.59,-108 172.59,-108 166.59,-102 166.59,-96 166.59,-96 166.59,-84 166.59,-84 166.59,-78 172.59,-72 178.59,-72 178.59,-72 265.41,-72 265.41,-72 271.41,-72 277.41,-78 277.41,-84 277.41,-84 277.41,-96 277.41,-96 277.41,-102 271.41,-108 265.41,-108"/>
+<path fill="#eef3fb" stroke="#4a6fa5" d="M265.53,-108C265.53,-108 178.47,-108 178.47,-108 172.47,-108 166.47,-102 166.47,-96 166.47,-96 166.47,-84 166.47,-84 166.47,-78 172.47,-72 178.47,-72 178.47,-72 265.53,-72 265.53,-72 271.53,-72 277.53,-78 277.53,-84 277.53,-84 277.53,-96 277.53,-96 277.53,-102 271.53,-108 265.53,-108"/>
 <text xml:space="preserve" textLength="18.95" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="212.52" y="-91.1" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">sim</text>
-<text xml:space="preserve" textLength="94.82" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="174.59" y="-81.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">opens alone: mail, shop</text>
+<text xml:space="preserve" textLength="95.06" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="174.47" y="-81.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">opens alone: mail, shop</text>
 </g>
-<!-- v2&#45;&gt;v5 -->
+<!-- v1&#45;&gt;v5 -->
 <g id="edge7" class="edge">
-<title>v2-&gt;v5</title>
+<title>v1-&gt;v5</title>
 <path fill="none" stroke="#0072b2" d="M218.24,-36.3C218.76,-43.59 219.38,-52.27 219.96,-60.46"/>
 <polygon fill="#0072b2" stroke="#0072b2" points="216.47,-60.66 220.67,-70.39 223.45,-60.16 216.47,-60.66"/>
 </g>
@@ -47,27 +29,45 @@
 <ellipse fill="#0072b2" stroke="#0072b2" cx="108" cy="-90" rx="9" ry="9"/>
 <text xml:space="preserve" textLength="6" lengthAdjust="spacingAndGlyphs" text-anchor="middle" x="108" y="-87.3" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="white">&amp;</text>
 </g>
-<!-- v2&#45;&gt;j1 -->
+<!-- v1&#45;&gt;j1 -->
 <g id="edge1" class="edge">
-<title>v2-&gt;j1</title>
+<title>v1-&gt;j1</title>
 <path fill="none" stroke="#0072b2" d="M189.78,-36.48C165.06,-52.36 130.25,-74.71 115.3,-84.31"/>
 </g>
 <!-- j2 -->
 <g id="node16" class="node">
 <title>j2</title>
-<ellipse fill="#d55e00" stroke="#d55e00" cx="67" cy="-90" rx="9" ry="9"/>
-<text xml:space="preserve" textLength="6" lengthAdjust="spacingAndGlyphs" text-anchor="middle" x="67" y="-87.3" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="white">&amp;</text>
+<ellipse fill="#d55e00" stroke="#d55e00" cx="66" cy="-90" rx="9" ry="9"/>
+<text xml:space="preserve" textLength="6" lengthAdjust="spacingAndGlyphs" text-anchor="middle" x="66" y="-87.3" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="white">&amp;</text>
 </g>
-<!-- v2&#45;&gt;j2 -->
+<!-- v1&#45;&gt;j2 -->
 <g id="edge4" class="edge">
-<title>v2-&gt;j2</title>
-<path fill="none" stroke="#d55e00" d="M167.45,-36.47C143.42,-45.74 114.52,-58.09 90,-72 84.13,-75.33 78,-79.92 73.55,-83.49"/>
+<title>v1-&gt;j2</title>
+<path fill="none" stroke="#d55e00" d="M168.18,-36.45C144.06,-45.8 114.87,-58.22 90,-72 83.93,-75.36 77.53,-79.95 72.87,-83.51"/>
+</g>
+<!-- v2 -->
+<g id="node2" class="node">
+<title>v2</title>
+<polygon fill="none" stroke="#333333" points="117.7,-180 14.3,-180 14.3,-144 117.7,-144 117.7,-180"/>
+<text xml:space="preserve" textLength="87.4" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="22.3" y="-159.7" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">phone_unlocked</text>
+</g>
+<!-- v8 -->
+<g id="node8" class="node">
+<title>v8</title>
+<polygon fill="none" stroke="#333333" points="87.45,-261.5 22.55,-261.5 22.55,-225.5 87.45,-225.5 87.45,-261.5"/>
+<text xml:space="preserve" textLength="48.89" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="30.55" y="-241.2" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">totp_mail</text>
+</g>
+<!-- v2&#45;&gt;v8 -->
+<g id="edge13" class="edge">
+<title>v2-&gt;v8</title>
+<path fill="none" stroke="#0072b2" d="M63.61,-180.25C62.25,-190.08 60.51,-202.65 58.96,-213.91"/>
+<polygon fill="#0072b2" stroke="#0072b2" points="55.53,-213.12 57.63,-223.51 62.47,-214.08 55.53,-213.12"/>
 </g>
 <!-- v3 -->
 <g id="node3" class="node">
 <title>v3</title>
-<path fill="#eef3fb" stroke="#4a6fa5" d="M131.81,-36C131.81,-36 84.19,-36 84.19,-36 78.19,-36 72.19,-30 72.19,-24 72.19,-24 72.19,-12 72.19,-12 72.19,-6 78.19,0 84.19,0 84.19,0 131.81,0 131.81,0 137.81,0 143.81,-6 143.81,-12 143.81,-12 143.81,-24 143.81,-24 143.81,-30 137.81,-36 131.81,-36"/>
-<text xml:space="preserve" textLength="55.62" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="80.19" y="-15.7" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">pin_phone</text>
+<path fill="#eef3fb" stroke="#4a6fa5" d="M131.8,-36C131.8,-36 84.2,-36 84.2,-36 78.2,-36 72.2,-30 72.2,-24 72.2,-24 72.2,-12 72.2,-12 72.2,-6 78.2,0 84.2,0 84.2,0 131.8,0 131.8,0 137.8,0 143.8,-6 143.8,-12 143.8,-12 143.8,-24 143.8,-24 143.8,-30 137.8,-36 131.8,-36"/>
+<text xml:space="preserve" textLength="55.61" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="80.2" y="-15.7" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">pin_phone</text>
 </g>
 <!-- v3&#45;&gt;j1 -->
 <g id="edge2" class="edge">
@@ -83,23 +83,23 @@
 <!-- v4&#45;&gt;j2 -->
 <g id="edge5" class="edge">
 <title>v4-&gt;j2</title>
-<path fill="none" stroke="#d55e00" d="M36.89,-36.3C45.22,-50.88 56.72,-71.01 62.82,-81.68"/>
+<path fill="none" stroke="#d55e00" d="M36.64,-36.3C44.76,-50.88 55.98,-71.01 61.92,-81.68"/>
 </g>
 <!-- v6 -->
 <g id="node6" class="node">
 <title>v6</title>
-<polygon fill="none" stroke="#333333" points="232.87,-434 45.13,-434 45.13,-379 232.87,-379 232.87,-434"/>
-<text xml:space="preserve" textLength="22.01" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="127.99" y="-421.1" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">mail</text>
-<text xml:space="preserve" textLength="100.38" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="53.13" y="-411.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#444444">access: only via recovery</text>
-<text xml:space="preserve" textLength="160.94" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="53.13" y="-402.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">via recovery: {codes_mail} {phone} {sim}</text>
-<text xml:space="preserve" textLength="133.61" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="53.13" y="-393.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#444444">lockout: {codes_mail, phone, sim}</text>
-<text xml:space="preserve" textLength="171.73" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="53.13" y="-384.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">backdoor for: simswap, remote, thief-phone</text>
+<polygon fill="none" stroke="#333333" points="232.54,-434 43.46,-434 43.46,-379 232.54,-379 232.54,-434"/>
+<text xml:space="preserve" textLength="22.01" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="126.99" y="-421.1" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">mail</text>
+<text xml:space="preserve" textLength="100.54" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="51.46" y="-411.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#444444">access: only via recovery</text>
+<text xml:space="preserve" textLength="161.1" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="51.46" y="-402.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">via recovery: {codes_mail} {phone} {sim}</text>
+<text xml:space="preserve" textLength="134.08" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="51.46" y="-393.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#444444">lockout: {codes_mail, phone, sim}</text>
+<text xml:space="preserve" textLength="173.08" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="51.46" y="-384.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">backdoor for: simswap, remote, thief-phone</text>
 </g>
 <!-- v5&#45;&gt;v6 -->
 <g id="edge11" class="edge">
 <title>v5-&gt;v6</title>
-<path fill="none" stroke="#d55e00" stroke-dasharray="5,2" d="M224.69,-108.24C230.48,-150.57 240.73,-262.08 203,-343 198.28,-353.13 191.15,-362.51 183.34,-370.76"/>
-<polygon fill="#d55e00" stroke="#d55e00" points="181.11,-368.04 176.45,-377.55 186.03,-373.02 181.11,-368.04"/>
+<path fill="none" stroke="#d55e00" stroke-dasharray="5,2" d="M224.73,-108.26C230.61,-150.63 241.04,-262.23 203,-343 198.2,-353.2 190.95,-362.6 183.02,-370.85"/>
+<polygon fill="#d55e00" stroke="#d55e00" points="180.76,-368.18 176.02,-377.65 185.63,-373.2 180.76,-368.18"/>
 </g>
 <!-- j4 -->
 <g id="node18" class="node">
@@ -115,69 +115,69 @@
 <!-- v13 -->
 <g id="node13" class="node">
 <title>v13</title>
-<polygon fill="none" stroke="#333333" points="314.8,-525 119.2,-525 119.2,-470 314.8,-470 314.8,-525"/>
-<text xml:space="preserve" textLength="26.28" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="203.86" y="-512.1" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">shop</text>
-<text xml:space="preserve" textLength="80.24" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="127.2" y="-502.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#444444">access: {pwd_shop}</text>
-<text xml:space="preserve" textLength="160.94" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="127.2" y="-493.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">via recovery: {codes_mail} {phone} {sim}</text>
-<text xml:space="preserve" textLength="179.6" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="127.2" y="-484.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#444444">lockout: {codes_mail, phone, pwd_shop, sim}</text>
-<text xml:space="preserve" textLength="139.22" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="127.2" y="-475.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">backdoor for: simswap, thief-phone</text>
+<polygon fill="none" stroke="#333333" points="314.05,-525 117.95,-525 117.95,-470 314.05,-470 314.05,-525"/>
+<text xml:space="preserve" textLength="26.28" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="202.86" y="-512.1" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">shop</text>
+<text xml:space="preserve" textLength="80.06" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="125.95" y="-502.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#444444">access: {pwd_shop}</text>
+<text xml:space="preserve" textLength="161.1" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="125.95" y="-493.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">via recovery: {codes_mail} {phone} {sim}</text>
+<text xml:space="preserve" textLength="180.11" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="125.95" y="-484.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#444444">lockout: {codes_mail, phone, pwd_shop, sim}</text>
+<text xml:space="preserve" textLength="140.07" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="125.95" y="-475.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">backdoor for: simswap, thief-phone</text>
 </g>
 <!-- v6&#45;&gt;v13 -->
 <g id="edge19" class="edge">
 <title>v6-&gt;v13</title>
-<path fill="none" stroke="#d55e00" stroke-dasharray="5,2" d="M162.4,-434.2C169.82,-442.66 178.13,-452.15 185.99,-461.12"/>
-<polygon fill="#d55e00" stroke="#d55e00" points="183.12,-463.16 192.35,-468.37 188.39,-458.54 183.12,-463.16"/>
+<path fill="none" stroke="#d55e00" stroke-dasharray="5,2" d="M161.4,-434.2C168.82,-442.66 177.13,-452.15 184.99,-461.12"/>
+<polygon fill="#d55e00" stroke="#d55e00" points="182.12,-463.16 191.35,-468.37 187.39,-458.54 182.12,-463.16"/>
 </g>
 <!-- v7 -->
 <g id="node7" class="node">
 <title>v7</title>
-<path fill="#eef3fb" stroke="#4a6fa5" d="M161.02,-261.5C161.02,-261.5 118.98,-261.5 118.98,-261.5 112.98,-261.5 106.98,-255.5 106.98,-249.5 106.98,-249.5 106.98,-237.5 106.98,-237.5 106.98,-231.5 112.98,-225.5 118.98,-225.5 118.98,-225.5 161.02,-225.5 161.02,-225.5 167.02,-225.5 173.02,-231.5 173.02,-237.5 173.02,-237.5 173.02,-249.5 173.02,-249.5 173.02,-255.5 167.02,-261.5 161.02,-261.5"/>
-<text xml:space="preserve" textLength="50.05" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="114.98" y="-241.2" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">pwd_mail</text>
+<path fill="#eef3fb" stroke="#4a6fa5" d="M160.06,-261.5C160.06,-261.5 117.94,-261.5 117.94,-261.5 111.94,-261.5 105.94,-255.5 105.94,-249.5 105.94,-249.5 105.94,-237.5 105.94,-237.5 105.94,-231.5 111.94,-225.5 117.94,-225.5 117.94,-225.5 160.06,-225.5 160.06,-225.5 166.06,-225.5 172.06,-231.5 172.06,-237.5 172.06,-237.5 172.06,-249.5 172.06,-249.5 172.06,-255.5 166.06,-261.5 160.06,-261.5"/>
+<text xml:space="preserve" textLength="50.12" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="113.94" y="-241.2" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">pwd_mail</text>
 </g>
 <!-- j3 -->
 <g id="node17" class="node">
 <title>j3</title>
-<ellipse fill="#0072b2" stroke="#0072b2" cx="57" cy="-325" rx="9" ry="9"/>
-<text xml:space="preserve" textLength="6" lengthAdjust="spacingAndGlyphs" text-anchor="middle" x="57" y="-322.3" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="white">&amp;</text>
+<ellipse fill="#0072b2" stroke="#0072b2" cx="55" cy="-325" rx="9" ry="9"/>
+<text xml:space="preserve" textLength="6" lengthAdjust="spacingAndGlyphs" text-anchor="middle" x="55" y="-322.3" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="white">&amp;</text>
 </g>
 <!-- v7&#45;&gt;j3 -->
 <g id="edge8" class="edge">
 <title>v7-&gt;j3</title>
-<path fill="none" stroke="#0072b2" d="M121.99,-261.75C103.49,-279.47 75.71,-306.08 63.33,-317.93"/>
+<path fill="none" stroke="#0072b2" d="M120.77,-261.75C101.86,-279.65 73.35,-306.63 61.03,-318.29"/>
 </g>
 <!-- v8&#45;&gt;j3 -->
 <g id="edge9" class="edge">
 <title>v8-&gt;j3</title>
-<path fill="none" stroke="#0072b2" d="M57,-261.75C57,-278.37 57,-302.82 57,-315.57"/>
+<path fill="none" stroke="#0072b2" d="M55,-261.75C55,-278.37 55,-302.82 55,-315.57"/>
 </g>
 <!-- v9 -->
 <g id="node9" class="node">
 <title>v9</title>
-<path fill="#eef3fb" stroke="#4a6fa5" d="M182.41,-343C182.41,-343 95.59,-343 95.59,-343 89.59,-343 83.59,-337 83.59,-331 83.59,-331 83.59,-319 83.59,-319 83.59,-313 89.59,-307 95.59,-307 95.59,-307 182.41,-307 182.41,-307 188.41,-307 194.41,-313 194.41,-319 194.41,-319 194.41,-331 194.41,-331 194.41,-337 188.41,-343 182.41,-343"/>
-<text xml:space="preserve" textLength="59.96" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="109.02" y="-326.1" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">codes_mail</text>
-<text xml:space="preserve" textLength="94.82" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="91.59" y="-316.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">opens alone: mail, shop</text>
+<path fill="#eef3fb" stroke="#4a6fa5" d="M181.53,-343C181.53,-343 94.47,-343 94.47,-343 88.47,-343 82.47,-337 82.47,-331 82.47,-331 82.47,-319 82.47,-319 82.47,-313 88.47,-307 94.47,-307 94.47,-307 181.53,-307 181.53,-307 187.53,-307 193.53,-313 193.53,-319 193.53,-319 193.53,-331 193.53,-331 193.53,-337 187.53,-343 181.53,-343"/>
+<text xml:space="preserve" textLength="59.92" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="108.04" y="-326.1" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">codes_mail</text>
+<text xml:space="preserve" textLength="95.06" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="90.47" y="-316.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">opens alone: mail, shop</text>
 </g>
 <!-- v9&#45;&gt;v6 -->
 <g id="edge12" class="edge">
 <title>v9-&gt;v6</title>
-<path fill="none" stroke="#009e73" stroke-dasharray="5,2" d="M139,-343.25C139,-350.35 139,-358.87 139,-367.3"/>
-<polygon fill="#009e73" stroke="#009e73" points="135.5,-367.08 139,-377.08 142.5,-367.08 135.5,-367.08"/>
+<path fill="none" stroke="#009e73" stroke-dasharray="5,2" d="M138,-343.25C138,-350.35 138,-358.87 138,-367.3"/>
+<polygon fill="#009e73" stroke="#009e73" points="134.5,-367.08 138,-377.08 141.5,-367.08 134.5,-367.08"/>
 </g>
 <!-- v10 -->
 <g id="node10" class="node">
 <title>v10</title>
-<polygon fill="none" stroke="#333333" points="454.35,-271 259.65,-271 259.65,-216 454.35,-216 454.35,-271"/>
+<polygon fill="none" stroke="#333333" points="454.31,-271 259.69,-271 259.69,-216 454.31,-216 454.31,-271"/>
 <text xml:space="preserve" textLength="25.67" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="344.16" y="-258.1" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">bank</text>
-<text xml:space="preserve" textLength="178.71" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="267.65" y="-248.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#444444">access: {phone, pwd_bank} {pwd_bank, sim}</text>
-<text xml:space="preserve" textLength="66.54" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="267.65" y="-239.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">via recovery: {id}</text>
-<text xml:space="preserve" textLength="156.74" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="267.65" y="-230.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#444444">lockout: {id, pwd_bank} {id, phone, sim}</text>
-<text xml:space="preserve" textLength="81.4" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="267.65" y="-221.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">backdoor for: thief-id</text>
+<text xml:space="preserve" textLength="178.62" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="267.69" y="-248.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#444444">access: {phone, pwd_bank} {pwd_bank, sim}</text>
+<text xml:space="preserve" textLength="66.53" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="267.69" y="-239.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">via recovery: {id}</text>
+<text xml:space="preserve" textLength="157.11" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="267.69" y="-230.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#444444">lockout: {id, pwd_bank} {id, phone, sim}</text>
+<text xml:space="preserve" textLength="82.04" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="267.69" y="-221.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">backdoor for: thief-id</text>
 </g>
 <!-- v11 -->
 <g id="node11" class="node">
 <title>v11</title>
-<path fill="#eef3fb" stroke="#4a6fa5" d="M389.86,-108C389.86,-108 344.14,-108 344.14,-108 338.14,-108 332.14,-102 332.14,-96 332.14,-96 332.14,-84 332.14,-84 332.14,-78 338.14,-72 344.14,-72 344.14,-72 389.86,-72 389.86,-72 395.86,-72 401.86,-78 401.86,-84 401.86,-84 401.86,-96 401.86,-96 401.86,-102 395.86,-108 389.86,-108"/>
-<text xml:space="preserve" textLength="53.71" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="340.14" y="-87.7" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">pwd_bank</text>
+<path fill="#eef3fb" stroke="#4a6fa5" d="M389.89,-108C389.89,-108 344.11,-108 344.11,-108 338.11,-108 332.11,-102 332.11,-96 332.11,-96 332.11,-84 332.11,-84 332.11,-78 338.11,-72 344.11,-72 344.11,-72 389.89,-72 389.89,-72 395.89,-72 401.89,-78 401.89,-84 401.89,-84 401.89,-96 401.89,-96 401.89,-102 395.89,-108 389.89,-108"/>
+<text xml:space="preserve" textLength="53.79" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="340.11" y="-87.7" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">pwd_bank</text>
 </g>
 <!-- v11&#45;&gt;j4 -->
 <g id="edge14" class="edge">
@@ -187,9 +187,9 @@
 <!-- v12 -->
 <g id="node12" class="node">
 <title>v12</title>
-<path fill="#eef3fb" stroke="#4a6fa5" d="M327.74,-180C327.74,-180 262.26,-180 262.26,-180 256.26,-180 250.26,-174 250.26,-168 250.26,-168 250.26,-156 250.26,-156 250.26,-150 256.26,-144 262.26,-144 262.26,-144 327.74,-144 327.74,-144 333.74,-144 339.74,-150 339.74,-156 339.74,-156 339.74,-168 339.74,-168 339.74,-174 333.74,-180 327.74,-180"/>
+<path fill="#eef3fb" stroke="#4a6fa5" d="M327.78,-180C327.78,-180 262.22,-180 262.22,-180 256.22,-180 250.22,-174 250.22,-168 250.22,-168 250.22,-156 250.22,-156 250.22,-150 256.22,-144 262.22,-144 262.22,-144 327.78,-144 327.78,-144 333.78,-144 339.78,-150 339.78,-156 339.78,-156 339.78,-168 339.78,-168 339.78,-174 333.78,-180 327.78,-180"/>
 <text xml:space="preserve" textLength="9.78" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="290.11" y="-163.1" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">id</text>
-<text xml:space="preserve" textLength="73.48" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="258.26" y="-153.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">opens alone: bank</text>
+<text xml:space="preserve" textLength="73.56" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="258.22" y="-153.9" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">opens alone: bank</text>
 </g>
 <!-- v12&#45;&gt;v10 -->
 <g id="edge17" class="edge">
@@ -200,33 +200,33 @@
 <!-- v14 -->
 <g id="node14" class="node">
 <title>v14</title>
-<path fill="#eef3fb" stroke="#4a6fa5" d="M328.74,-424.5C328.74,-424.5 263.26,-424.5 263.26,-424.5 257.26,-424.5 251.26,-418.5 251.26,-412.5 251.26,-412.5 251.26,-400.5 251.26,-400.5 251.26,-394.5 257.26,-388.5 263.26,-388.5 263.26,-388.5 328.74,-388.5 328.74,-388.5 334.74,-388.5 340.74,-394.5 340.74,-400.5 340.74,-400.5 340.74,-412.5 340.74,-412.5 340.74,-418.5 334.74,-424.5 328.74,-424.5"/>
-<text xml:space="preserve" textLength="54.32" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="268.84" y="-407.6" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">pwd_shop</text>
-<text xml:space="preserve" textLength="73.48" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="259.26" y="-398.4" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">opens alone: shop</text>
+<path fill="#eef3fb" stroke="#4a6fa5" d="M327.78,-424.5C327.78,-424.5 262.22,-424.5 262.22,-424.5 256.22,-424.5 250.22,-418.5 250.22,-412.5 250.22,-412.5 250.22,-400.5 250.22,-400.5 250.22,-394.5 256.22,-388.5 262.22,-388.5 262.22,-388.5 327.78,-388.5 327.78,-388.5 333.78,-388.5 339.78,-394.5 339.78,-400.5 339.78,-400.5 339.78,-412.5 339.78,-412.5 339.78,-418.5 333.78,-424.5 327.78,-424.5"/>
+<text xml:space="preserve" textLength="54.39" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="267.81" y="-407.6" font-family="&quot;Helvetica&quot;,sans-Serif" font-weight="bold" font-size="11.00">pwd_shop</text>
+<text xml:space="preserve" textLength="73.56" lengthAdjust="spacingAndGlyphs" text-anchor="start" x="258.22" y="-398.4" font-family="&quot;Helvetica&quot;,sans-Serif" font-size="9.00" fill="#b03a2e">opens alone: shop</text>
 </g>
 <!-- v14&#45;&gt;v13 -->
 <g id="edge18" class="edge">
 <title>v14-&gt;v13</title>
-<path fill="none" stroke="#0072b2" d="M280.77,-424.66C271.59,-435 259.55,-448.56 248.41,-461.11"/>
-<polygon fill="#0072b2" stroke="#0072b2" points="245.92,-458.65 241.89,-468.45 251.15,-463.3 245.92,-458.65"/>
+<path fill="none" stroke="#0072b2" d="M279.77,-424.66C270.59,-435 258.55,-448.56 247.41,-461.11"/>
+<polygon fill="#0072b2" stroke="#0072b2" points="244.92,-458.65 240.89,-468.45 250.15,-463.3 244.92,-458.65"/>
 </g>
-<!-- j1&#45;&gt;v1 -->
+<!-- j1&#45;&gt;v2 -->
 <g id="edge3" class="edge">
-<title>j1-&gt;v1</title>
-<path fill="none" stroke="#0072b2" d="M103.77,-98.23C98.86,-106.61 90.48,-120.91 82.96,-133.75"/>
-<polygon fill="#0072b2" stroke="#0072b2" points="79.99,-131.89 77.96,-142.29 86.03,-135.43 79.99,-131.89"/>
+<title>j1-&gt;v2</title>
+<path fill="none" stroke="#0072b2" d="M103.66,-98.23C98.64,-106.61 90.05,-120.91 82.35,-133.75"/>
+<polygon fill="#0072b2" stroke="#0072b2" points="79.37,-131.92 77.22,-142.3 85.37,-135.52 79.37,-131.92"/>
 </g>
-<!-- j2&#45;&gt;v1 -->
+<!-- j2&#45;&gt;v2 -->
 <g id="edge6" class="edge">
-<title>j2-&gt;v1</title>
-<path fill="none" stroke="#d55e00" d="M67,-99.3C67,-107.45 67,-120.35 67,-132.26"/>
-<polygon fill="#d55e00" stroke="#d55e00" points="63.5,-132.1 67,-142.1 70.5,-132.1 63.5,-132.1"/>
+<title>j2-&gt;v2</title>
+<path fill="none" stroke="#d55e00" d="M66,-99.3C66,-107.45 66,-120.35 66,-132.26"/>
+<polygon fill="#d55e00" stroke="#d55e00" points="62.5,-132.1 66,-142.1 69.5,-132.1 62.5,-132.1"/>
 </g>
 <!-- j3&#45;&gt;v6 -->
 <g id="edge10" class="edge">
 <title>j3-&gt;v6</title>
-<path fill="none" stroke="#0072b2" d="M63.16,-331.98C71.79,-340.34 88.13,-356.18 103.44,-371.03"/>
-<polygon fill="#0072b2" stroke="#0072b2" points="100.61,-373.15 110.22,-377.6 105.48,-368.13 100.61,-373.15"/>
+<path fill="none" stroke="#0072b2" d="M61.24,-331.98C69.97,-340.34 86.51,-356.18 102.01,-371.03"/>
+<polygon fill="#0072b2" stroke="#0072b2" points="99.24,-373.22 108.88,-377.61 104.08,-368.16 99.24,-373.22"/>
 </g>
 <!-- j4&#45;&gt;v10 -->
 <g id="edge16" class="edge">
