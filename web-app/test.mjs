@@ -178,7 +178,6 @@ test("Files: what is wrong in a file, for the page and for the analysis", async 
   await bad({ format: 1, things: [{ name: "" }] }, /valid name/);
   await bad({ format: 1, things: [{ name: "a", kind: "dog" }] }, /unknown kind/);
   await bad({ format: 1, things: [{ name: "a", ways: [{ with: ["b"] }] }] }, /"b", which is not a thing/);
-  await bad({ format: 1, things: [{ name: "a" }], attackers: [{ name: "x", holds: [] }] }, /holds nothing/);
 });
 
 // ---------------------------------------------------------------- Add form
@@ -374,9 +373,12 @@ test("Blocks: what nothing uses goes", () => {
   assert.ok(g.things.some((t) => t.name === "pwd_mail"));
   g = G.deleteThing(g, "pwd_bank");
   assert.deepEqual(g.attackers.map((a) => a.holds), [["pwd_mail"]]);
-  // the last thing an attacker holds takes the attacker, and then nothing uses it
+  // an attacker left with nothing stays, in the file too, but is not analysed
   g = G.removeHold(g, "phisher", "pwd_mail");
-  assert.deepEqual(g.attackers, []);
+  assert.deepEqual(g.attackers.map((a) => [a.name, a.holds]), [["phisher", []]]);
+  assert.deepEqual(G.fromJson(G.toJson(g)), g);
+  assert.deepEqual(G.forAnalysis(g).attackers, []);
+  assert.deepEqual(G.addHold(g, "phisher", "phone").attackers[0].holds, ["phone"]);
   assert.deepEqual(g.things.map((t) => t.name), ["mail", "bank", "phone"]);
 });
 
@@ -446,7 +448,11 @@ test("Blocks: accounts and attackers", async () => {
   g = G.removeHold(g, "burglar", "phone");
   r = await run(g);
   assert.deepEqual(r.attackers.find((a) => a.name === "burglar").holds, ["passport"]);
-  g = G.removeHold(g, "burglar", "passport"); // the last thing takes the attacker
+  g = G.removeHold(g, "burglar", "passport");
+  assert.deepEqual(g.attackers.find((a) => a.name === "burglar").holds, []);
+  r = await run(G.forAnalysis(g));
+  assert.equal(r.attackers.some((a) => a.name === "burglar"), false);
+  g = G.deleteAttacker(g, "burglar");
   g = G.deleteAttacker(g, "phisher");
   r = await run(g);
   assert.deepEqual(r.attackers.filter((a) => a.from === null), []);

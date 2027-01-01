@@ -5,7 +5,7 @@ import { openAddDialog } from "./form.js";
 import { graphInfo } from "./templates.js";
 import { createDoc } from "./doc.js";
 import { createBlocks } from "./blocks.js";
-import { addAddition, emptyGraph, fromJson, toJson } from "./graph.js";
+import { addAddition, emptyGraph, forAnalysis, fromJson, toJson } from "./graph.js";
 import bank from "../../haskell/examples/bank.json";
 import personal from "../../haskell/examples/personal.json";
 import manager from "../../haskell/examples/manager.json";
@@ -61,7 +61,7 @@ function pump() {
 }
 
 function update() {
-  queued = { name: fileName.replace(/\.json$/, ""), source: doc.text, annotate: $("annotate").checked, up: $("up").checked };
+  queued = { name: fileName.replace(/\.json$/, ""), source: toJson(forAnalysis(graph)), annotate: $("annotate").checked, up: $("up").checked };
   if (ready) setStatus("Analysing…");
   pump();
 }

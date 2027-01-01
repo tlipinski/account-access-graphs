@@ -39,7 +39,7 @@
 --   @off@ is not in the graph. Two ways into a thing with the same things
 --   are an error, unless one is off.
 -- * @attackers@ get hold of the things they list: credentials, or accounts
---   they have taken over. An attacker who holds nothing is an error.
+--   they have taken over. An attacker may hold nothing (yet).
 -- * @description@ and @note@ are text for people; the analysis does not
 --   read them.
 --
@@ -162,8 +162,7 @@ buildAccountGraph things attackers
       ++ [ "the thing " ++ show n ++ ": a name is text without control characters" | n <- names, not (validName n) ]
       ++ concatMap wayErrors things
       ++ twice "the attacker" (map fst attackers)
-      ++ concat [ ["the attacker " ++ show a ++ " holds nothing" | null hs]
-                  ++ ["the attacker " ++ show a ++ " holds " ++ show h ++ ", which is not a thing" | h <- nub hs, h `notElem` names]
+      ++ concat [ ["the attacker " ++ show a ++ " holds " ++ show h ++ ", which is not a thing" | h <- nub hs, h `notElem` names]
                   ++ ["the attacker " ++ show a ++ ": a name is text without control characters" | not (validName a)]
                 | (a, hs) <- attackers ]
     wayErrors t =

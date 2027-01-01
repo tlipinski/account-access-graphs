@@ -53,7 +53,8 @@ you hold it at the start. You work with clicks:
 - **Undo** and **Redo**, or Ctrl+Z and Ctrl+Shift+Z.
 
 A thing that nothing uses any more, and that is no account or device, goes
-(what was just added stays until something has used it), and an attacker left with nothing goes too.
+(what was just added stays until something has used it). An
+attacker left with nothing stays, but counts only once they get something.
 
 ## The file
 

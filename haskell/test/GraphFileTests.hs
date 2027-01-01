@@ -2,6 +2,7 @@
 module GraphFileTests (graphFileTests) where
 
 import AccountAccessGraphs
+import AccountGraphAnalysis
 import AccountGraphFile
 import Fixtures
 import Harness
@@ -169,9 +170,14 @@ errorTests = group "errors"
       , err (file ["{\"name\": \"a\", \"ways\": [{\"with\": [\"b\", \"b\"]}]}", "{\"name\": \"b\"}"]) "a: a way with \"b\" twice"
       , err (file ["{\"name\": \"a\", \"ways\": [{\"with\": [\"b\", \"c\"]}, {\"with\": [\"c\", \"b\"], \"recovery\": true}]}", "{\"name\": \"b\"}", "{\"name\": \"c\"}"])
             "a: two ways in with c + b (switch one off)"
-      , err "{\"format\": 1, \"things\": [{\"name\": \"a\"}], \"attackers\": [{\"name\": \"x\", \"holds\": []}]}" "the attacker \"x\" holds nothing"
       , err "{\"format\": 1, \"things\": [{\"name\": \"a\"}], \"attackers\": [{\"name\": \"x\", \"holds\": [\"b\"]}]}" "the attacker \"x\" holds \"b\", which is not a thing"
       , err "{\"format\": 1, \"things\": [{\"name\": \"a\"}], \"attackers\": [{\"name\": \"x\", \"holds\": [\"a\"]}, {\"name\": \"x\", \"holds\": [\"a\"]}]}" "the attacker \"x\" comes twice"
+      ]
+  , test "an attacker may hold nothing"
+      [ case parse "{\"format\": 1, \"things\": [{\"name\": \"a\", \"kind\": \"account\"}], \"attackers\": [{\"name\": \"x\", \"holds\": []}]}" of
+          Left e -> [e]
+          Right ag -> assertEqual "attackers" [("x", [])] (agAttackers ag)
+                   ++ assertEqual "gets into" [("x", [])] [(atName r, atGetsInto r) | r <- analyseAttackers ag]
       ]
   , test "every error is reported, one per line"
       [ case parse (file ["{\"name\": \"a\", \"kind\": \"phone\"}", "{\"name\": \"b\", \"held\": 1}"]) of

@@ -295,7 +295,6 @@ export function createBlocks(root, { apply, undo, redo, template }) {
         description(a.description, a.name, (v) => apply(G.setAttackerDescription(graph, a.name, v)))),
       el("div", { className: ui.way },
         ...a.holds.map((h) => chip(h, {
-          // an attacker who holds nothing is an error: the last one takes the attacker
           onRemove: () => apply(G.removeHold(graph, a.name, h)),
           removeLabel: `${a.name} does not get ${h}`,
           replacer: holdReplacer(a.name),

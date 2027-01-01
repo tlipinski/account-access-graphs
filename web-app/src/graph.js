@@ -82,7 +82,7 @@ export function fromJson(text) {
     if (!a || typeof a.name !== "string" || !validName(a.name)) fail(`an attacker without a valid name: ${JSON.stringify(a?.name)}`);
     if (attackers.has(a.name)) fail(`the attacker ${a.name} is there twice`);
     attackers.add(a.name);
-    if (!Array.isArray(a.holds) || !a.holds.length) fail(`the attacker ${a.name} holds nothing`);
+    if (!Array.isArray(a.holds)) fail(`the attacker ${a.name}: holds is not a list`);
     for (const n of a.holds) if (!names.has(n)) fail(`the attacker ${a.name} holds ${JSON.stringify(n)}, which is not a thing`);
   }
   if (!isText(data.description)) fail("the description is not text");
@@ -190,7 +190,7 @@ const wayOf = (g, way) => find(g, way.target).ways[way.index];
 const duplicate = (t, index, sources) => t.ways.some((w, i) => i !== index && key(w.with) === key(sources));
 
 /** After a change: a thing that nothing uses any more, which is no account
- * or device and has no ways in, goes; an attacker left with nothing goes too.
+ * or device and has no ways in, goes.
  * What had no use or ways `before` the change either stays: it was just
  * added. */
 function tidy(g, before) {
@@ -198,7 +198,6 @@ function tidy(g, before) {
   const used = usedIn(g), usedBefore = usedIn(before);
   const unusedBefore = new Set(before.things.filter((t) => !usedBefore.has(t.name) && !t.ways.length).map((t) => t.name));
   g.things = g.things.filter((t) => used.has(t.name) || unusedBefore.has(t.name) || isAccount(t) || t.kind === "device" || t.ways.length);
-  g.attackers = g.attackers.filter((a) => a.holds.length);
 }
 
 export const addSource = (g, way, name) => change(g, (o) => {
@@ -303,7 +302,7 @@ export const addHold = (g, name, thing) => change(g, (o) => {
   const a = attacker(o, name);
   if (!a.holds.includes(thing)) a.holds.push(thing);
 });
-/** The last thing an attacker holds takes the attacker with it. */
+/** An attacker left with nothing stays, to be given something else. */
 export const removeHold = (g, name, thing) => change(g, (o) => {
   const a = attacker(o, name);
   a.holds = a.holds.filter((h) => h !== thing);
@@ -316,8 +315,7 @@ export const replaceHold = (g, name, from, to) => change(g, (o) => {
   a.holds = a.holds.map((h) => (h === from ? to : h));
   tidy(o, g);
 });
-/** A new attacker, who holds one thing to begin with (an attacker who holds
- * nothing is no attacker). */
+/** A new attacker, who holds one thing to begin with. */
 export const addAttacker = (g, name, thing) => change(g, (o) => { o.attackers.push({ name, holds: [thing] }); });
 export const deleteAttacker = (g, name) => change(g, (o) => {
   o.attackers = o.attackers.filter((a) => a.name !== name);
@@ -325,6 +323,10 @@ export const deleteAttacker = (g, name) => change(g, (o) => {
 });
 export const renameAttacker = (g, from, to) => change(g, (o) => { attacker(o, from).name = to; });
 export const setAttackerDescription = (g, name, text) => change(g, (o) => { attacker(o, name).description = text; });
+
+/** The graph to analyse: without the attackers who hold nothing (yet), about
+ * whom there is nothing to report. */
+export const forAnalysis = (g) => ({ ...g, attackers: g.attackers.filter((a) => a.holds.length) });
 
 // ---------------------------------------------------------------- the Add form
 
