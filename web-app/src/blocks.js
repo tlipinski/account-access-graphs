@@ -123,6 +123,7 @@ export function createBlocks(root, { apply, undo, redo, template }) {
         if (done) return;
         done = true;
         editing = false;
+        field.blur(); // render() leaves a popover with a focused field as it is
         if (keep && field.value.trim() !== value.trim()) save(field.value);
         else render(false);
       };
@@ -138,19 +139,15 @@ export function createBlocks(root, { apply, undo, redo, template }) {
     return shown;
   }
 
-  /** A card's header with its description: an empty one is a button in the
-   * header, so that it takes no room. */
-  function withDescription(head, value, about) {
-    if (value) return [head, ...about];
-    head.insertBefore(about[0], head.querySelector(".way-x"));
-    return [head];
-  }
+  /** A card's header with its description, if it has one: the card that
+   * opens from the name in the header adds it. */
+  const withDescription = (head, value, what, save) => (value ? [head, description(value, what, save)] : [head]);
 
   /** The description of an account, attacker or thing. */
   function description(value, what, save, look = EDITABLE.card) {
-    return [editable(value, {
+    return editable(value, {
       look, placeholder: "✎ description", label: `A description of ${what}`, multiline: true, save,
-    })];
+    });
   }
 
   /** `head`: as the name in a card's header. `replacer(name)`: how to put something else in this chip's place, for
@@ -238,7 +235,7 @@ export function createBlocks(root, { apply, undo, redo, template }) {
     for (const e of report?.enoughAlone ?? []) badges.push(el("span", { className: `${ui.badge} ${ui.caution}` }, `${e.vertex} alone is enough`));
     const card = el("article", { className: ui.card },
       ...withDescription(el("header", { className: ui.header }, chip(name, { head: true }), ...badges), model.entities.get(name).description,
-        description(model.entities.get(name).description, name, (v) => apply(G.setDescription(graph, name, v)))),
+        name, (v) => apply(G.setDescription(graph, name, v))),
       el("div", { className: ui.title }, "Sign in with"),
       ...wayRows(name, false),
       addWayButton(name, false, "+ way to sign in"),
@@ -271,7 +268,7 @@ export function createBlocks(root, { apply, undo, redo, template }) {
     const isDevice = model.entities.get(name).kind === "device";
     const card = el("article", { className: ui.card },
       ...withDescription(el("header", { className: isDevice ? ui.headerDevice : ui.header }, chip(name, { head: true })), model.entities.get(name).description,
-        description(model.entities.get(name).description, name, (v) => apply(G.setDescription(graph, name, v)))),
+        name, (v) => apply(G.setDescription(graph, name, v))),
       ...parts.flatMap((p) => [
         el("div", { className: ui.title }, ...(p === name ? [] : [chip(p), " "]), p === name ? "Comes from" : "comes from"),
         ...wayRows(p, false),
@@ -285,14 +282,14 @@ export function createBlocks(root, { apply, undo, redo, template }) {
   function attackerCard(a) {
     const report = info?.attackers.find((x) => x.name === a.name);
     const name = el("button", { type: "button", className: ui.attackerName }, a.name);
-    name.onclick = () => askName(name, "Rename the attacker", (to) => apply(G.renameAttacker(graph, a.name, to)), a.name);
+    name.onclick = () => openAttacker(name, a.name);
     const add = el("button", { type: "button", className: ui.add, ariaLabel: "The attacker also gets", title: "The attacker also gets" }, "+");
     add.onclick = () => pick(add, { exclude: a.holds }, (h) => apply(G.addHold(graph, a.name, h)));
     const remove = el("button", { type: "button", className: ui.attackerRemove, title: "Remove this attacker" }, "×");
     remove.onclick = () => apply(G.deleteAttacker(graph, a.name));
     return el("article", { className: ui.card + " attacker" },
       ...withDescription(el("header", { className: ui.headerAttacker }, name, el("span", { className: ui.attackerGets }, "gets"), remove), a.description,
-        description(a.description, a.name, (v) => apply(G.setAttackerDescription(graph, a.name, v)))),
+        a.name, (v) => apply(G.setAttackerDescription(graph, a.name, v))),
       el("div", { className: ui.way },
         ...a.holds.map((h) => chip(h, {
           onRemove: () => apply(G.removeHold(graph, a.name, h)),
@@ -387,22 +384,30 @@ export function createBlocks(root, { apply, undo, redo, template }) {
     fill();
   }
 
-  function askName(anchor, title, done, value = "") {
-    const input = el("input", { type: "text", className: ui.popInput, value, spellcheck: false, autocomplete: "off" });
-    const problem = el("div", { className: ui.problem });
-    const ok = el("button", { type: "button" }, "OK");
-    const submit = () => {
-      const n = input.value.trim();
-      if (n === value) return hide(picker);
-      if (!validName(n)) return (problem.textContent = BAD_NAME);
-      if (model.vertices.has(n) || model.attackers.some((a) => a.name === n)) return (problem.textContent = `${n} exists already.`);
-      hide(picker);
-      done(n);
-    };
-    ok.onclick = submit;
-    input.onkeydown = (e) => { if (e.key === "Enter") submit(); };
-    open(anchor, () => [el("div", { className: ui.popTitle }, title), el("div", { className: ui.row }, input, ok), problem], picker);
-    input.select();
+  /** The card of an attacker: the name and the description. */
+  function openAttacker(anchor, first) {
+    let name = first;
+    open(anchor, () => {
+      const a = model.attackers.find((x) => x.name === name);
+      if (!a) return [el("div", { className: ui.none }, `${name} is gone.`)];
+      const input = el("input", { type: "text", className: ui.popInput, value: name, spellcheck: false, autocomplete: "off", ariaLabel: "Name" });
+      const problem = el("div", { className: ui.problem });
+      input.onkeydown = (e) => {
+        if (e.key !== "Enter") return;
+        const to = input.value.trim();
+        if (to === name) return;
+        if (!validName(to)) return (problem.textContent = BAD_NAME);
+        if (model.vertices.has(to) || model.attackers.some((x) => x.name === to)) return (problem.textContent = `${to} exists already.`);
+        const from = name;
+        name = to;
+        apply(G.renameAttacker(graph, from, to));
+      };
+      return [
+        el("div", { className: ui.row }, input, el("span", { className: ui.noneSmall }, "Enter renames")),
+        problem,
+        description(a.description, name, (v) => apply(G.setAttackerDescription(graph, name, v)), EDITABLE.graph),
+      ];
+    });
   }
 
   /** Asks what to add and its name: `done(name, kind)`. */
@@ -478,8 +483,8 @@ export function createBlocks(root, { apply, undo, redo, template }) {
           // a thing with ways in and no kind is an account
           ...(e.ways.length ? [] : [kindButton(undefined, "nothing in particular")])),
         el("label", { className: ui.heldRow }, held, hand(), "You hold it at the start"),
-        ...(isAccount ? [el("div", { className: ui.noneSmall }, "Its ways in and its description are on its card.")] : [
-          ...description(e.description, name, (v) => apply(G.setDescription(graph, name, v)), EDITABLE.graph),
+        description(e.description, name, (v) => apply(G.setDescription(graph, name, v)), EDITABLE.graph),
+        ...(isAccount ? [el("div", { className: ui.noneSmall }, "Its ways in are on its card.")] : [
           el("div", { className: ui.title }, "Comes from"),
           ...wayRows(name, false),
           addWayButton(name, false, "+ where it comes from"),

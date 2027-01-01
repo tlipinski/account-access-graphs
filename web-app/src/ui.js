@@ -16,7 +16,7 @@ export const KIND = {
 
 const header = "flex flex-wrap items-center gap-1.5 rounded-t-[7px] -mx-2.5 -mt-2 mb-1.5 px-2.5 py-[5px]";
 const about = "about w-full text-[13px] whitespace-pre-wrap";
-const empty = "opacity-0 group-hover/way:opacity-70 group-hover/card:opacity-70 focus-visible:opacity-70";
+const empty = "opacity-0 group-hover/way:opacity-70 focus-visible:opacity-70";
 
 export const ui = {
   // text
@@ -35,7 +35,7 @@ export const ui = {
   list: "blocks-list min-h-0 flex-1 overflow-auto pt-0.5 pr-1 pb-3 pl-0.5",
 
   // cards
-  card: "acct group/card mt-2 rounded-lg border border-line bg-surface px-2.5 py-2",
+  card: "acct mt-2 rounded-lg border border-line bg-surface px-2.5 py-2",
   added: "animate-added motion-reduce:animate-[added_1.2s_ease-in-out]",
   header: `${header} bg-head text-on-head`,
   headerDevice: `${header} bg-head-device text-on-head-device`,
@@ -92,7 +92,8 @@ const editable = "editable cursor-text rounded border border-transparent bg-tran
 const field = "editable rounded border border-accent bg-raised px-1.5 py-px text-ink";
 
 /** Text that can be edited (blocks.js `editable`), by where it is: with a
- * value, without one, and as a field. */
+ * value, without one (a card then shows none), and as a field. `graph` is
+ * also for the cards that open from a name. */
 export const EDITABLE = {
   graph: {
     shown: `${editable} ${about} mb-2 block text-muted italic`,
@@ -101,9 +102,7 @@ export const EDITABLE = {
   },
   card: {
     shown: `${editable} ${about} mb-1 -ml-1.5 block text-muted italic`,
-    // in the header
-    empty: `editable about inline-block cursor-text rounded border border-transparent bg-transparent px-1.5 py-px text-left text-[12px] text-inherit hover:border-current ${empty}`,
-    field: `${field} ${about} mb-1 block basis-full resize-y leading-[1.4]`,
+    field: `${field} ${about} mb-1 block resize-y leading-[1.4]`,
   },
   note: {
     shown: `${editable} note ml-1 text-[12px] text-muted italic`,

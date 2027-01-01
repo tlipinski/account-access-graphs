@@ -198,7 +198,8 @@ unlocked phone and the SIM card.
 | Change what it is, or whether you hold it | Click its block |
 | Say where it comes from | Click its block, **+ where it comes from**; on a device's card, **+ way to get …** |
 | Delete it everywhere | Click its block, **Delete … everywhere** |
-| Write a note or a description | **✎ note** (point at the line) or **✎ description** |
+| Write a note on a way | **✎ note** (point at the line) |
+| Describe an account, a thing or an attacker | Click its name, **✎ description** |
 | Undo, redo | The buttons, or Ctrl+Z and Ctrl+Shift+Z |
 
 A thing that nothing uses any more disappears, unless it is an account or a

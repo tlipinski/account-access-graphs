@@ -49,7 +49,8 @@ you hold it at the start. You work with clicks:
   it, or **✎ note**, which shows when you point at a line, to add one.
   Enter saves, and so does clicking elsewhere; Escape does not. An empty
   note goes. The graph, each account, attacker and thing has a description:
-  click it, or **✎ description**, to edit it; there, Ctrl+Enter saves.
+  click it to edit it, or click the name and then **✎ description** to add
+  one; there, Ctrl+Enter saves.
 - **Undo** and **Redo**, or Ctrl+Z and Ctrl+Shift+Z.
 
 A thing that nothing uses any more, and that is no account or device, goes
