@@ -52,6 +52,9 @@ you hold it at the start. You work with clicks:
   click it to edit it, or click the name and then **✎ description** to add
   one; there, Ctrl+Enter saves.
 - **Undo** and **Redo**, or Ctrl+Z and Ctrl+Shift+Z.
+- **Sizes:** drag the handle between the cards and the drawing to change
+  their widths, and the one below them to change their height. The arrow keys
+  move a handle too, and a double click resets it.
 
 A thing that nothing uses any more, and that is no account or device, goes
 (what was just added stays until something has used it). An
@@ -154,6 +157,7 @@ node test.mjs     # tests the built analysis and the page's own code
 | `src/doc.js`     | the file, with its undo history                           |
 | `src/graph.js`   | the graph: the JSON format, and the changes the blocks make (no DOM) |
 | `src/blocks.js`  | the blocks: account and attacker cards                    |
+| `src/resize.js`  | the handles that change the sizes of the panels           |
 | `compile.sh`     | compiles the analysis; `build.sh` runs it in the container |
 | `Dockerfile`     | the container with the compiler                          |
 | `bundle.mjs`     | packs everything into one HTML file                       |

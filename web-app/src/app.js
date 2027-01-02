@@ -5,6 +5,7 @@ import { openAddDialog } from "./form.js";
 import { graphInfo } from "./templates.js";
 import { createDoc } from "./doc.js";
 import { createBlocks } from "./blocks.js";
+import { createHandles } from "./resize.js";
 import { addAddition, emptyGraph, forAnalysis, fromJson, toJson } from "./graph.js";
 import bank from "../../haskell/examples/bank.json";
 import personal from "../../haskell/examples/personal.json";
@@ -113,6 +114,8 @@ function applyZoom() {
   const svg = drawing.querySelector("svg");
   if (!svg) return;
   const { width, height } = svg.viewBox.baseVal;
+  // measure the panel without the scrollbars the old size may need
+  if (zoom === null) svg.setAttribute("height", 0), svg.setAttribute("width", 0);
   const scale = zoom ?? fitScale(width, height);
   svg.setAttribute("width", width * scale);
   svg.setAttribute("height", height * scale);
@@ -121,6 +124,14 @@ function applyZoom() {
   svg.style.margin = zoom === null ? "" : `${drawing.offsetHeight / 2}px ${drawing.offsetWidth / 2}px`;
   updatePannable();
 }
+
+// The panel changes with the window and the handles. Once zoomed, the middle
+// of the panel stays on the same point: applyZoom's margins are half of it.
+new ResizeObserver(applyZoom).observe(drawing);
+createHandles({
+  main: document.querySelector("main"), cards: document.querySelector("main > .edit"),
+  drawing: document.querySelector("main > .view"), width: $("resize-width"), height: $("resize-height"),
+});
 
 /** The drawing can be dragged when it does not fit into the panel. */
 function updatePannable() {

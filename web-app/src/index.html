@@ -27,12 +27,15 @@
   </select></label>
   <p class="w-full text-[13px] text-muted">Runs only in this tab. Nothing is sent or stored: use Save to keep your graph.</p>
 </header>
-<main class="grid grid-cols-1 gap-3.5 px-4 py-3.5 min-[801px]:grid-cols-[minmax(300px,2fr)_3fr]">
-  <section class="edit min-w-0 rounded-lg border border-line bg-surface p-3 flex h-[62vh] min-h-[380px] flex-col gap-2" aria-label="Graph file">
+<main class="grid grid-cols-1 px-4 py-3.5 min-[801px]:grid-cols-[minmax(300px,calc(var(--cards,40%)-7px))_14px_minmax(300px,1fr)]">
+  <section class="edit min-w-0 rounded-lg border border-line bg-surface p-3 flex h-(--panels,max(62vh,380px)) flex-col gap-2" aria-label="Graph file">
     <div id="blocks" class="flex min-h-0 flex-1 flex-col gap-1.5"></div>
     <ul id="errors" class="max-h-[30%] overflow-auto text-[13px]" role="alert"></ul>
   </section>
-  <section class="view group/view min-w-0 rounded-lg border border-line bg-surface p-3 flex h-[62vh] min-h-[380px] flex-col gap-2" aria-label="Drawing">
+  <div id="resize-width" class="group/handle flex touch-none items-center justify-center select-none invisible h-3.5 cursor-col-resize min-[801px]:visible min-[801px]:h-auto" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Width of the cards and the drawing" title="Drag to change the widths, double-click to reset">
+    <span class="h-10 w-1 rounded-full bg-edge group-hover/handle:bg-accent group-focus-visible/handle:bg-accent group-data-dragging/handle:bg-accent"></span>
+  </div>
+  <section class="view group/view min-w-0 rounded-lg border border-line bg-surface p-3 flex h-(--panels,max(62vh,380px)) flex-col gap-2" aria-label="Drawing">
     <div class="flex flex-wrap items-center gap-x-3.5 gap-y-2">
       <label><input id="annotate" type="checkbox" checked> Analysis in the drawing</label>
       <span class="inline-flex overflow-hidden rounded-md border border-edge" role="radiogroup" aria-label="Layout of the drawing">
@@ -49,6 +52,9 @@
     </div>
     <div id="drawing" class="min-h-0 flex-1 overflow-auto data-dragging:cursor-grabbing! data-pannable:cursor-grab data-stale:opacity-35 [&_svg]:m-auto"></div>
   </section>
+  <div id="resize-height" class="group/handle flex touch-none items-center justify-center select-none col-span-full h-3.5 cursor-row-resize" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Height of the cards and the drawing" title="Drag to change the height, double-click to reset">
+    <span class="h-1 w-10 rounded-full bg-edge group-hover/handle:bg-accent group-focus-visible/handle:bg-accent group-data-dragging/handle:bg-accent"></span>
+  </div>
   <div class="report col-span-full grid gap-3.5">
     <section class="min-w-0 rounded-lg border border-line bg-surface p-3" aria-labelledby="attackers-title">
       <h2 id="attackers-title">Attackers</h2>
