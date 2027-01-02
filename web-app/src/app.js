@@ -222,10 +222,12 @@ function report({ accounts, credentials, attackers }) {
     const key = (s) => JSON.stringify(s);
     const recovery = new Set(a.viaRecovery.map(key));
     const login = a.access.filter((s) => !recovery.has(key(s)));
-    const ways = [...sets(login), ...a.viaRecovery.map((s) => el("div", { className: ui.recovery }, `${s.join(" + ")} (recovery)`))];
+    const ways = [...sets(login), ...a.viaRecovery.map((s) => el("div", {},
+      `${s.join(" + ")} `, el("span", { className: ui.recoveryLabel }, "recovery")))];
     const lockout = a.access.length ? sets(a.lockout) : [];
     if (a.backdoorFor.length) {
-      ways.push(el("div", { className: ui.recovery }, `Backdoor for: ${a.backdoorFor.join(", ")}`));
+      ways.push(el("div", { className: ui.backdoor },
+        el("span", { className: ui.backdoorLabel }, "Backdoor for"), ` ${a.backdoorFor.join(", ")}`));
     }
     for (const e of a.enoughAlone) {
       ways.push(el("div", { className: ui.caution }, `${e.vertex} alone is enough (adds nothing: ${e.addsNothing.join(", ")})`));

@@ -491,8 +491,9 @@ export function createBlocks(root, { apply, undo, redo, template }) {
         ]),
         el("div", { className: ui.title }, "Used for"),
         uses.length
-          ? el("div", { className: ui.small }, ...uses.map((w) => el("div", {},
-              `${w.target}${w.recovery ? " (recovery)" : ""}`,
+          ? el("div", { className: `${ui.small} space-y-0.5` }, ...uses.map((w) => el("div", {},
+              w.target,
+              ...(w.recovery ? [" ", el("span", { className: ui.recoveryLabel }, "recovery")] : []),
               ...(w.sources.length > 1 ? [el("span", { className: ui.none }, ` with ${w.sources.filter((s) => s !== name).join(", ")}`)] : []))))
           : el("div", { className: ui.noneSmall }, "nothing"),
         el("div", { className: ui.title }, "Attackers who get it"),

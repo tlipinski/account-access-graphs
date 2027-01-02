@@ -25,6 +25,9 @@ export const ui = {
   small: "text-[12px]",
   recovery: "text-bad",
   caution: "text-caution",
+  recoveryLabel: "ml-1 inline-block rounded bg-bad-soft px-1.5 text-[12px] text-bad",
+  backdoor: "mt-1.5 mb-0.5",
+  backdoorLabel: "mr-1 inline-block rounded bg-head-attacker px-1.5 text-[12px] font-semibold text-on-head-attacker",
   problem: "text-[12px] text-bad",
 
   // the panel
