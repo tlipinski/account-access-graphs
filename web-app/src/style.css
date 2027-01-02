@@ -80,6 +80,7 @@
   table { @apply w-full text-[14px]; }
   th, td { @apply border-b border-line py-[5px] pr-3.5 text-left align-top wrap-anywhere; }
   th { @apply font-semibold text-muted; }
+  tbody tr:last-child td { @apply border-b-0; }
   td div + div { @apply mt-0.5; }
   fieldset { @apply mt-2.5 rounded-md border border-line px-2.5 pt-1.5 pb-2; }
   legend { @apply px-1 text-[14px] font-semibold; }

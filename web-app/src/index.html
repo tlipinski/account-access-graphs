@@ -49,29 +49,37 @@
     </div>
     <div id="drawing" class="min-h-0 flex-1 overflow-auto data-dragging:cursor-grabbing! data-pannable:cursor-grab data-stale:opacity-35 [&_svg]:m-auto"></div>
   </section>
-  <section class="report col-span-full min-w-0 rounded-lg border border-line bg-surface p-3" aria-label="Analysis">
-    <h2>Attackers</h2>
-    <p id="no-attackers" class="mb-1.5 text-muted">No attackers yet. Click a block such as your SIM and make it SMS, or a password, to see what someone who gets hold of it gets into.</p>
-    <div class="overflow-x-auto"><table id="attackers-table">
-      <thead><tr><th>Attacker</th><th>Gets into</th><th>Only through recovery (a backdoor)</th></tr></thead>
-      <tbody id="attackers"></tbody>
-    </table></div>
-    <h2>What each thing you hold does alone</h2>
-    <div class="overflow-x-auto"><table>
-      <thead><tr><th>You hold</th><th>Someone with only this gets into</th><th>If you lose only this, you lose</th></tr></thead>
-      <tbody id="credentials"></tbody>
-    </table></div>
-    <h2>If someone takes over an account</h2>
-    <div class="overflow-x-auto"><table>
-      <thead><tr><th>They have only</th><th>They also get into</th><th>And, only through recovery, into</th></tr></thead>
-      <tbody id="takeovers"></tbody>
-    </table></div>
-    <h2>Accounts</h2>
-    <div class="overflow-x-auto"><table>
-      <thead><tr><th>Account</th><th>Ways in</th><th>Locked out after losing</th></tr></thead>
-      <tbody id="accounts"></tbody>
-    </table></div>
-  </section>
+  <div class="report col-span-full grid gap-3.5">
+    <section class="min-w-0 rounded-lg border border-line bg-surface p-3" aria-labelledby="attackers-title">
+      <h2 id="attackers-title">Attackers</h2>
+      <p id="no-attackers" class="mb-1.5 text-muted">No attackers yet. Click a block such as your SIM and make it SMS, or a password, to see what someone who gets hold of it gets into.</p>
+      <div class="overflow-x-auto"><table id="attackers-table">
+        <thead><tr><th>Attacker</th><th>Gets into</th><th>Only through recovery (a backdoor)</th></tr></thead>
+        <tbody id="attackers"></tbody>
+      </table></div>
+    </section>
+    <section class="min-w-0 rounded-lg border border-line bg-surface p-3" aria-labelledby="credentials-title">
+      <h2 id="credentials-title">What each thing you hold does alone</h2>
+      <div class="overflow-x-auto"><table>
+        <thead><tr><th>You hold</th><th>Someone with only this gets into</th><th>If you lose only this, you lose</th></tr></thead>
+        <tbody id="credentials"></tbody>
+      </table></div>
+    </section>
+    <section class="min-w-0 rounded-lg border border-line bg-surface p-3" aria-labelledby="takeovers-title">
+      <h2 id="takeovers-title">If someone takes over an account</h2>
+      <div class="overflow-x-auto"><table>
+        <thead><tr><th>They have only</th><th>They also get into</th><th>And, only through recovery, into</th></tr></thead>
+        <tbody id="takeovers"></tbody>
+      </table></div>
+    </section>
+    <section class="min-w-0 rounded-lg border border-line bg-surface p-3" aria-labelledby="accounts-title">
+      <h2 id="accounts-title">Accounts</h2>
+      <div class="overflow-x-auto"><table>
+        <thead><tr><th>Account</th><th>Ways in</th><th>Locked out after losing</th></tr></thead>
+        <tbody id="accounts"></tbody>
+      </table></div>
+    </section>
+  </div>
 </main>
 <dialog id="add-dialog" class="w-[min(680px,96vw)]" aria-labelledby="add-title">
   <h2 id="add-title" class="mb-2.5">Add an account or device</h2>
